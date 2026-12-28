@@ -7,6 +7,10 @@ body{display:grid;place-items:center;font-family:"Palatino Linotype",Palatino,Ge
 #jefe{position:absolute;left:25%;right:25%;bottom:4%;text-align:center;font-size:2.3cqw;text-shadow:0 .3cqw 0 #000}
 #jefe i{display:block;height:1.4cqw;background:#2a0f16;border:.25cqw solid #d9a441;margin-top:.4cqw}
 #jefe b{display:block;height:100%;background:#c4412f}
+#cargando{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;background:#0b0509;color:#f3e3c3;font-size:2.4cqw;text-align:center}
+#cargando b{font-size:4.6cqw;color:#f2c14e;font-weight:700}
+#cargando i{width:34cqw;height:1.1cqw;border:.25cqw solid #d9a441;background:linear-gradient(90deg,transparent,#c4412f,transparent) 0 0/45% 100% no-repeat #2a0f16;animation:cargando 1.3s linear infinite}
+@keyframes cargando{from{background-position:-80% 0}to{background-position:180% 0}}
 #aviso{position:absolute;bottom:4.5%;left:8%;right:8%;text-align:center;font-size:2.7cqw;text-shadow:0 .25cqw 0 #000,0 0 1cqw #000;opacity:0;transition:opacity .25s;pointer-events:none}
 #aviso.ver{opacity:1}
 #aviso.sobrejefe{bottom:12.6%;font-size:2.2cqw}

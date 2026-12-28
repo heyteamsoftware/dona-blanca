@@ -262,7 +262,7 @@ const juego = new Phaser.Game({ type: Phaser.AUTO, parent: 'lienzo', width: 384,
 juego.scene.add('nivel1', Nivel1);
 window.EntReal = Ent;
 const jugar = (n = 0) => UI.prologo(n, () => { UI.cerrar(); Partida.nueva(); juego.scene.start('nivel1', { cp: 0, primera: true }); }, () => titulo()); // cuando haya más niveles, aquí se elige la escena
-function titulo() { juego.scene.stop('nivel1'); Musica.para(); Musica.pide('nivel1').catch(() => { }); Musica.pide('voz_prologo').catch(() => { }); /* se va cargando mientras se ve el título */ UI.jefe(null); Bocadillos.limpia(); $('#aviso').classList.remove('ver'); UI.libroFuera(); UI.hojaCantar([]); const m = Guardado.d.mejor;
+function titulo() { const cg = $('#cargando'); if (cg) cg.remove(); juego.scene.stop('nivel1'); Musica.para(); Musica.pide('nivel1').catch(() => { }); Musica.pide('voz_prologo').catch(() => { }); /* se va cargando mientras se ve el título */ UI.jefe(null); Bocadillos.limpia(); $('#aviso').classList.remove('ver'); UI.libroFuera(); UI.hojaCantar([]); const m = Guardado.d.mejor;
   UI.mostrar(`<div class="portada"><img src="img/logo.png" alt="La Leyenda de Doña Blanca"><div class="botones"><button class="b">Empezar</button><button class="b sec" id="aniveles">Niveles</button></div>${clave('<p>Mover: flechas · Saltar: Z o espacio · Atacar: X · Escudo: ↓ · Códice: C · Sonido: M</p>', '')}<small>${m ? 'Mejor tiempo del nivel 1: ' + reloj(m) : 'Nivel 1: de la calle de las Tiendas al Puente Viejo'} · Narrador: Javier Rojas</small></div>`, () => jugar());
   $('#aniveles').onclick = ev => { ev.stopPropagation(); UI.niveles(titulo, jugar); }; $('.portada .b').focus(); }
 cargarGraficos().then(titulo);
