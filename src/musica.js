@@ -1,0 +1,30 @@
+// Música de fondo. Va por su propio canal, por debajo de los efectos, y baja sola cuando se abre una ficha.
+// Cuándo se canta cada sílaba: O-Mo-li-na, Ex-sur-ge, Cam-pi-doc-tor. Con esto mueve la boca el Cid
+const SILABAS = [[4.6, 4.83], [4.87, 5.17], [5.2, 5.5], [5.53, 5.95], [8.45, 8.84], [8.89, 9.25], [9.3, 9.7], [10.5, 10.84], [10.89, 11.06], [11.1, 11.36], [11.4, 11.95]];
+const Musica = { VOL: .26, quiere: null, suena: null, bufer: {}, foco: 1, 
+  // de y a: bucle. desde: por dónde entra cuando hay grito. voz: segundos en que se canta cada parte [texto, empieza, acaba], medidos en el espectro
+  datos: {
+    nivel1: { clave: 'MUSICA_NIVEL1', src: 'src/musica_nivel1.js?v=my7vwj3d', de: 3, a: 147.43, desde: 3.3, voz: [['¡Oh, Molina!', 4.6, 5.75], ['¡Levántate,', 8.45, 9.6], ['Campeador!', 10.5, 11.85]], silabas: SILABAS },
+    // Grito de victoria: el segundo estribillo, «Gloria Molina, libertas redit!». Usa la misma canción y sigue sonando desde ahí
+    victoria: { usa: 'nivel1', de: 3, a: 147.43, desde: 107.3, pronto: true, vol: 1.25, voz: [['¡Gloria, Molina,', 107.53, 109], ['vuelve la libertad!', 109.08, 110.38]], hasta: 110.6, silabas: [[107.53, 107.77], [107.8, 108.08], [108.2, 108.36], [108.38, 108.74], [108.77, 109.02], [109.08, 109.42], [109.44, 109.64], [109.72, 109.84], [109.93, 110.4]] },
+    // En la canción de la sierpe solo se canta «Exsurge, Campidoctor!», con la última sílaba muy larga. hasta: cuándo acaba el grito
+    sierpe: { vol: 1.35, clave: 'MUSICA_SIERPE', src: 'src/musica_sierpe.js?v=my7vwj3d', de: 57.765, a: 110.6, desde: .2, voz: [['¡Levántate,', 2.96, 4.15], ['Campeador!', 5.2, 6.55]], hasta: 8.05, silabas: [[2.96, 3.3], [3.46, 3.88], [3.92, 4.25], [5.2, 5.5], [5.65, 5.82], [5.85, 6], [6.22, 8.05]] }
+  },
+  // La pista pesa unos megas: se pide aparte para que el título salga enseguida
+  pide(k) { k = this.datos[k].usa || k; return this.bufer[k] ||= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = this.datos[k].src; s.onload = ok; s.onerror = mal; document.head.append(s); }).then(() => { const c = this.datos[k].clave, b = atob(window[c]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); window[c] = null; return new OfflineAudioContext(2, 1, 48000).decodeAudioData(u.buffer); }); }, // se descifra ya en el título: al empezar suena al instante
+  async toca(k, desde = 0) { if (this.quiere === k) return; this.para(.4); this.quiere = k; // si ya sonaba (al reaparecer), sigue por donde iba
+    try { const b = await this.pide(k); if (!Sonido.ctx) Sonido.arranca(); const c = Sonido.ctx; if (c.state === 'suspended') c.resume();
+      if (this.quiere !== k || this.suena) return;
+      const s = c.createBufferSource(), g = c.createGain(), { de, a } = this.datos[k]; s.buffer = b; s.loop = true; s.loopStart = de; s.loopEnd = a; g.gain.value = 0; const f = c.createBiquadFilter(), z = c.createGain(); f.type = 'lowpass'; f.frequency.value = 20000; f.Q.value = .4; s.connect(g).connect(f).connect(z).connect(c.destination); s.start(0, desde); this.suena = { s, g, f, z, t0: c.currentTime - desde, vol: this.datos[k].vol || 1 }; this.ajusta(k === 'sierpe' ? .12 : this.datos[k].pronto ? .04 : .6);
+    } catch (err) { console.warn('Sin música:', err); } },
+  ajusta(seg = .5) { if (!this.suena) return; const c = Sonido.ctx, g = this.suena.g.gain, t = c.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(Sonido.modo ? 0 : this.VOL * this.foco * this.suena.vol, t, seg / 3); },
+  // Se apaga como tras una pared al leer o con poca vida, y se aparta un instante en los golpes fuertes
+  filtro(hz) { const q = this.suena; if (!q || q.hz === hz) return; q.hz = hz; q.f.frequency.setTargetAtTime(hz, Sonido.ctx.currentTime, .16); },
+  aparta() { const q = this.suena; if (!q) return; const t = Sonido.ctx.currentTime, g = q.z.gain; g.cancelScheduledValues(t); g.setTargetAtTime(.5, t, .015); g.setTargetAtTime(1, t + .11, .16); },
+  // Segundo de la canción que está sonando ahora (en la primera vuelta), o null si no suena
+  pos() { return this.suena && Sonido.ctx.state === 'running' ? Sonido.ctx.currentTime - this.suena.t0 - Math.min(.35, Sonido.ctx.outputLatency || 0) : null; /* lo que tarda en salir por el altavoz: así el gesto va con lo que se oye */ },
+  baja(f, seg) { this.foco = f; this.ajusta(seg); },
+  para(seg = 1.2) { this.quiere = null; this.foco = 1; const q = this.suena; if (!q) return; this.suena = null; const t = Sonido.ctx.currentTime; q.g.gain.cancelScheduledValues(t); q.g.gain.setTargetAtTime(0, t, seg / 3); q.s.stop(t + seg * 1.6); }
+};
+// Al cambiar de pestaña, silencio
+document.addEventListener('visibilitychange', () => { const c = Sonido.ctx; if (c) document.hidden ? c.suspend() : c.resume(); });

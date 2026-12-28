@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>La Leyenda de Doña Blanca · Demo</title>
+<meta name="description" content="Demo del nivel 1: el Cid en la Molina de 1286. Plataformas en pixel art con historia de verdad.">
+<meta property="og:title" content="La Leyenda de Doña Blanca · Demo">
+<meta property="og:description" content="Un cantar despierta al Cid en la Molina de 1286. Juega en el navegador, en ordenador o en móvil.">
+<meta property="og:image" content="https://heyteamsoftware.github.io/dona-blanca/img/logo.png">
+<meta property="og:url" content="https://heyteamsoftware.github.io/dona-blanca/">
+<meta name="theme-color" content="#0b0509">
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="estilo.css?v=my7vwj3d">
+</head>
+<body>
+<div id="marco">
+  <div id="lienzo"></div>
+  <div id="jefe" hidden><span></span><i><b></b></i></div>
+  <div id="bocadillos" aria-live="polite"></div>
+  <div id="guardado" aria-live="polite"></div>
+  <div id="aviso" aria-live="polite"></div>
+  <div id="capa" hidden role="dialog" aria-modal="true"></div>
+</div>
+<div id="tactil">
+  <div class="mano izquierda">
+    <button data-t="izq" aria-label="Izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 6 12l10 8z"/></svg></button>
+    <button data-t="der" aria-label="Derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l10 8-10 8z"/></svg></button>
+    <button data-t="abajo" aria-label="Escudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5v6.5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V5z"/><path d="M12 6v12M7.5 10.5h9" stroke="#24101a" stroke-width="2"/></svg></button>
+  </div>
+  <div class="mano derecha">
+    <button data-t="ataque" aria-label="Atacar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 19.8 8l-9 9-3.8-3.8 9-9z"/><path d="m5 12.5 6.5 6.5M7.6 16.4 4 20" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></button>
+    <button data-t="salto" aria-label="Saltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8.5 9H16v7H8v-7H3.5z"/></svg></button>
+  </div>
+  <div class="arriba">
+    <button data-t="sonido" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4.5v15L7 15H3z"/><path d="M15 8.5c2 2 2 5 0 7M17.8 5.5c3.6 3.6 3.6 9.4 0 13" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+    <button data-t="codice" aria-label="Pausa y códice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
+  </div>
+</div>
+<div id="girar">Gira el móvil: se juega en horizontal</div>
+<script src="lib/phaser.min.js?v=my7vwj3d"></script>
+<script src="src/historia.js?v=my7vwj3d"></script>
+<script src="src/graficos.js?v=my7vwj3d"></script>
+<script src="src/arte.js?v=my7vwj3d"></script>
+<script src="src/terreno.js?v=my7vwj3d"></script>
+<script src="src/calle.js?v=my7vwj3d"></script>
+<script src="src/efectos.js?v=my7vwj3d"></script>
+<script src="src/sonido.js?v=my7vwj3d"></script>
+<script src="src/musica.js?v=my7vwj3d"></script>
+<script src="src/interfaz.js?v=my7vwj3d"></script>
+<script src="src/codice.js?v=my7vwj3d"></script>
+<script src="src/tactil.js?v=my7vwj3d"></script>
+<script src="src/enemigos.js?v=my7vwj3d"></script>
+<script src="src/gente.js?v=my7vwj3d"></script>
+<script src="src/jefes.js?v=my7vwj3d"></script>
+<script src="src/tesoros.js?v=my7vwj3d"></script>
+<script src="src/final.js?v=my7vwj3d"></script>
+<script src="src/nivel1.js?v=my7vwj3d"></script>
+<script src="src/ventanas.js?v=my7vwj3d"></script>
+<script src="src/trastos.js?v=my7vwj3d"></script>
+<script src="src/combate.js?v=my7vwj3d"></script>
+<script src="src/golpes.js?v=my7vwj3d"></script>
+<script src="src/ambiente.js?v=my7vwj3d"></script>
+<script src="src/ambiental.js?v=my7vwj3d"></script>
+<script src="src/voces.js?v=my7vwj3d"></script>
+<script src="src/muneco.js?v=my7vwj3d"></script>
+<script src="src/sierpe.js?v=my7vwj3d"></script>
+<script src="src/mando.js?v=my7vwj3d"></script>
+</body>
+</html>
