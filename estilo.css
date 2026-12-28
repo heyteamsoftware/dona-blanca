@@ -112,6 +112,22 @@ button.n small{font-size:1.4cqw;line-height:1.15;color:#c9a58f}
 button.lacre{background:#a3231f;color:#fbe9c4;border-radius:2cqw;padding:.7cqw 2.6cqw;box-shadow:inset 0 0 0 .22cqw #7d1614}
 button.lee{background:none;color:#24489a;text-decoration:underline;text-underline-offset:.25em;padding:.2cqw 1cqw;font-size:1.7cqw}
 #capa .tinta button:focus-visible,.libro button:focus-visible{outline:.3cqw solid #24489a;outline-offset:.2cqw}
+/* La hoja rota del Cantar: grande al coger un verso; luego, pequeña arriba */
+#cantar{position:absolute;left:50%;top:1.6cqw;width:47cqw;z-index:3;pointer-events:none;opacity:0;transform:translateX(-50%);transform-origin:50% 0;transition:transform .55s cubic-bezier(.3,.8,.3,1),opacity .3s,filter .4s}
+#cantar.hay{opacity:1}
+#cantar.mini{transform:translateX(-50%) translateX(19.5cqw) scale(.24);opacity:0}#cantar.hay.mini{opacity:.95}
+#cantar .pagina{filter:drop-shadow(.2cqw .35cqw .15cqw rgba(20,8,16,.6))}
+#cantar p{position:relative;margin:0;height:4.7cqw;padding:0 2cqw;display:flex;align-items:center;justify-content:center;font-size:2cqw;font-style:italic;white-space:nowrap;color:#3b2218}
+#cantar p+p{margin-top:-2.07cqw}
+#cantar .papel{background:linear-gradient(90deg,#d9bd8a,#f0dfb8 9%,#f4e6c4 50%,#eddab0 92%,#d3b581)}
+#cantar .solo{transform:translateX(var(--d)) rotate(var(--g));transition:transform .4s}
+#cantar .hueco{background:repeating-linear-gradient(115deg,rgba(26,10,18,.62) 0 .7cqw,rgba(26,10,18,.46) .7cqw 1.4cqw)}
+#cantar small{display:block;width:max-content;max-width:56cqw;margin:.1cqw auto 0;padding:.35cqw 1.4cqw .5cqw;position:relative;left:50%;transform:translateX(-50%);text-align:center;font-size:1.7cqw;line-height:1.25;color:#f3e3c3;background:rgba(26,10,18,.78);transition:opacity .2s}
+#cantar small b{display:block;color:#f2c14e;font-size:1.2em}
+#cantar.mini small{opacity:0}
+#cantar.encaja .pagina{animation:guarda .35s steps(5)}
+#cantar.todo .pagina{filter:drop-shadow(0 0 .9cqw rgba(255,214,120,.95))}
+.tactil #cantar p{font-size:2.15cqw}.tactil #cantar small{font-size:1.9cqw}
 /* Lugar guardado: libro arriba en el centro, y la inicial que vuela hasta él */
 #guardado{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 #guardado .tomo{position:absolute;left:50%;top:2.2cqw;width:8.4cqw;margin-left:-4.2cqw;opacity:0;transform:translateY(-9cqw);transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .25s}
@@ -169,6 +185,7 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .prologo .clase{font-size:2.1cqw;font-style:italic;color:#7a4a2c}
 .prologo h2{font-size:3.7cqw;line-height:1;color:#8e1f1c;text-align:center;margin:.3cqw 0 1cqw}
 .prologo .tinta{--letra:2.45cqw;left:52.4%;right:10.8%;top:13.5%;bottom:13.5%;text-align:left;justify-content:center;gap:1.5cqw;line-height:1.34}
+.prologo .frase{transition:color .35s,opacity .35s}.prologo .narrando .frase{opacity:.55}.prologo .narrando .frase.suena{opacity:1;color:#8e1f1c}
 .prologo .lacre{font-size:2.5cqw;padding:.9cqw 4cqw;margin-top:1cqw}
 .viaje{position:relative;width:100%;aspect-ratio:708/398;border:.35cqw solid #c9973a;outline:.2cqw solid #5a2c26;animation:aparece .7s .45s both}
 #capa .viaje img{width:100%;height:100%;image-rendering:auto}

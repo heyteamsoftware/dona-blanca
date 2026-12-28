@@ -40,15 +40,15 @@ const edificio = (g, k, a, b, x, y, s) => { const im = IMAGENES[k]; g.drawImage(
 const figura = (g, k, n, i, x, y, s) => { const im = IMAGENES[k], w = im.width / n; g.imageSmoothingEnabled = false; g.drawImage(im, w * i, 0, w, im.height, x, y - im.height * s, w * s, im.height * s); };
 const calzada = (g, y) => { g.fillStyle = '#5a4238'; g.fillRect(0, y, 192, 144 - y); for (let j = 0; j < 4; j++) for (let x = -(j % 2) * 7; x < 192; x += 14) { g.fillStyle = ['#8d7266', '#96695a', '#85705f'][(x + j * 5 + 21) % 3]; g.fillRect(x, y + 1 + j * 5, 12, 4); } };
 const POSTALES = {
-  villa: g => { const I = IMAGENES; g.drawImage(I.cielo, -30, -20); g.drawImage(I.castillo, -190, 0); edificio(g, 'torre', 0, 169, 12, 134, .62); calzada(g, 130); },
+  villa: g => { const I = IMAGENES; g.drawImage(I.cielo, -30, -20); g.drawImage(I.castillo, -318, -18); g.drawImage(I.villalejos, -60, 96); edificio(g, 'torre', 0, 169, 12, 134, .62); calzada(g, 130); },
   tiendas: g => { g.drawImage(IMAGENES.cielo, -20, -30); edificio(g, 'casas1', 0, 328, -20, 134, .7); calzada(g, 130); },
   sanpedro: g => { g.drawImage(IMAGENES.cielo, -20, -10); edificio(g, 'sanpedro', 0, 197, 38, 134, .55); calzada(g, 130); },
   sanmiguel: g => { g.drawImage(IMAGENES.cielo, -20, -10); edificio(g, 'sanmiguel', 0, 252, 6, 134, .7); calzada(g, 130); },
   alcaide: g => { edificio(g, 'ayuntamiento', 0, 300, -20, 210, 1); { const x = 133 - 9, y = 210 - IMAGENES.ayuntamiento.height + 42 - 10, c = document.createElement('canvas'); c.width = 19; c.height = 21; const q = c.getContext('2d', { willReadFrequently: true }); escudoVilla(lapiz(q)); contorno(q, 19, 21); g.drawImage(c, x, y); } figura(g, 'alcaide', 4, 1, 40, 158, 2.2); },
   vino: g => { edificio(g, 'taberna', 0, 356, -150, 136, 1); figura(g, 'bodeguero', 4, 1, -6, 146, 2); calzada(g, 134); },
   convento: g => { const I = IMAGENES; g.drawImage(I.cielo, -20, -10); g.drawImage(I.convento, 6, 6, I.convento.width * .56, I.convento.height * .56 + 2); g.drawImage(I.tierra, 0, 118); g.drawImage(I.tierra, 128, 118); },
-  bano: g => { const I = IMAGENES; g.drawImage(I.cielo, -120, -20); g.drawImage(I.castillo, -10, 4); g.save(); g.translate(192, 0); g.scale(-1, 1); edificio(g, 'torre', 0, 169, 34, 134, .62); g.restore(); calzada(g, 130); },
-  puente: g => { const I = IMAGENES; g.drawImage(I.cielo, -20, -34); g.drawImage(I.castillo, -150, -36); g.drawImage(I.agua, 0, 122); g.drawImage(I.agua, 128, 122); for (const [x, k, w, h] of [[-58, 'puente', 112, 68], [54, 'puentemayor', 134, 74], [188, 'puente', 112, 68]]) g.drawImage(I[k], x, 66, w, h); }
+  bano: g => { const I = IMAGENES; g.drawImage(I.cielo, -120, -20); g.drawImage(I.castillo, -34, 8); g.drawImage(I.villalejos, -10, 104); g.save(); g.translate(192, 0); g.scale(-1, 1); edificio(g, 'torre', 0, 169, 34, 134, .62); g.restore(); calzada(g, 130); },
+  puente: g => { const I = IMAGENES; g.drawImage(I.cielo, -20, -34); g.drawImage(I.castillo, -236, -34); g.drawImage(I.agua, 0, 122); g.drawImage(I.agua, 128, 122); for (const [x, k, w, h] of [[-58, 'puente', 112, 68], [54, 'puentemayor', 134, 74], [188, 'puente', 112, 68]]) g.drawImage(I[k], x, 66, w, h); }
 };
 // Carga las imágenes incrustadas antes de empezar
 const IMAGENES = {};
@@ -59,7 +59,7 @@ function imagen(tipo, k) { if (tipo === 'r') return GRAFICOS['r' + k]; const id 
 
 function crearArte(esc) {
   if (!esc.textures.exists('cid')) esc.textures.addSpriteSheet('cid', IMAGENES.cid, { frameWidth: 80, frameHeight: 56 }); if (IMAGENES.grito && !esc.textures.exists('grito')) esc.textures.addSpriteSheet('grito', IMAGENES.grito, { frameWidth: 88, frameHeight: 80 } /* 0-4 alza la espada, 5-7 en alto con la boca cerrada, a medias y abierta */); if (IMAGENES.bebe && !esc.textures.exists('bebe')) esc.textures.addSpriteSheet('bebe', IMAGENES.bebe, { frameWidth: 80, frameHeight: 56 });
-  ['cielo', 'castillo', 'arboleda', 'agua', 'blancatorre'].forEach(k => { if (!esc.textures.exists(k)) esc.textures.addImage(k, IMAGENES[k]); });
+  ['cielo', 'castillo', 'villalejos', 'arboleda', 'agua', 'blancatorre'].forEach(k => { if (!esc.textures.exists(k)) esc.textures.addImage(k, IMAGENES[k]); });
   Object.entries({ andar: 8, ventanas: 8, carga: 6, golpes: 40, ballesterogolpes: 6, soldadogolpes: 6, macerogolpes: 3, lancerogolpes: 3, soldadoguardia: 2, alcaidecaido: 1, bodeguerocaido: 1, ballestero: 2, caballero: 5, soldado: 8, macero: 16, cuervo: 2, lancero: 4, basilisco: 4, gentes: 8, carreras: 16, alcaide: 4, bodeguero: 4 }).forEach(([k, n]) => { const i = IMAGENES[k]; if (i && !esc.textures.exists(k)) esc.textures.addSpriteSheet(k, i, { frameWidth: i.width / n, frameHeight: i.height }); });
   hoja(esc, 'virote', 16, 5, [p => { p(1, 2, 11, 1, C.cuero); p(11, 1, 4, 3, C.acero); p(1, 1, 3, 3, C.rojo); }]);
   hoja(esc, 'corazon', 13, 12, [0, 1].map(v => p => { const c = v ? '#3a1a22' : '#d83a34'; p(2, 1, 3, 2, c); p(8, 1, 3, 2, c); p(1, 2, 11, 4, c); p(2, 6, 9, 1, c); p(3, 7, 7, 1, c); p(4, 8, 5, 1, c); p(5, 9, 3, 1, c); if (!v) p(3, 3, 2, 2, '#ffb09a'); }));

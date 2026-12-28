@@ -95,7 +95,8 @@ const PERSONAJES = {
 const NIVELES = [
   { titulo: 'El Puente Viejo', sub: 'De la ribera al puente', dibujo: 'villa', listo: true,
     // Pantalla de antes de empezar. ruta: puntos sobre el mapa (708 x 398); salida y meta: textos de los extremos
-    prologo: { texto: ['Molina, año de 1286. Doña Blanca, señora de la villa, ha desaparecido. Desde anoche, soldados con las armas del rey guardan las calles. Un viejo cantar despierta a un caballero: Rodrigo Díaz, el Cid.',
+    // voz: narración de Javier Rojas (ElevenLabs). frases: segundo en que empieza cada frase del texto, en orden; al cambiar el texto hay que grabarla de nuevo y medirlo
+    prologo: { voz: 'voz_prologo', frases: [0, 3.35, 6.95, 11.05, 15.95, 21.55], fin: 27.2, texto: ['Molina, año de 1286. Doña Blanca, señora de la villa, ha desaparecido. Desde anoche, soldados con las armas del rey guardan las calles. Un viejo cantar despierta a un caballero: Rodrigo Díaz, el Cid.',
         'El sacerdote de Molina sabe cómo entrar al castillo, y lo tienen retenido en San Francisco. Pero para llegar hay que cruzar el puente del río Gallo, y hay una criatura que lo custodia…'],
       ruta: [[694, 262], [660, 256], [606, 250], [540, 258], [470, 262], [392, 264], [310, 262], [240, 258], [176, 240], [96, 233], [14, 246]], salida: 'Estás aquí', peligro: [90, 233, 'Puente Viejo'], meta: 'San Francisco' } },
   { titulo: 'La Morería', sub: 'Empieza en San Francisco', dibujo: 'convento' },
