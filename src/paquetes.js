@@ -4,5 +4,5 @@ const PAQUETES = {
   comun: { dibujos: ['armero','barrilflechas','balas','cajas','brasero','ballestabanco','cubos','marmita','almenas','muro','torreon','cidmas','sancho','blanca'] },
   f3: { dibujos: ['vigias','interiortorre','roca','tarasca','gemelo','gemelogolpes','entradatorre','aragones','aryelmo','arpaves','ararquero','ararquero2','batalla','cinearagon','cineescalas','trepador'] },
   f4: { dibujos: ['torredentro','alcoba','lanzapiedra','lanzaolla','rapto'] },
-  f5: { dibujos: ['babieca','jinetes','babiecasola','carro','cidduelo','blancacanta','reyduelo','remate','reyfin','llanura','ejercito','expulsa','final'] }
+  f5: { dibujos: ['babieca','jinetes','babiecasola','carro','reycarro','carrovacio','cidduelo','blancacanta','reyduelo','remate','reyfin','llanura','ejercito','expulsa','final'] }
 };
