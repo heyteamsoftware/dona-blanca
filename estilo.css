@@ -202,3 +202,45 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .viaje .rotulo{cursor:default;font-size:1.95cqw;padding:.1cqw .5cqw}.viaje .destino{animation:aparece .4s 3.8s both}
 @keyframes senda{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.prologo,.viaje,.viaje .meta,.viaje .destino{animation:none}.viaje mask path{animation:none;stroke-dashoffset:0}}
+/* ---- Introducción en forma de cómic (src/comic.js) ---- */
+.comic{position:absolute;inset:0;background:#0b0509;overflow:hidden;cursor:pointer}
+.comic .hojas,.comic .textos,.comic canvas,.comic .flash{position:absolute;inset:0;width:100%;height:100%}
+.comic canvas{image-rendering:pixelated;pointer-events:none}
+.comic .flash{background:#fff8dc;opacity:0;pointer-events:none}
+.comic .vin{position:absolute;background:#f3e3c3}
+.comic .vin>div{position:absolute;inset:0;overflow:hidden;background:#0b0509}
+#capa .comic .vin img{width:100%;height:100%;object-fit:cover;animation:acerca 9s linear both}
+@keyframes acerca{from{transform:scale(var(--de))}to{transform:scale(var(--a))}}
+.comic .vin.der{animation:entra-der .32s cubic-bezier(.15,.9,.3,1.12) both}.comic .vin.izq{animation:entra-izq .32s cubic-bezier(.15,.9,.3,1.12) both}.comic .vin.zoom{animation:entra-zoom .26s cubic-bezier(.2,.8,.3,1) both}.comic .vin.funde{animation:aparece .4s both}
+@keyframes entra-der{from{transform:translateX(105%)}to{transform:none}}
+@keyframes entra-izq{from{transform:translateX(-105%)}to{transform:none}}
+@keyframes entra-zoom{from{transform:scale(1.5);opacity:0}to{transform:none;opacity:1}}
+.comic.tiembla .hojas{animation:tiembla .3s .12s steps(6)}
+@keyframes tiembla{0%,100%{transform:none}20%{transform:translate(-.9cqw,.5cqw)}40%{transform:translate(.8cqw,-.6cqw)}60%{transform:translate(-.5cqw,-.3cqw)}80%{transform:translate(.4cqw,.3cqw)}}
+.comic .cartela{position:absolute;padding:.9cqw 1.7cqw 1cqw;background:#f2d98f;color:#2a1420;font-size:2.55cqw;line-height:1.26;text-align:left;border:.4cqw solid #2a1420;box-shadow:.55cqw .55cqw 0 rgba(20,8,16,.6);text-wrap:pretty;animation:cartela .3s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes cartela{from{opacity:0;transform:translateY(-1.6cqw)}to{opacity:1;transform:none}}
+.comic .bocadillo{transform:translate(-50%,-50%);animation:brota .24s cubic-bezier(.2,.9,.3,1.25) both}
+.comic .bocadillo::after{z-index:-1}
+.comic .dicho,.comic .invoca{font-size:2.7cqw;line-height:1.28;padding:1.1cqw 2.1cqw 1.2cqw;width:max-content;border-width:.45cqw;border-radius:2.6cqw}
+.comic .dicho::after,.comic .invoca::after{z-index:auto;bottom:-1.25cqw}
+@keyframes brota{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
+.comic .invoca{font-style:italic;font-size:2.95cqw}
+.comic .parte{display:inline}.comic .parte[hidden]{display:none}
+.comic .parte i{font-style:inherit;opacity:0}.comic .parte i.v{opacity:1}
+.comic .cielo{position:absolute;left:0!important;right:0;padding:2.2cqw 13cqw 6cqw;background:linear-gradient(rgba(11,8,26,.88) 45%,transparent);text-align:center;font-size:3.5cqw;line-height:1.3;font-style:italic;font-weight:700;color:#fff6d2;text-shadow:0 0 1.3cqw #f2a93b,0 0 .5cqw #8a4a10,0 .28cqw 0 #3a1a08,.14cqw 0 0 #3a1a08,-.14cqw 0 0 #3a1a08}
+/* Grito: estrella de picos, con su borde */
+.comic .estallido{--picos:polygon(0 20%,9% 22%,8% 2%,20% 15%,31% 0,39% 13%,52% 1%,61% 13%,74% 0,80% 15%,94% 4%,91% 24%,100% 30%,94% 50%,100% 72%,91% 76%,93% 98%,80% 86%,70% 100%,60% 87%,48% 99%,38% 87%,26% 100%,19% 85%,6% 96%,9% 75%,0 70%,6% 49%);position:absolute;transform:translate(-50%,-50%);width:max-content;background:#2a1420;clip-path:var(--picos);padding:.55cqw;animation:brota .2s cubic-bezier(.2,.9,.3,1.35) both}
+.comic .cielo.abajo{top:auto!important;bottom:0;padding:7cqw 10cqw 4.6cqw;background:linear-gradient(transparent,rgba(11,8,26,.9) 50%)}
+.comic .estallido b{display:block;background:#fff3d0;clip-path:var(--picos);padding:2.3cqw 5.6cqw 2.4cqw;font-size:3.1cqw;line-height:1.05;color:#a3231f;text-align:center;white-space:nowrap}
+.comic .ayuda,.comic .saltala{position:absolute;bottom:1.2cqw;font-size:1.6cqw;color:#f3e3c3;text-shadow:0 .2cqw 0 #000,0 0 .7cqw #000;opacity:.8}
+.comic .ayuda{left:2cqw;animation:ayuda 7s both}@keyframes ayuda{0%,10%{opacity:0}18%,88%{opacity:.85}100%{opacity:0}}.comic .saltala{right:1.2cqw;padding:.5cqw 1cqw}.comic .saltala:hover{color:#f2c14e;opacity:1}
+.tactil .comic .ayuda{font-size:2cqw}.tactil .comic .saltala{font-size:2.4cqw;padding:1.4cqw 2cqw;bottom:.2cqw}
+.cartel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;text-align:center;color:#f3e3c3;text-shadow:0 .5cqw 0 #1a0a12,0 0 2cqw rgba(0,0,0,.8)}
+.cartel h2{font-size:7.6cqw;line-height:1.05;font-weight:700;color:#f2c14e;animation:cartel-letras 1s cubic-bezier(.2,.8,.3,1) both}
+.cartel b{font-size:5.4cqw;line-height:1;font-weight:400;letter-spacing:.9cqw;margin-right:-.9cqw;animation:aparece .7s .42s both}
+.cartel i{width:46cqw;height:.3cqw;background:linear-gradient(90deg,transparent,#d9a441 20%,#d9a441 80%,transparent);animation:raya .8s cubic-bezier(.2,.8,.3,1) both}
+@keyframes cartel-letras{from{opacity:0;letter-spacing:1.6cqw}to{opacity:1;letter-spacing:0}}
+@keyframes raya{from{transform:scaleX(0)}to{transform:none}}
+#cartel{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s}#cartel.ver{opacity:1}
+#cartel .cartel{justify-content:flex-start;padding-top:9cqw}
+@media (prefers-reduced-motion:reduce){.comic *,.cartel *{animation-duration:.01s!important}}

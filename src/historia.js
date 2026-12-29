@@ -2,10 +2,12 @@
 // tipo de frase: 'cita' = consta en una fuente; 'atribuida' = la tradición se la atribuye.
 // basico = lo que se lee en el pergamino, durante la partida. texto + mas = lo que cuenta el códice.
 // Los versos del Cantar siguen la edición de R. Menéndez Pidal (Poema de mio Cid, Clásicos Castellanos).
+const ANNO = 1286; // año en que ocurre el juego: sale en los carteles y en el códice
+const ADELANTO = ANNO === 1286 ? '' : ` El juego lo adelanta a ${ANNO}.`;
 const LUGARES = {
-  villa: { basico: "Una muralla con puertas guardaba la villa. En 1286 aún no se llamaba «de Aragón».",
+  villa: { basico: `Una muralla con puertas guardaba la villa. En ${ANNO} aún no se llamaba «de Aragón».`,
     mas: ["Hacia 1139, Manrique de Lara se convirtió en el primer señor de Molina. El señorío se mantuvo aparte de Castilla y de Aragón más de siglo y medio, y tuvo su propio fuero: el libro de leyes de la villa.","El castillo nació de un alcázar andalusí. Alfonso I de Aragón tomó la plaza en 1129, y los Lara lo fueron ampliando hasta hacer de él el mayor de los que quedan en Guadalajara.","También es tierra de hielo: el 28 de enero de 1952 el termómetro bajó a 28,2 grados bajo cero."],
-    clase: 'La villa', titulo: 'Molina, 1286', sub: 'Torre y puerta de la muralla', dibujo: 'villa', dato: 'Entonces no era «de Aragón». Acércate al cartel y verás su nombre antiguo.',
+    clase: 'La villa', titulo: `Molina, ${ANNO}`, sub: 'Torre y puerta de la muralla', dibujo: 'villa', dato: 'Entonces no era «de Aragón». Acércate al cartel y verás su nombre antiguo.',
     texto: ['Una muralla rodeaba toda la villa. Se entraba por puertas con nombre propio: la de Medinaceli, la de Baños, la de Valencia y la del Puente. Otras, como la de Hogalobos o la de la Traición, eran del castillo.', 'El apellido «de Aragón» llegó después de 1369, cuando la villa se entregó al rey aragonés Pedro IV. Volvió a Castilla en 1375, pero el nombre se quedó.'],
     licencia: 'El rótulo de la puerta empieza con el nombre de hoy y cambia a Molina de los Caballeros, el que tenía antes de ser «de Aragón». La torre se inspira en una que sigue en pie.', fuente: 'Wikipedia (Molina de Aragón y su castillo); spain.info' },
   tiendas: { basico: "Los artesanos trabajaban en el bajo, abierto a la calle, y vivían arriba. La calle aún existe.",
@@ -22,12 +24,12 @@ const LUGARES = {
     mas: ["Las Siete Partidas, el gran código de leyes de Alfonso X, dedican un título entero a los castillos y a quienes los guardan. Traicionar a un señor en su castillo se castigaba tan duramente como matarlo.","Si el alcaide tenía que marcharse, debía dejar en su puesto a otra persona de confianza.","En Molina, Doña Blanca fundó en 1284 una hermandad de veinticinco ballesteros, con San Sebastián como patrón. Años después, la reina María de Molina la amplió a cincuenta."],
     clase: 'El cargo', titulo: 'El alcaide', sub: 'Has vencido al Alcaide de Molina', dibujo: 'alcaide', dato: '',
     texto: ['Un alcaide guardaba un castillo en nombre de su señor. Juraba defenderlo y no entregarlo a nadie más; hacerlo era traición.', 'La honda era arma de pastores y también de guerra. Una piedra bien lanzada abollaba un yelmo, y la munición salía gratis del río.'],
-    licencia: 'No sabemos quién mandaba aquí en 1286, ni que el rey tomara la villa. Lo documentado es que Sancho IV encarceló a Doña Blanca ese año.', fuente: 'Partida II, título XVIII; J. de Santiago Fernández (2013); Wikipedia' },
+    licencia: 'No sabemos quién mandaba aquí, ni que Castilla y León tomara la villa. Lo documentado es que Sancho IV encarceló a Doña Blanca en 1286.' + ADELANTO, fuente: 'Partida II, título XVIII; J. de Santiago Fernández (2013); Wikipedia' },
   sanmiguel: { basico: "Fue iglesia y hoy es una casa particular, pero conserva su portada de piedra.",
     mas: ["Molina llegó a tener muchas parroquias para ser una villa pequeña. De San Martín, que era románica, solo quedan ruinas en pleno casco histórico. San Gil y San Felipe siguen en pie.","Un edificio que cambia de uso se salva muchas veces del derribo. Por eso todavía se puede ver esta portada."],
     clase: 'La iglesia', titulo: 'San Miguel', sub: 'Antigua iglesia, junto al Puente Viejo', dibujo: 'sanmiguel', dato: 'Hoy es una casa particular, pero conserva su portada.',
     texto: ['La antigua iglesia de San Miguel está a un paso del Puente Viejo. Dejó de ser templo y hoy es una vivienda.', 'Mira la portada: arco, columnas y dos medallones con cabezas. Una guía local describe en la plaza de San Miguel una portada renacentista con San Pedro y San Pablo, de finales del siglo XVI.'],
-    licencia: 'En 1286 esa portada no existía: es tres siglos más joven. La hemos dejado porque es la que verás si vienes.', fuente: 'Guías de viaje; Ruta del Señorío de Molina' },
+    licencia: `En ${ANNO} esa portada no existía: es tres siglos más joven. La hemos dejado porque es la que verás si vienes.`, fuente: 'Guías de viaje; Ruta del Señorío de Molina' },
   vino: { basico: "El vino se bebía a diario, a menudo con agua, y pagaba impuestos al entrar en la villa.",
     mas: ["No había botellas con corcho como las de hoy, así que el vino se estropeaba pronto y se procuraba beber en el año.","Hacer toneles era un oficio aparte, el del cubero: doblaba las tablas con fuego y las apretaba con aros.","También se jugaba a los dados, y mucho. Las casas de juego se llamaban tafurerías. Alfonso X encargó al maestre Roldán unas leyes solo para ellas, el Ordenamiento de las Tafurerías, hacia 1276: castigaban los dados trucados, las peleas y las blasfemias."],
     clase: 'El oficio', titulo: 'El vino y la taberna', sub: 'Has vencido al Bodeguero', dibujo: 'vino', dato: '',
@@ -53,7 +55,7 @@ const PERSONAJES = {
       'En 1286 su cuñado, el rey Sancho IV, la encarceló en el Alcázar de Segovia para impedir que casara a su hija con el rey de Aragón.'],
     tipo: 'atribuida', cita: '«Mi fin, mi bien y el vuestro»',
     moderno: 'La tradición cuenta que la mandó pintar en su torre. Aún quedan unas letras, pero los expertos las fechan a finales del siglo XV.',
-    licencia: 'Estuvo presa de verdad, pero en Segovia. Aquí la encierran en su propia torre.',
+    licencia: 'Estuvo presa de verdad en 1286, pero en Segovia. Aquí la encierran en su propio castillo.' + ADELANTO + ' La invocación a los héroes es inventada.',
     fuente: 'J. de Santiago Fernández, Documenta & Instrumenta 11 (2013); Wikipedia (Blanca Alfonso de Molina)'
   },
   cid: {
