@@ -1,7 +1,7 @@
 // Controles, sonido y pantallas. El pergamino y el códice están en codice.js
 const $ = s => document.querySelector(s);
-const Ent = { izq: false, der: false, abajo: false, salto: false, pulsado: {}, tomar(k, ms = 120) { const t = this.pulsado[k]; if (t && performance.now() - t < ms) { this.pulsado[k] = 0; return true; } return false; },
-  limpiar() { this.izq = this.der = this.abajo = this.salto = false; this.ataque = false; this.pulsado = {}; }, set(k, v) { if (v && !this[k]) this.pulsado[k] = performance.now(); this[k] = v; } };
+const Ent = { izq: false, der: false, arriba: false, abajo: false, salto: false, pulsado: {}, tomar(k, ms = 120) { const t = this.pulsado[k]; if (t && performance.now() - t < ms) { this.pulsado[k] = 0; return true; } return false; },
+  limpiar() { this.izq = this.der = this.arriba = this.abajo = this.salto = false; this.ataque = false; this.pulsado = {}; }, set(k, v) { if (v && !this[k]) this.pulsado[k] = performance.now(); this[k] = v; } };
 const TECLAS = { ArrowLeft: 'izq', KeyA: 'izq', ArrowRight: 'der', KeyD: 'der', ArrowDown: 'abajo', KeyS: 'abajo', ArrowUp: 'salto', KeyW: 'salto', Space: 'salto', KeyZ: 'salto', KeyX: 'ataque', KeyJ: 'ataque', KeyC: 'codice', Escape: 'codice' };
 
 const Guardado = { d: { vistos: [], nivel: 1 }, cargar() { try { Object.assign(this.d, JSON.parse(localStorage.getItem('donaBlanca') || '{}')); } catch { } }, ver(id) { if (!this.d.vistos.includes(id)) this.d.vistos.push(id); this.guardar(); }, guardar() { try { localStorage.setItem('donaBlanca', JSON.stringify(this.d)); } catch { } } };

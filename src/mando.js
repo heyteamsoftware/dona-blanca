@@ -11,7 +11,7 @@ const Mando = { usa: null, antes: {}, repite: 0,
       if (nuevo('a') || nuevo('x')) UI.acepta(); else if (nuevo('b') || nuevo('start')) { if (UI.alEscape) UI.alEscape(); else if (nuevo('start')) UI.acepta(); } this.menu = true; return; }
     if (this.menu) { this.menu = false; this.sucio = { salto: v.a, ataque: v.x, abajo: v.b }; } // el botón que cerró el menú no salta ni ataca
     const s = this.sucio || {}; if (!v.a) s.salto = false; if (!v.x) s.ataque = false; if (!v.b) s.abajo = false;
-    const pone = (k, q) => { if (q !== !!(this.puesto ||= {})[k]) { this.puesto[k] = q; Ent.set(k, q); } }; pone('izq', v.izq); pone('der', v.der); pone('abajo', v.abajo || (v.b && !s.abajo)); pone('salto', v.a && !s.salto); pone('ataque', v.x && !s.ataque); if (nuevo('start')) Ent.pulsado.codice = performance.now(); },
+    const pone = (k, q) => { if (q !== !!(this.puesto ||= {})[k]) { this.puesto[k] = q; Ent.set(k, q); } }; pone('izq', v.izq); pone('der', v.der); pone('arriba', v.arriba); /* en las escalas, arriba también sube */ pone('abajo', v.abajo || (v.b && !s.abajo)); pone('salto', v.a && !s.salto); pone('ataque', v.x && !s.ataque); if (nuevo('start')) Ent.pulsado.codice = performance.now(); },
   // Marca lo elegido con una clase propia: el resalte del navegador no siempre aparece si no se usa teclado
   marca() { const a = document.activeElement, b = UI.abierto && a && a.closest('#capa') && a.matches('button') ? a : null; if (b === this.elegido) return; if (this.elegido) this.elegido.classList.remove('elegido'); this.elegido = b; if (b) b.classList.add('elegido'); },
   late(t) { Mando.lee(t); Mando.marca(); requestAnimationFrame(Mando.late); } };
