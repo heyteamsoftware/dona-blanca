@@ -56,9 +56,9 @@ button.b:focus-visible,button.e:focus-visible{outline:.4cqw solid #fff;outline-o
 .tactil button.b{padding:1.3cqw 2.6cqw;font-size:2.3cqw}.tactil .portada button.b{font-size:3cqw;padding:1.1cqw 3.6cqw}
 @media (pointer:coarse) and (orientation:portrait){#girar{display:grid;place-items:center;position:fixed;inset:0;background:#120a10;font-size:6vw;text-align:center;padding:8vw}}
 .portada{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.2cqw;padding-bottom:3%;font-size:2.1cqw;text-align:center}
-.portada .logo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:translateY(-7%)}
+.portada .logo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:translateY(-13%)} /* la punta de la espada queda en el 68 %: los botones van siempre por debajo */
 .portada>:not(.logo){position:relative}
-.portada.entrando>:not(.logo){opacity:0}.portada>:not(.logo){transition:opacity .6s}
+.portada.entrando>:not(.logo){opacity:0;visibility:hidden}.portada>.pulsa{position:absolute;left:0;right:0;bottom:16%;margin:0;font-size:2.6cqw;color:#f2c14e;animation:pulsa 1.5s ease-in-out infinite alternate}.portada.entrando>.pulsa{opacity:1;visibility:visible}@keyframes pulsa{from{opacity:.35}to{opacity:1}}.portada>:not(.logo){transition:opacity .6s}
 .niveles .puntos{display:flex;align-items:center;gap:1.2cqw;margin:.6cqw 0;font-size:1.7cqw;color:#f3e3c3}.niveles .puntos .b{font-size:1.7cqw;padding:.6cqw 1.6cqw}
 .portada button.b{font-size:2.8cqw;padding:.8cqw 3.4cqw}
 .portada small{color:#c9a58f;font-size:1.6cqw}
@@ -249,3 +249,18 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .encargo{position:absolute;left:50%;bottom:1.2cqw;transform:translateX(-50%);width:max-content;max-width:97%;white-space:nowrap;padding:.6cqw 1.4cqw .7cqw;background:rgba(42,20,32,.9);color:#f6e6c8;font-size:1.8cqw;font-style:italic;text-align:center;z-index:2}.encargo b{color:#f2c14e}
 .concamino .cuenta{display:none}
 @media (prefers-reduced-motion:reduce){.aqui i,.ruta mask path,.ruta .meta,.mapa .destino{animation:none;stroke-dashoffset:0}}
+
+/* Botones del título: placas de metal con las esquinas recortadas. El borde es el fondo del botón y el centro va en ::before; ::after es el brillo que las cruza */
+.portada .botones{gap:2.2cqw;filter:drop-shadow(0 .35cqw 0 #2a0b18) drop-shadow(0 0 1.1cqw rgba(255,176,60,.28))}
+.portada .botones button.b,.tactil .portada .botones button.b{--c:.95cqw;position:relative;isolation:isolate;overflow:hidden;min-width:19cqw;font-size:2.7cqw;line-height:1;padding:1.25cqw 3.2cqw 1.35cqw;border:0;border-radius:0;letter-spacing:.09em;font-weight:700;cursor:pointer;color:#3a0f1a;text-shadow:0 .14cqw 0 rgba(255,246,200,.75);background:linear-gradient(#fff3b8,#e2a53a 45%,#7a3d16 55%,#d08a2c);clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,calc(100% - var(--c)) calc(var(--c)*.5),calc(100% - var(--c)*.5) calc(var(--c)*.5),calc(100% - var(--c)*.5) var(--c),100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)*.5) calc(100% - var(--c)),calc(100% - var(--c)*.5) calc(100% - var(--c)*.5),calc(100% - var(--c)) calc(100% - var(--c)*.5),calc(100% - var(--c)) 100%,var(--c) 100%,var(--c) calc(100% - var(--c)*.5),calc(var(--c)*.5) calc(100% - var(--c)*.5),calc(var(--c)*.5) calc(100% - var(--c)),0 calc(100% - var(--c)),0 var(--c),calc(var(--c)*.5) var(--c),calc(var(--c)*.5) calc(var(--c)*.5),var(--c) calc(var(--c)*.5));transition:transform .14s,filter .14s}
+.portada .botones button.b::before{content:"";position:absolute;inset:.42cqw;z-index:-1;clip-path:inherit;background:radial-gradient(circle at 1.35cqw 50%,#7a1f2c 0 .34cqw,#fff0b0 .36cqw .52cqw,transparent .54cqw),radial-gradient(circle at calc(100% - 1.35cqw) 50%,#7a1f2c 0 .34cqw,#fff0b0 .36cqw .52cqw,transparent .54cqw),linear-gradient(#ffe58c,#f6c650 46%,#c9822a 54%,#e9ab40);box-shadow:inset 0 0 0 .16cqw #5b2417}
+.portada .botones button.b.sec{color:#ffd978;text-shadow:0 .16cqw 0 #2a0710}
+.portada .botones button.b.sec::before{background:radial-gradient(circle at 1.35cqw 50%,#ffe58c 0 .34cqw,#5b2417 .36cqw .52cqw,transparent .54cqw),radial-gradient(circle at calc(100% - 1.35cqw) 50%,#ffe58c 0 .34cqw,#5b2417 .36cqw .52cqw,transparent .54cqw),linear-gradient(#8a2436,#6b1829 46%,#430d1b 54%,#5c1526)}
+.portada .botones button.b.nueva{color:#f4ffe0;text-shadow:0 .16cqw 0 #0f2a14}.portada .botones button.b.nueva::before{background:linear-gradient(#4f9a58,#3a7f45 46%,#22552c 54%,#2f6d3a)}
+.portada .botones button.b::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:22%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,240,.85),transparent);pointer-events:none}
+.portada .botones button.b:hover,.portada .botones button.b:focus-visible,.mando .portada .botones .b.elegido{transform:scale(1.07);filter:brightness(1.16);outline:0}
+.portada .botones button.b:hover::after,.portada .botones button.b:focus-visible::after,.portada .botones .b.elegido::after{animation:lustre 1.9s ease-in-out infinite}
+.portada .botones button.b:active{transform:scale(.97) translateY(.2cqw);filter:brightness(.94)}
+@keyframes lustre{0%{left:-40%}55%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.portada .botones button.b::after{display:none}}
+.tactil .portada .botones button.b{padding-top:1.9cqw;padding-bottom:2cqw}
