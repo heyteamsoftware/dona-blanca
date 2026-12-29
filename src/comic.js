@@ -8,7 +8,7 @@ const GUION = [
   async p => { p.cartel('Molina de Aragón', ANNO); await p.ms(3000); },
   // La toma de la villa
   async p => { p.ambiente('guerra'); p.particulas('brasas'); p.vin('toma', TODA, { foco: [50, 45], de: 1.22, a: 1.02 }); await p.ms(700);
-    p.cartela('El reino de Castilla y León, al que Doña Blanca creía su aliado…', 5, 6, 70); await p.ms(3300);
+    p.cartela('El reino de Castilla, al que Doña Blanca creía su aliado…', 5, 6, 70); await p.ms(3300);
     p.vin('asalto', [[72, 0], [160, 0], [160, 90], [48, 90]], { entra: 'der', foco: [52, 50], de: 1.02, a: 1.18 }); p.golpe(); await p.ms(700);
     p.cartela('…ataca por sorpresa e invade la ciudad.', 84, 69, 72); await p.ms(500); p.grito('¡Por Castilla!', 133, 14, 64); await p.ms(3300); },
   // Presa en su castillo
