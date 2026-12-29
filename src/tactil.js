@@ -1,5 +1,6 @@
 // Mandos en pantalla para móvil. Cada mano tiene su zona: el dedo no hace falta que acierte justo en el botón y puede deslizarse de uno a otro.
 const TACTIL = matchMedia('(pointer:coarse)').matches || /MolinaApp/.test(navigator.userAgent) || /[?&]tactil/.test(location.search); // ?tactil: para probarlo en el ordenador
+const APP = /MolinaApp/.test(navigator.userAgent); // dentro de la app de Android
 const clave = (teclado, toque) => TACTIL ? toque : teclado; // textos distintos según se juegue con teclado o con los dedos
 const Tactil = { dedos: new Map(), puesto: {},
   // Botón más cercano al dedo dentro de su zona. Al empezar tiene que caer cerca; después, vale el más próximo
@@ -20,3 +21,8 @@ const Tactil = { dedos: new Map(), puesto: {},
 Tactil.inicia();
 // Botón Atrás de Android. Devuelve 'salir' solo en la portada
 window.atras = () => { if ($('.portada')) return 'salir'; if (!UI.abierto) { Ent.pulsado.codice = performance.now(); return ''; } if (UI.alEscape) UI.alEscape(); else if (UI.avanzar) UI.avanzar(); return ''; };
+
+// La app avisa cuando ha bajado una versión nueva: sale un botón en la portada. Si no se pulsa, se usará al volver a abrir la app
+let versionNueva = false;
+window.hayVersion = () => { versionNueva = true; ofreceVersion(); };
+function ofreceVersion() { const b = $('.portada .botones'); if (!versionNueva || !b || $('#aversion')) return; b.insertAdjacentHTML('beforeend', '<button class="b nueva" id="aversion">Nueva versión: actualizar</button>'); $('#aversion').onclick = ev => { ev.stopPropagation(); ev.target.textContent = 'Actualizando…'; fetch('_/aplica').catch(() => { }); }; }

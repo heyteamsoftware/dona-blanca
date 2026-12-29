@@ -224,3 +224,5 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 #cartel{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s}#cartel.ver{opacity:1}
 #cartel .cartel{justify-content:flex-start;padding-top:9cqw}
 @media (prefers-reduced-motion:reduce){.comic *,.cartel *{animation-duration:.01s!important}}
+
+.portada button.b.nueva{background:#3f8a4a;color:#fff6dc}
