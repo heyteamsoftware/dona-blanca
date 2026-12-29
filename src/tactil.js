@@ -25,4 +25,4 @@ window.atras = () => { if ($('.portada')) return 'salir'; if (!UI.abierto) { Ent
 // La app avisa cuando ha bajado una versión nueva: sale un botón en la portada. Si no se pulsa, se usará al volver a abrir la app
 let versionNueva = false;
 window.hayVersion = () => { versionNueva = true; ofreceVersion(); };
-function ofreceVersion() { const b = $('.portada .botones'); if (!versionNueva || !b || $('#aversion')) return; b.insertAdjacentHTML('beforeend', '<button class="b nueva" id="aversion">Nueva versión: actualizar</button>'); $('#aversion').onclick = ev => { ev.stopPropagation(); ev.target.textContent = 'Actualizando…'; fetch('_/aplica').catch(() => { }); }; }
+function ofreceVersion() { const b = $('.portada .botones'); if (!versionNueva || !b || $('#aversion')) return; b.insertAdjacentHTML('beforeend', '<button class="b nueva" id="aversion">Actualizar</button>'); $('#aversion').onclick = ev => { ev.stopPropagation(); ev.target.textContent = 'Actualizando…'; fetch('_/aplica').catch(() => { }); }; }

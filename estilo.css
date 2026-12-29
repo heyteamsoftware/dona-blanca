@@ -264,3 +264,18 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 @keyframes lustre{0%{left:-40%}55%,100%{left:130%}}
 @media (prefers-reduced-motion:reduce){.portada .botones button.b::after{display:none}}
 .tactil .portada .botones button.b{padding-top:1.9cqw;padding-bottom:2cqw}
+
+/* Opciones: canciones a la izquierda, letra a la derecha y mandos abajo */
+.opciones{gap:1.1cqw;padding:2cqw 2.4cqw}.opciones header{display:flex;justify-content:space-between;align-items:center}.opciones .cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:27cqw 1fr;gap:1.8cqw}
+.opciones .discos{display:flex;flex-direction:column;gap:.7cqw}.opciones .discos .n{flex:1;min-height:0;justify-content:center;gap:.25cqw;padding:.3cqw 1.2cqw;position:relative}.opciones .discos .n b{font-size:1.8cqw}.opciones .discos .n small{font-size:1.4cqw}
+.opciones .discos .puesto{background:#6b1829;border-color:#f2c14e}.opciones .discos .sonando::after{content:"♪";position:absolute;right:1cqw;top:50%;transform:translateY(-50%);font-size:2.4cqw;color:#f2c14e}
+.opciones .ficha{min-height:0;display:flex;flex-direction:column;background:#180a11;border:.2cqw solid #7a3b25;padding:1.2cqw 1.6cqw}.opciones h3{font-size:2.3cqw;line-height:1.1;color:#f2c14e}.opciones .autor{font-size:1.5cqw;color:#c9a58f;margin-top:.3cqw}
+.opciones .versos{position:relative;flex:1;min-height:0;overflow-y:auto;margin-top:.8cqw;scrollbar-width:thin;scrollbar-color:#7a3b25 transparent;overscroll-behavior:contain}.opciones h4{font-size:1.35cqw;font-weight:400;letter-spacing:.08em;color:#d9a441;margin:1cqw 0 .3cqw .8cqw}
+.opciones .verso{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;align-items:baseline;width:100%;font:inherit;text-align:left;font-size:1.6cqw;line-height:1.25;color:#e6d3b4;background:none;border:0;border-left:.3cqw solid transparent;padding:.4cqw .6cqw;cursor:pointer}.opciones .verso:only-of-type{grid-template-columns:1fr}
+.opciones .verso span{color:#c2a48f;font-size:1.5cqw}.opciones .verso:hover{background:#2b121c}.opciones .verso.canta{color:#fff3c0;background:#4a1624;border-color:#f2c14e}.opciones .verso.canta span{color:#f0cfa0}
+.opciones .nota,.opciones .autores p{font-size:1.65cqw;line-height:1.35;color:#d8c2a8;margin:.8cqw .8cqw}.opciones .autores b{display:block;color:#f2c14e;font-weight:400}
+.opciones .pie{margin-top:0;align-items:center}.opciones .mandos{flex:1;display:flex;align-items:center;gap:1cqw}.opciones .mandos .b{display:flex;align-items:center;justify-content:center;gap:.8cqw;height:4.4cqw;padding:0 1.4cqw}.opciones .mandos svg{width:1.9cqw;height:1.9cqw;fill:currentColor}#opon{min-width:13cqw}
+.opciones .barra{flex:1;height:4.4cqw;display:flex;align-items:center;cursor:pointer;position:relative}.opciones .barra::before{content:"";position:absolute;left:0;right:0;height:.9cqw;background:#3a1a22;border:.15cqw solid #7a3b25}.opciones .barra i{position:relative;height:.6cqw;background:#f2c14e;max-width:100%}.opciones .reloj{font-variant-numeric:tabular-nums;min-width:9cqw;text-align:right}
+.opciones button:focus-visible,.mando .opciones .elegido{outline:.35cqw solid #fff3c0;outline-offset:-.1cqw}
+.opciones .autores{display:grid;grid-template-columns:1fr 1fr;gap:.6cqw 1.8cqw;align-content:start}.opciones .autores p{margin:.4cqw .4cqw;font-size:1.6cqw}
+.tactil .opciones .verso{font-size:1.85cqw;padding:.65cqw .6cqw}.tactil .opciones .verso span{font-size:1.75cqw}.tactil .opciones .autor,.tactil .opciones h4{font-size:1.6cqw}
