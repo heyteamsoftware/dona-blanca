@@ -1,6 +1,6 @@
 // Motor común de las fases 2 a 5. Aprovecha las reglas del nivel 1 (Cid, golpes, enemigos, muñecos) sobre mapas hechos con datos.
 // Un mapa es una lista de suelos. Macizo: terreno. Fino: plataforma que se atraviesa desde abajo y se baja con escudo y salto.
-const GRAFICOS_FASES = {}, VERSION_DIBUJOS = '?v=my910tgb'; // demo.sh pone aquí la versión, para que el navegador no use dibujos viejos
+const GRAFICOS_FASES = {}, VERSION_DIBUJOS = '?v=my91rsrm'; // demo.sh pone aquí la versión, para que el navegador no use dibujos viejos
 // Hojas con varios cuadros; lo demás son imágenes sueltas
 const CUADROS_FASES = { cidmas: 12, zombi: 12, zombifraile: 12, aragones: 12, aryelmo: 12, gemelo: 16, gemelogolpes: 3, arpaves: 6, ararquero: 6, ararquero2: 6, lanzapiedra: 6, lanzaolla: 6, sancho: 12, blanca: 8, babieca: 12, jinetes: 12, carro: 4, babiecasola: 8, rapto: 8, remate: 4, reyfin: 4, cidduelo: 4, blancacanta: 4, reyduelo: 8, vigias: 4, monjesillas: 4, priora: 8, halconero: 4, halcon: 4, tarasca: 4 };
 const Fases = { claves: [], orden: [],
