@@ -8,6 +8,17 @@ class Cine extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline {
       vec2 q = outTexCoord - .5; c = mix(c, vec3(.62, .05, .06) * (.35 + l), clamp(dot(q, q) * 2.4 * uPulso, 0., .75)); gl_FragColor = vec4(c, t.a); }` }); this.som = [1, 1, 1]; this.luz = [1, 1, 1]; this.aj = [1.1, 1.05, .8, 0]; this.pulso = 0; }
   onPreRender() { this.set2f('uPx', 1 / 384, 1 / 216); this.set3f('uSom', ...this.som); this.set3f('uLuz', ...this.luz); this.set4f('uAj', ...this.aj); this.set1f('uPulso', this.pulso); }
 }
+// Armadura dorada: el azul y el acero del Cid pasan a oro, con un reflejo que la recorre. Piel, cuero y contornos quedan igual. k: de 0 a 1. gris: si también dora el acero (con Babieca no, que es blanca)
+class Dorado extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline {
+  constructor(game) { super({ game, name: 'Dorado', fragShader: `precision mediump float; uniform sampler2D uMainSampler; uniform float uK; uniform float uGris; uniform float uT; varying vec2 outTexCoord;
+    void main() { vec4 t = texture2D(uMainSampler, outTexCoord); if (t.a < .01) { gl_FragColor = t; return; } vec3 c = t.rgb / t.a; float hi = max(c.r, max(c.g, c.b)), lo = min(c.r, min(c.g, c.b)), l = dot(c, vec3(.299, .587, .114));
+      float azul = smoothstep(.05, .15, c.b - max(c.r, c.g * .92)) * smoothstep(.16, .3, hi), gris = (1. - smoothstep(.12, .22, hi - lo)) * smoothstep(.24, .38, l) * uGris, m = max(azul, gris) * uK, q = mix(l, l * 1.55 + .08, azul);
+      vec3 oro = mix(vec3(.38, .19, .05), vec3(.95, .64, .15), smoothstep(.12, .52, q)); oro = mix(oro, vec3(1., .95, .64), smoothstep(.5, .95, q));
+      float b = fract(outTexCoord.x * 2.2 + outTexCoord.y * 1.4 - uT * .55), brillo = smoothstep(.9, .95, b) * (1. - smoothstep(.95, 1., b)); gl_FragColor = vec4((mix(c, oro, m) + vec3(1., .9, .6) * brillo * m * .55) * t.a, t.a); }` }); this.k = 1; this.gris = 1; }
+  onPreRender() { this.set1f('uK', this.k); this.set1f('uGris', this.gris); this.set1f('uT', CALMA ? .2 : (performance.now() / 1000) % 1000); }
+}
+// Viste de oro a un personaje. Devuelve el efecto, para poder subirlo poco a poco
+function dora(o, k = 1) { if (juego.renderer.type !== Phaser.WEBGL) return { k }; if (!Dorado.lista) { juego.renderer.pipelines.addPostPipeline('Dorado', Dorado); Dorado.lista = true; } o.setPostPipeline('Dorado'); const q = o.getPostPipeline('Dorado'), e = Array.isArray(q) ? q[0] : q; e.k = k; return e; }
 // [casilla, tono de las sombras, tono de las luces, saturación, contraste, resplandor]. Entre una y otra se funde
 const COLOR = [[0, [.93, .9, 1.08], [1.04, 1.01, .95], 1.12, 1.07, .5], [62, [.92, .9, 1.08], [1.04, 1, .96], 1.12, 1.07, .5], [84, [.95, .91, 1.03], [1.05, 1.02, .96], 1.09, 1.08, .5], [160, [.96, .91, 1.02], [1.06, 1.02, .95], 1.1, 1.08, .52], [248, [.94, .91, 1.04], [1.05, 1.02, .96], 1.09, 1.08, .5], [282, [.94, .91, 1.06], [1.05, 1.01, .96], 1.09, 1.09, .5], [362, [.92, .9, 1.08], [1.04, 1, .96], 1.12, 1.08, .52], [390, [.88, .88, 1.13], [1.05, .99, 1], 1.12, 1.1, .6], [430, [.86, .89, 1.13], [1.03, .99, 1.01], 1.08, 1.11, .6], [456, [.91, .9, 1.1], [1.05, 1, .96], 1.13, 1.08, .55]], TORMENTA = [[.72, .9, 1.1], [.92, 1, 1.05], .92, 1.15, .65];
 const FLORA = [[1, 57, ['amapola', 'romero', 'retama', 'cardo', 'espiga', 'amapola', 'piedras', 'zarza', 'espiga'], 3], [57.5, 61, ['junco'], 1.3], [73, 75, ['junco', 'zarza'], 1.6], [365, 388, ['retama', 'amapola', 'cardo', 'espiga', 'romero'], 2.6], [455, 479, ['espiga', 'amapola', 'retama', 'romero', 'piedras', 'cardo'], 2.8]];
