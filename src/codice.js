@@ -3,7 +3,7 @@ const capital = t => { const q = t.match(/^((?:El|La|Los|Las|Doña) )?(\S)(.*)$/
 // Lugares del mapa: centro y radio en la lámina (708 x 398), y sitio del nombre
 const MAPA = [['villa', 660, 238, 100, 634, 334, 'Puerta de la villa'], ['tiendas', 578, 244, 96, 592, 262, 'Las Tiendas'], ['sanpedro', 492, 196, 78, 490, 250, 'San Pedro'], ['alcaide', 390, 222, 96, 392, 264, 'Plaza Mayor'], ['sanmiguel', 296, 220, 74, 298, 262, 'San Miguel'], ['vino', 224, 206, 66, 226, 240, 'La taberna'], ['bano', 172, 214, 62, 200, 292, 'Puerta del Baño'], ['puente', 96, 236, 128, 80, 292, 'Puente Viejo'], ['castillo', 400, 88, 190, 400, 152, 'El castillo']];
 // Qué parte del dibujo se ve en el pergamino, de arriba (0) a abajo (100)
-const FOCO = { villa: 88, tiendas: 80, bano: 88, sanmiguel: 60, alcaide: 25, vino: 40, puente: 60 };
+const FOCO = { torrearagon: 5, villa: 88, tiendas: 80, bano: 88, sanmiguel: 60, alcaide: 25, vino: 40, puente: 60 };
 Object.assign(UI, {
   // Si la letra del aparato es más ancha, el texto encoge hasta caber
   ajusta(el) { let k = 1; while (el && el.scrollHeight > el.clientHeight + 1 && k > .7) { k -= .04; el.style.fontSize = `calc(var(--letra) * ${k})`; } },
