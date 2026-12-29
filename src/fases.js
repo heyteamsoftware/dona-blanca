@@ -1,9 +1,9 @@
 // Motor común de las fases 2 a 5. Aprovecha las reglas del nivel 1 (Cid, golpes, enemigos, muñecos) sobre mapas hechos con datos.
 // Un mapa es una lista de suelos. Macizo: terreno. Fino: plataforma que se atraviesa desde abajo y se baja con escudo y salto.
 const GRAFICOS_FASES = {};
-const PAQUETES = { comun: { src: 'src/graficos_comun.js?v=my8su0ef' }, f2: { src: 'src/graficos_f2.js?v=my8su0ef' }, f3: { src: 'src/graficos_f3.js?v=my8su0ef' }, f4: { src: 'src/graficos_f4.js?v=my8su0ef' }, f5: { src: 'src/graficos_f5.js?v=my8su0ef' } };
+const PAQUETES = { comun: { src: 'src/graficos_comun.js?v=my8tacti' }, f2: { src: 'src/graficos_f2.js?v=my8tacti' }, f3: { src: 'src/graficos_f3.js?v=my8tacti' }, f4: { src: 'src/graficos_f4.js?v=my8tacti' }, f5: { src: 'src/graficos_f5.js?v=my8tacti' } };
 // Hojas con varios cuadros; lo demás son imágenes sueltas
-const CUADROS_FASES = { cidmas: 12, zombi: 12, aragones: 12, aryelmo: 12, arpaves: 6, ararquero: 6, ararquero2: 6, lanzapiedra: 6, lanzaolla: 6, sancho: 12, blanca: 8, babieca: 12, jinetes: 12, carro: 4, babiecasola: 3 };
+const CUADROS_FASES = { cidmas: 12, zombi: 12, zombifraile: 12, aragones: 12, aryelmo: 12, arpaves: 6, ararquero: 6, ararquero2: 6, lanzapiedra: 6, lanzaolla: 6, sancho: 12, blanca: 8, babieca: 12, jinetes: 12, carro: 4, babiecasola: 3 };
 const Fases = { claves: [], orden: [],
   // Los dibujos de cada fase se piden al entrar en ella, para que el título salga igual de rápido
   async carga(ps) { await Promise.all(ps.map(p => PAQUETES[p].hecho ||= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = PAQUETES[p].src; s.onload = ok; s.onerror = () => { PAQUETES[p].hecho = null; mal(new Error('No se pudo cargar ' + p)); }; document.head.append(s); })));
@@ -28,7 +28,7 @@ class Mapa {
   sobreFina(o) { this.ref = o.y; this.holgura = 14; this.altura(o.x); return !!(this.pisado && this.pisado.fino); }
   tipoEn(px) { this.altura(px); const s = this.pisado; return s ? { campo: 'hierba', madera: 'madera', tejado: 'teja' }[s.piel] || 'piedra' : 'piedra'; }
   // Rejilla de choques: solo el terreno macizo y los muros
-  casillas() { const m = Array.from({ length: this.alto }, () => Array(this.ancho).fill(-1)); for (const s of this.suelos) if (!s.fino) for (let x = Math.floor(s.a / TAM); x < Math.min(this.ancho, Math.ceil(s.b / TAM)); x++) { let h = 0; for (let i = -9; i < 25; i++) { const q = x * TAM + i; if (q >= s.a - 1 && q <= s.b + 1) h = Math.max(h, this.alturaDe(s, q)); } for (let j = Math.ceil(h / TAM); j < Math.min(this.alto, s.hasta || this.alto); j++) m[j][x] = T.tierra; }
+  casillas() { const m = Array.from({ length: this.alto }, () => Array(this.ancho).fill(-1)); for (const s of this.suelos) if (!s.fino) for (let x = Math.floor(s.a / TAM); x < Math.min(this.ancho, Math.ceil(s.b / TAM)); x++) { let h = 0; for (let i = -9; i < 25; i++) { const q = x * TAM + i; h = Math.max(h, q < s.a ? s.p[0][1] * TAM : q > s.b ? s.p[s.p.length - 1][1] * TAM : this.alturaDe(s, q)); } /* en las puntas cuenta el pie del primer peldaño: si no, se choca con él al llegar andando */ /* 3 píxeles más abajo: sobre el suelo manda la curva, y la rejilla nunca asoma como un escalón */ for (let j = Math.ceil((h + 3) / TAM); j < Math.min(this.alto, s.hasta || this.alto); j++) m[j][x] = T.tierra; }
     for (const [a, b, y, z] of this.muros) for (let x = a; x <= b; x++) for (let j = y; j <= z; j++) if (m[j] && x < this.ancho) m[j][x] = T.piedra; return m; }
 }
 
@@ -86,14 +86,18 @@ class Fase extends Nivel1 {
       if (t === 'madera') { for (let x = 0; x < w; x += 12) { const k = (x / 12 * 7 + n) % 3; p(x, 0, Math.min(11, w - x), 6, ['#8a5630', '#7a4a2a', '#96603a'][k]); p(x, 0, Math.min(11, w - x), 1, '#c08a52'); p(x + 2, 3, 6, 1, '#5b3420'); } p(0, 6, w, 2, '#2f1a14'); [4, w - 9].forEach(x => { p(x, 8, 5, 5, '#5b3420'); for (let i = 0; i < 9; i++) p(x + (x < w / 2 ? -4 + i : 8 - i) * 1, 13 + i, 3, 1, '#4a2a1a'); }); }
       else { const im = IMAGENES.sillar; for (let x = 0; x < w; x++) { const b = 10 + Math.round(2.2 * Math.sin(x * .5 + n) + 1.6 * Math.sin(x * 1.3)), q = Math.min(1, Math.min(x, w - 1 - x) / 5); g.drawImage(im, (x + n * 31) % im.width, 3, 1, 12, x, 0, 1, Math.max(4, b * (.5 + .5 * q))); } g.globalCompositeOperation = 'source-atop'; g.fillStyle = t === 'cripta' ? 'rgba(20,44,52,.6)' : 'rgba(40,24,30,.3)'; g.fillRect(0, 0, w, 30); g.fillStyle = t === 'cripta' ? '#8fa8a0' : '#e0b48c'; g.fillRect(0, 0, w, 1); g.globalCompositeOperation = 'source-over'; contorno(g, w, h + 30); } })).setOrigin(0).setDepth(s.prof ?? 3.4); }
   prop(k, x, y, d = 1.2, o = {}) { if (!this.textures.exists(k)) return null; MUNDO.ref = -9999; const im = this.add.image(x, y ?? altura(x) + 2, k).setOrigin(.5, 1).setDepth(d); if (o.espejo) im.setFlipX(true); if (o.escala) im.setScale(o.escala); if (o.tinte) im.setTint(o.tinte); return im; }
+  // Hachón de pie, clavado en el suelo. Donde el fondo se mueve a otro ritmo (criptas, muralla) no se puede colgar nada de la pared
+  hachon(tx, ty) { MUNDO.ref = ty === undefined ? -9999 : ty * TAM - 12; MUNDO.fino = 14; const x = tx * TAM, y = altura(x); if (y === null) return; this.teas.push(Object.assign(this.add.image(x, y + 2, 'tedero').setOrigin(.5, 1).setDepth(1.6), { f: x * .37 })); this.faroles.push(this.add.image(x, y - 38, 'halo').setBlendMode(Phaser.BlendModes.ADD).setDepth(1.65).setScale(.95)); }
   antorcha(x, y, gira) { const m = gira ? -1 : 1; this.teas.push(Object.assign(this.add.image(x, y, 'tea').setDepth(1.3).setFlipX(!!gira), { f: x * .37 })); this.faroles.push(this.add.image(x + 4 * m, y - 12, 'halo').setBlendMode(Phaser.BlendModes.ADD).setDepth(1.4).setScale(.85)); }
-  escala(x, y0, y1) { const X = x * TAM, a = y0 * TAM, b = y1 * TAM; this.escalas.push({ x: X, a, b }); return this.add.image(X, a - 10, this.lienzo('escala' + x + '_' + y0, 18, b - a + 12, g => { const p = lapiz(g), H = b - a + 12; for (let y = 6; y < H; y += 8) { p(2, y, 14, 3, '#7a4a2a'); p(2, y, 14, 1, '#b07a4a'); } [1, 14].forEach(q => { p(q, 0, 3, H, '#6b3f26'); p(q, 0, 1, H, '#a8714a'); }); contorno(g, 18, H); })).setOrigin(.5, 0).setDepth(3.3); }
+  escala(x, y0, y1) { const X = x * TAM, a = y0 * TAM, b = y1 * TAM; this.escalas.push({ x: X, a, b }); return this.add.image(X, a - 10, this.lienzo('escala' + x + '_' + y0, 36, b - a + 12, g => { const p = lapiz(g), H = b - a + 12; for (let y = 6; y < H; y += 8) { p(3, y, 30, 3, '#7a4a2a'); p(3, y, 30, 1, '#b07a4a'); } [1, 31].forEach(q => { p(q, 0, 4, H, '#6b3f26'); p(q, 0, 1, H, '#a8714a'); }); contorno(g, 36, H); })).setOrigin(.5, 0).setDepth(3.3); }
   /* ---- Gente ---- */
   pone(K, tx, extra = {}, ty) { MUNDO.ref = ty === undefined ? -9999 : ty * TAM - 30; MUNDO.fino = 22; const y = altura(tx * TAM); return y === null ? null : this.pon(K, tx * TAM, y + 1, extra); }
   figura(k, x, f, d = 4.6, y) { MUNDO.ref = y ?? -9999; return this.add.sprite(x, y ?? altura(x) + 1, k, f).setOrigin(.5, 1).setDepth(d); }
   async di(q, t, ms, habla) { Bocadillos.di(this, q, t, ms, q === this.cid ? 54 : q.alto || 50); const h = this.t + ms; let sale = false; this.espera(ms + 120, true).then(() => sale = true); while (!sale) { if (habla) habla(this.t < h - 500 && (this.t / 170 | 0) % 2 === 1); await this.espera(16); } if (habla) habla(false); }
   async camina(x, tope = 6000) { const c = this.cid, d = Math.sign(x - c.x) || 1; if (Math.abs(x - c.x) > 4) { this.mando = d; await this.hasta(() => (x - c.x) * d <= 2, tope); } this.mando = 0; c.setVelocityX(0); }
   mirar(d) { const c = this.cid; c.dir = d; c.setFlipX(d < 0); }
+  // Tropa escogida: para más golpes, se repone antes y los que tiran sueltan dos o tres flechas seguidas
+  elite(o) { if (!o || o instanceof Campeon) return; if (o.T) o.T = { ...o.T, para: Math.min(.86, o.T.para * 1.45 + .18), guarda: 1100, alza: o.T.alza * .9 }; if (o instanceof Arquero) o.rafaga = o instanceof Arquero2 ? 3 : 2; else if (o instanceof Ballestero) { const n = o instanceof Pavesero ? 3 : 2, e = this; o.suelta = function (x, y, tiro) { for (let i = 0; i < n; i++) i ? e.time.delayedCall(i * 270, () => { if (this.active && this.est !== 'muerto' && !this.reac) tiro(x, y); }) : tiro(x, y); }; } }
   // Cambia de escena con fundido, conservando la vida
   async sale(k, d = {}) { if (this.saliendo) return; this.saliendo = true; this.escena = true; const c = this.cid; this.cameras.main.fadeOut(700); await this.espera(760); Bocadillos.limpia(); $('#aviso').classList.remove('ver'); const falta = Fases.escenas[k].paquetes.filter(p => !PAQUETES[p].hecho); if (falta.length) UI.aviso('Cargando…', 1500); await Fases.carga(Fases.escenas[k].paquetes); this.scene.start(k, { vida: Math.max(1, c.vida), extra: c.extra, ...d }); }
   /* ---- Cada cuadro ---- */
@@ -116,7 +120,7 @@ class Fase extends Nivel1 {
   // Una sola vez al cumplirse algo
   una(k, si, f) { if (!si || this.zonasHechas.has(k)) return; this.zonasHechas.add(k); f(); }
   /* ---- Escalas de mano: se sube con el salto y se baja con el escudo ---- */
-  trepa(c) { const E = window.EntReal, L = this.escalas.find(l => Math.abs(c.x - l.x) < 9 && c.y > l.a - 3 && c.y <= l.b + 8), listo = !this.escena && !c.hundido && this.t > c.gol + 260;
+  trepa(c) { const E = window.EntReal, L = this.escalas.find(l => Math.abs(c.x - l.x) < 15 && c.y > l.a - 3 && c.y <= l.b + 8), listo = !this.escena && !c.hundido && this.t > c.gol + 260;
     if (!c.sube) { if (!L || !listo || c.carga || c.esp || this.t < (c.sinEscala || 0)) return false; const arriba = E.salto && c.y > L.a + 10, abajo = E.abajo && c.y < L.b - 10 && c.y <= L.a + 4; if (!arriba && !abajo) return false; if (abajo && !E.tomar('abajo', 400)) return false; E.tomar('salto', 1e4); c.sube = L; c.rec = 0; this.postura(false); c.body.setAllowGravity(false); c.body.setGravityY(0); c.baja = this.t + 200; if (abajo) c.y += 6; }
     const l = c.sube, fuera = () => { c.sube = null; c.body.setAllowGravity(true); c.setTexture('cid', 0); this.postura(false); c.suelo = -999; c.sinEscala = this.t + 250; return false; };
     if (!listo) return fuera(); c.setVelocityX(0); c.x += (l.x - c.x) * .3; const v = E.salto ? -66 : E.abajo ? 78 : 0; c.setVelocityY(v); c.baja = this.t + 60;
@@ -142,7 +146,9 @@ class Fase extends Nivel1 {
 }
 // Minijefe provisional: el hombre de armas, más duro y con barra de vida
 class Campeon extends Macero {
-  constructor(e, x, y) { super(e, x, y); this.vida = this.max = 9; this.nombre = 'El Campeón'; }
-  paso() { if (this.nombre && Math.abs(this.scene.cid.x - this.x) < 250) UI.jefe(this.nombre, this.vida / this.max); super.paso(); }
+  constructor(e, x, y) { super(e, x, y); this.vida = this.max = 15; this.nombre = 'El Campeón'; }
+  paso() { if (this.nombre && Math.abs(this.scene.cid.x - this.x) < 250) UI.jefe(this.nombre, this.vida / this.max); super.paso(); if (this.est === 'quieto' && this.cubre > this.scene.t + 1500) this.cubre = this.scene.t + 1500; }
+  // Se cubre por reflejo más de la mitad de las veces, y vuelve a cubrirse antes. El ataque cargado sigue abriéndole la guardia, y tras fallar un mazazo está vendido
+  golpeado(n, fuerte) { const e = this.scene, c = e.cid; if (this.est === 'cubre' && this.dt > 1400) this.cubre = Math.min(this.cubre, e.t + 1200); if (this.est === 'quieto' && !fuerte && Math.sign(c.x - this.x || 1) === this.dir && Math.random() < .6) { this.pon('cubre'); this.t0 -= 600; this.setVelocityX(0); this.setFrame(10); } return super.golpeado(n, fuerte); }
   morir(f) { UI.jefe(null); son('vencejefe'); this.nombre = null; super.morir(f); }
 }

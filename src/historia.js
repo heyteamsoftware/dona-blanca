@@ -107,4 +107,4 @@ const NIVELES = [
   { titulo: 'El rescate', sub: 'Tras el rey Sancho', dibujo: 'rescate', listo: true, beta: true, entrada: 'persecucion' }
 ];
 // Puntos de entrada para probar cada parte sin jugar lo anterior: [rótulo, nivel, punto de control, escena]
-const ATAJOS = [['Principio', 0, 0], ['Basilisco', 0, 5], ['Iglesia', 1, 0, 'iglesia'], ['Criptas', 1, 0, 'cripta'], ['Morería', 1, 0, 'moreria'], ['Batalla', 2, 1, 'muralla'], ['Rey Sancho', 3, 0, 'alcoba'], ['Duelo final', 4, 0, 'duelo']];
+const ATAJOS = [['Principio', 0, 0], ['Basilisco', 0, 5], ['Iglesia', 1, 0, 'iglesia'], ['Criptas', 1, 0, 'cripta'], ['Morería', 1, 0, 'moreria'], ['Batalla', 2, 2, 'muralla'], ['Rey Sancho', 3, 0, 'alcoba'], ['Duelo final', 4, 0, 'duelo']];

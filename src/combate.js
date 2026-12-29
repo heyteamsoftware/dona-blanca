@@ -43,7 +43,7 @@ Object.assign(Caballero.prototype, { basico: true,
   golpeado(n, fuerte) { const e = this.scene, c = e.cid, frente = Math.sign(c.x - this.x || 1) === this.dir, tanda = e.t - (this.tGolpe ?? -9999) < 950, cruza = this.est === 'tajo' && !this.dado && this.dt < 160;
     if (this.est !== 'muerto' && !fuerte && !this.reac && frente && !tanda && (cruza || (this.est === 'quieto' && e.t > (this.guardia || 0) && Math.random() < this.T.para))) { this.para(cruza || Math.random() < .5); return false; }
     return Enemigo.prototype.golpeado.call(this, n, fuerte); },
-  para(espada) { const e = this.scene, c = e.cid, d = this.dir, x = (c.x + this.x) / 2 + d * 2, y = this.y - (espada ? 32 : 26); this.guardia = e.t + 2600; this.dado = true; this.est = 'quieto'; this.reac = { q: 'guarda', t: e.t }; if (this.base === 'caballero') this.setTexture('soldadoguardia', espada ? 1 : 0); else this.setTexture(this.base, 6); this.setVelocityX(-d * (espada ? 62 : 38));
+  para(espada) { const e = this.scene, c = e.cid, d = this.dir, x = (c.x + this.x) / 2 + d * 2, y = this.y - (espada ? 32 : 26); this.guardia = e.t + (this.T.guarda || 2600); this.dado = true; this.est = 'quieto'; this.reac = { q: 'guarda', t: e.t }; if (this.base === 'caballero') this.setTexture('soldadoguardia', espada ? 1 : 0); else this.setTexture(this.base, 6); this.setVelocityX(-d * (espada ? 62 : 38));
     c.retro = e.t + (espada ? 170 : 120); c.vRetro = e.hayPiso(c.x + d * 16, c.y + 4) ? d * (espada ? 95 : 60) : 0; e.fx.choque(x, y, espada); son(espada ? 'choque' : 'bloqueo', this.x); e.para(espada ? 120 : 55); vibra(espada ? 30 : 18, .6); if (espada) e.camaraTiembla(); }
 });
 Object.assign(Ballestero.prototype, { basico: true });
