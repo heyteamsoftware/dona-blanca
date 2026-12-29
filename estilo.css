@@ -414,3 +414,24 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .ranking ol{list-style:none;margin:0;padding:0;font-size:1.85cqw;font-variant-numeric:tabular-nums}.ranking li{display:flex;gap:.8cqw;padding:.42cqw 0;border-top:.1cqw solid rgba(217,164,65,.2)}.ranking i{font-style:normal;color:#c9a58f;width:1.6cqw;text-align:right}.ranking b{flex:1;font-weight:400;color:#f3e3c3}.ranking span{color:#ffe9a8}
 .ranking li:first-child b,.ranking li:first-child i{color:#f2c14e}.ranking .libre b,.ranking .libre i{color:#6d4a4a!important}.ranking .mio{background:rgba(242,193,78,.16)}
 #bocadillos .bocadillo:not(.ancho){width:max-content}
+
+/* Códice en una hoja larga: se despliega y se lee hacia abajo */
+.codlargo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;cursor:default}
+.codlargo .rollo{position:relative;width:98cqw;height:49cqw;padding:5.4cqw 12.6cqw 5.2cqw;color:#3b2218;background:url(img/pergamino_ancho.png) 0 0/100% 100%}
+.larga{--letra:2.05cqw;height:100%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;font-size:var(--letra);line-height:1.42;padding:0 1.6cqw 2cqw .4cqw;position:relative;scrollbar-width:auto;scrollbar-color:#a3231f rgba(122,59,37,.18)}
+.tactil .larga{--letra:2.3cqw}
+.larga::after{content:"";display:block;clear:both}.larga h2{font-size:1.6em;line-height:1.1;color:#8e1f1c;font-weight:700;text-align:center;margin-bottom:.4em}.larga h3{font-size:1.15em;color:#8e1f1c;margin:.7em 0 .3em}.larga h3 small{font-weight:400;color:#7a4a2c;font-size:.8em}
+.larga>p,.larga blockquote{margin-bottom:.75em}.larga .sub{color:#7a4a2c;font-style:italic;text-align:center;margin-top:-.4em}
+#capa .larga img.lamina,#capa .larga img.retrato{float:left;border:.3cqw solid #c9973a;outline:.15cqw solid #5a2c26;margin:.3cqw 2.2cqw 1cqw .3cqw;image-rendering:pixelated}#capa .larga img.lamina{width:27cqw}#capa .larga img.retrato{width:19cqw}
+.larga .basico{font-size:1.15em;line-height:1.35;color:#5a2018}.larga blockquote{border-left:.4cqw solid #a3231f;padding-left:1.1cqw;overflow:hidden}.larga blockquote em{display:block;color:#24489a;font-size:1.08em}.larga blockquote small{display:block;font-size:.88em;color:#5a4034}
+.larga .licencia{color:#4a2a1c;clear:both;background:rgba(201,151,58,.2);padding:.7cqw 1cqw}.larga .licencia b{color:#8e1f1c}.larga .fuente{font-size:.82em;color:#6b4a3a}
+.rollo .mas{z-index:1;position:absolute;left:50%;bottom:2.5cqw;width:4.4cqw;height:3cqw;margin-left:-2.2cqw;display:none;place-items:center;font-style:normal;font-size:2.8cqw;line-height:1;color:#fff6de;background:#a3231f;border-radius:1.5cqw;box-shadow:0 .2cqw 0 #5b1a24;pointer-events:none;animation:masabajo 1.1s ease-in-out infinite alternate}.rollo.hay .mas{display:grid}@keyframes masabajo{to{transform:translateY(.7cqw)}}
+.rollo::after{content:"";position:absolute;left:12.6cqw;right:14.6cqw;bottom:5.2cqw;height:4cqw;pointer-events:none;background:linear-gradient(transparent,#f3e3c0);opacity:0}.rollo.hay::after{opacity:1}
+button.sec{display:flex;align-items:center;gap:1cqw;width:100%;font:inherit;color:#8e1f1c;text-align:left;background:rgba(201,151,58,.24);border:0;border-left:.5cqw solid #a3231f;padding:.75cqw 1.2cqw;margin-bottom:.5cqw;cursor:pointer}button.sec b{flex:1;font-size:1.12em}button.sec small{color:#7a4a2c;font-size:.88em}button.sec::after{content:"▾";font-size:1.25em;line-height:1;transition:transform .18s}button.sec[aria-expanded=true]::after{transform:rotate(180deg)}button.sec:hover{background:rgba(201,151,58,.42)}
+.larga .dentro{padding:.2cqw .6cqw 1.2cqw}.larga .dentro[hidden]{display:none}.larga .lista{display:grid;grid-template-columns:1fr 1fr;gap:.2cqw 2cqw}.larga button.e{padding:.5cqw .4cqw;width:100%}#capa .larga button.e img,.larga button.e i{width:6cqw;height:3.8cqw}
+.larga .hazana{padding:.35em 0;border-bottom:.12cqw solid #d8bd90}.larga .hazana b{display:inline-block;min-width:17em;color:#5a2018}
+.cotejo{display:grid;grid-template-columns:1fr 1fr;gap:.35em 2cqw}.cotejo .cab{font-size:.85em;color:#7a4a2c}.cotejo .viejo{font-style:italic;color:#24489a}.cotejo .falta{color:#b08c62}
+.codlargo nav{display:flex;gap:1.4cqw;justify-content:center;min-height:3.6cqw}.tactil .codlargo nav .b{padding:.8cqw 2.4cqw;font-size:2cqw}.codlargo button:focus-visible{outline:.3cqw solid #24489a;outline-offset:.1cqw}
+.mando #capa button.sec.elegido{outline:none!important;background:#a3231f;color:#fff6dc}.mando #capa button.sec.elegido small{color:#f2c14e}
+.mando .codlargo nav::after{content:"A: abrir · B: volver";align-self:center;font-size:1.7cqw;color:#f3e3c3;margin-left:1cqw}.mando .lectura nav::after{content:"Arriba y abajo: leer · B: volver"}
+@media (prefers-reduced-motion:reduce){.rollo .mas{animation:none}}

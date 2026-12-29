@@ -2,7 +2,7 @@
 // tipo de frase: 'cita' = consta en una fuente; 'atribuida' = la tradición se la atribuye.
 // basico = lo que se lee en el pergamino, durante la partida. texto + mas = lo que cuenta el códice.
 // Los versos del Cantar siguen la edición de R. Menéndez Pidal (Poema de mio Cid, Clásicos Castellanos).
-const VERSION_JUEGO = '0.10'; // la que sale abajo en la portada y la que lleva el APK (herramientas/apk.sh)
+const VERSION_JUEGO = '0.11'; // la que sale abajo en la portada y la que lleva el APK (herramientas/apk.sh)
 const ANNO = 1286; // año en que ocurre el juego: sale en los carteles y en el códice
 const ADELANTO = ANNO === 1286 ? '' : ` El juego lo adelanta a ${ANNO}.`;
 const LUGARES = {
