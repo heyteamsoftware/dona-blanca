@@ -1,6 +1,6 @@
 // Motor común de las fases 2 a 5. Aprovecha las reglas del nivel 1 (Cid, golpes, enemigos, muñecos) sobre mapas hechos con datos.
 // Un mapa es una lista de suelos. Macizo: terreno. Fino: plataforma que se atraviesa desde abajo y se baja con escudo y salto.
-const GRAFICOS_FASES = {}, VERSION_DIBUJOS = '?v=my935z0o'; // demo.sh pone aquí la versión, para que el navegador no use dibujos viejos
+const GRAFICOS_FASES = {}, VERSION_DIBUJOS = '?v=my947mqv'; // demo.sh pone aquí la versión, para que el navegador no use dibujos viejos
 // Hojas con varios cuadros; lo demás son imágenes sueltas
 const CUADROS_FASES = { cidmas: 12, zombi: 12, zombifraile: 12, aragones: 12, aryelmo: 12, gemelo: 16, gemelogolpes: 3, arpaves: 6, ararquero: 6, ararquero2: 6, lanzapiedra: 6, lanzaolla: 6, sancho: 12, blanca: 8, babieca: 12, jinetes: 12, carro: 4, babiecasola: 8, rapto: 8, remate: 4, reyfin: 4, cidduelo: 4, blancacanta: 4, reyduelo: 8, vigias: 4, monjesillas: 4, priora: 8, halconero: 4, halcon: 4, tarasca: 4 };
 const Fases = { claves: [], orden: [],
@@ -195,9 +195,9 @@ class Fase extends Nivel1 {
 // Minijefe provisional: el hombre de armas, más duro y con barra de vida
 class Campeon extends Macero {
   constructor(e, x, y) { super(e, x, y); this.vida = this.max = 15; this.nombre = 'El Campeón'; }
-  paso() { if (this.nombre && Math.abs(this.scene.cid.x - this.x) < 250) UI.jefe(this.nombre, this.vida / this.max); super.paso(); if (this.est === 'quieto' && this.cubre > this.scene.t + 1500) this.cubre = this.scene.t + 1500; }
+  paso() { if (this.oculto) return; if (this.nombre && Math.abs(this.scene.cid.x - this.x) < 250) UI.jefe(this.nombre, this.vida / this.max); super.paso(); if (this.est === 'quieto' && this.cubre > this.scene.t + 1500) this.cubre = this.scene.t + 1500; }
   // Se cubre por reflejo más de la mitad de las veces, y vuelve a cubrirse antes. El ataque cargado sigue abriéndole la guardia, y tras fallar un mazazo está vendido
-  golpeado(n, fuerte) { const e = this.scene, c = e.cid; /* el primer ataque cargado lo pilla por sorpresa; desde entonces se cubre siempre */ if (fuerte && this.E === 1 && this.est !== 'muerto') { if (this.sabe) { this.mira(); this.pon('cubre'); this.setVelocityX(0); this.setFrame(11); this.tocado = e.t + 220; son('bloqueo', this.x); son('choque', this.x); e.fx.choque(this.x + this.dir * 20, this.y - 34, true); e.camaraTiembla(); c.retro = e.t + 240; c.vRetro = this.dir * 210; return false; } this.sabe = true; } if (this.est === 'cubre' && this.dt > 1400) this.cubre = Math.min(this.cubre, e.t + 1200); if (this.est === 'quieto' && !fuerte && Math.sign(c.x - this.x || 1) === this.dir && Math.random() < .6) { this.pon('cubre'); this.t0 -= 600; this.setVelocityX(0); this.setFrame(10); } return super.golpeado(n, fuerte); }
+  golpeado(n, fuerte) { const e = this.scene, c = e.cid; /* el primer ataque cargado lo pilla por sorpresa; desde entonces se cubre siempre */ if (fuerte && this.E === 1 && this.est !== 'muerto') { if (this.sabe) { this.mira(); this.pon('cubre'); this.setVelocityX(0); this.setFrame(11); this.tocado = e.t + 220; son('bloqueo', this.x); son('choque', this.x); e.fx.choque(this.x + this.dir * 20, this.y - 34, true); e.camaraTiembla(); c.retro = e.t + 240; c.vRetro = this.dir * 210; return false; } this.sabe = true; } if (this.est === 'cubre' && this.dt > 1400) this.cubre = Math.min(this.cubre, e.t + 1200); if (this.est === 'quieto' && !fuerte && Math.sign(c.x - this.x || 1) === this.dir && Math.random() < (this.reflejo ?? .6)) { this.pon('cubre'); this.t0 -= 600; this.setVelocityX(0); this.setFrame(10); } return super.golpeado(n, fuerte); }
   morir(f) { UI.jefe(null); son('vencejefe'); this.nombre = null; super.morir(f); }
 }
 Nivel1.prototype.anima = Fase.prototype.anima; // también en el desenlace del nivel 1

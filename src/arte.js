@@ -57,7 +57,7 @@ const POSTALES = {
 const IMAGENES = {};
 const cargarGraficos = () => Promise.all(Object.entries(GRAFICOS).map(async ([k, src]) => { const i = new Image(); i.src = src; await i.decode(); IMAGENES[k] = i; }).concat((async () => { const i = new Image(); i.src = 'img/fases/sanfrancisco.png'; await i.decode(); IMAGENES.sanfrancisco = i; })().catch(() => { }))); // esta también sale en las postales del menú y del códice
 const _img = {};
-function imagen(tipo, k) { if (tipo === 'r') return GRAFICOS['r' + k]; const id = tipo + k; if (_img[id]) return _img[id]; const c = document.createElement('canvas'); c.width = 192; c.height = 144; POSTALES[k](c.getContext('2d'));
+function imagen(tipo, k) { if (tipo === 'r' ? PERSONAJES[k] && PERSONAJES[k].img : LUGARES[k] && LUGARES[k].img) return `img/codice/${tipo === 'r' ? 'r' : ''}${k}.png${VERSION_DIBUJOS}`; if (tipo === 'r') return GRAFICOS['r' + k]; const id = tipo + k; if (_img[id]) return _img[id]; const c = document.createElement('canvas'); c.width = 192; c.height = 144; POSTALES[k](c.getContext('2d'));
   return _img[id] = c.toDataURL(); }
 
 function crearArte(esc) {

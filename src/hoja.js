@@ -4,7 +4,7 @@ Object.assign(UI, {
   colaTira: [], verTira: null,
   verso(n, tengo) { this.ponTira('verso', `<em>${VERSOS[n]}</em><span class="trozos" aria-label="${tengo.length} de ${VERSOS.length} versos">${VERSOS.map((_, i) => `<i class="${tengo.includes(i) ? 'si' : ''}"></i>`).join('')}</span>`, 3000);
     if (tengo.length === VERSOS.length) this.ponTira('verso todo', '<b>¡El Cantar, completo!</b> Léelo en el códice', 2600); },
-  guardado(id) { const l = LUGARES[id]; Guardado.ver('l:' + id); if (l) this.ponTira('lugar', `<img src="${this.libroMini()}" alt=""><span>Códice: <b>${l.titulo}</b></span>`, 2000, 'pergamino'); },
+  guardado(id) { const p = id.startsWith('p:') && PERSONAJES[id.slice(2)], l = p ? { titulo: p.nombre } : LUGARES[id]; Guardado.ver(p ? id : 'l:' + id); if (l) this.ponTira('lugar', `<img src="${this.libroMini()}" alt=""><span>Códice: <b>${l.titulo}</b></span>`, 2000, 'pergamino'); },
   ponTira(clase, html, ms, ruido) { this.colaTira.push({ clase, html, ms, ruido }); if (!this.verTira) this.sigueTira(); },
   // ¿Hay alguien hablando arriba, donde va la tira? Entonces la tira espera a que acabe
   arribaHablan() { const m = $('#marco').getBoundingClientRect(), y = m.top + m.height * .13; return [...document.querySelectorAll('#bocadillos .bocadillo')].some(b => { const r = b.getBoundingClientRect(); return r.height && r.top < y && r.right > m.left + m.width * .2 && r.left < m.left + m.width * .82; }); },

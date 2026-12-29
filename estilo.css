@@ -351,15 +351,23 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 @keyframes credito{from{opacity:0;transform:translateY(1.6cqw)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.creditos>*{animation-duration:.01s;animation-delay:0s!important}}
 
-.superado{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#341522,#0d050a 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;text-align:center}
-.superado>small{font-size:2.2cqw;color:#d9b48f}
-.superado h2{font-size:6.6cqw;line-height:1.05;color:#f2c14e;text-shadow:0 .35cqw 0 #5b1a24;animation:elfinletra .6s cubic-bezier(.2,1.5,.4,1)}
-.superado .datos{gap:4.6cqw;margin:1.4cqw 0;align-items:flex-start;justify-content:center}
-.superado .datos p{align-items:center;gap:.3cqw;animation:credito .6s ease-out both}
-.superado .datos p:nth-child(2){animation-delay:.25s}.superado .datos p:nth-child(3){animation-delay:.5s}.superado .datos p:nth-child(4){animation-delay:.75s}
-.superado .datos b{font-size:4.4cqw;color:#f6e8c8;font-variant-numeric:tabular-nums}.superado .datos span{font-size:1.8cqw}
+.superado{position:absolute;inset:0;background:#0d050a;display:flex;align-items:center;justify-content:center;text-align:center}
+.superado .vista{position:absolute;inset:-12% -17%;background-size:cover;background-position:50% 45%;image-rendering:pixelated;filter:brightness(.5) saturate(.9)}
+.superado .bando{position:relative;width:92cqw;height:49cqw;padding:4.6cqw 12cqw 4.2cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#3b2218;background:url(img/pergamino_ancho.png) 0 0/100% 100%;filter:drop-shadow(0 1cqw 1.6cqw rgba(0,0,0,.6));animation:extiende .6s cubic-bezier(.3,.9,.4,1) both}
+.superado.corto .bando{width:72cqw;height:34cqw;padding:4cqw 11cqw 3.6cqw}
+.superado small{font-size:2.1cqw;font-style:italic;color:#7a4a2c}
+.superado h2{font-size:5cqw;line-height:1.05;color:#8e1f1c;font-weight:700}
+.superado .datos{gap:0;margin:0;width:100%;align-items:flex-start;justify-content:center}
+.superado .datos p{flex:1 1 0;min-width:0;align-items:center;gap:.15cqw;animation:credito .6s ease-out both}
+.superado .datos img{height:8.6cqw;width:auto;max-width:100%;object-fit:contain;image-rendering:pixelated;margin-bottom:.5cqw}
+.superado .datos p:nth-child(2){animation-delay:.25s}.superado .datos p:nth-child(3){animation-delay:.5s}.superado .datos p:nth-child(4){animation-delay:.75s}.superado .datos p:nth-child(5){animation-delay:1s}
+.superado .datos b{font-size:3.2cqw;color:#5a2018;font-variant-numeric:tabular-nums}.superado .datos span{font-size:1.6cqw;line-height:1.15;color:#6b4a3a}
+.superado .pie{display:flex;width:100%;align-items:center;justify-content:center;gap:4cqw}
+.superado .abre{display:flex;align-items:center;gap:1.2cqw;text-align:left;font-size:1.8cqw;color:#6b4a3a}.superado .abre img{height:6cqw;image-rendering:pixelated}.superado .abre b{display:block;font-size:2.4cqw;color:#8e1f1c}
+.superado .total{font-size:1.9cqw;color:#6b4a3a}.superado .total b{color:#8e1f1c}
+.superado button.lacre{font-size:2.3cqw}
+.superado .cuentas{justify-content:center;flex-wrap:wrap;margin-top:.3cqw}.superado .cuentas u{width:1cqw;height:1cqw;border-color:#a3231f}.superado .cuentas u.si{background:#a3231f}
 .cuentas{display:flex;gap:.45cqw;margin-top:.4cqw}.cuentas u{width:1.1cqw;height:1.1cqw;border:.2cqw solid #d9a441;transform:rotate(45deg)}.cuentas u.si{background:#f2c14e}
-.superado .abre{font-size:2.3cqw;color:#d9b48f}.superado .abre b{color:#f2c14e}
 .resultados .datos{gap:2.8cqw}
 
 /* Pantallas anchas: lo que tapa el juego lo tapa también a los lados (el recorte lo hace la ventana) */
@@ -375,3 +383,8 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .opciones .discos .n{flex:none;height:auto;min-height:0}
 #tactil{transition:opacity .4s}
 .envinetas #tactil{opacity:.25}
+
+/* Códice: tercer pliego y láminas nuevas */
+.pag .hazana b{display:block;color:#5a2018;font-weight:700}.pag .hazana{font-size:.95em;line-height:1.25}
+#capa .pag img.lamina[src*="giraldo"]{object-position:50% 14%}
+.capital{text-transform:uppercase}.superado h2{font-size:4.5cqw}
