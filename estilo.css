@@ -215,10 +215,10 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .comic .ayuda{left:2cqw;animation:ayuda 7s both}@keyframes ayuda{0%,10%{opacity:0}18%,88%{opacity:.85}100%{opacity:0}}.comic .saltala{right:1.2cqw;padding:.5cqw 1cqw}.comic .saltala:hover{color:#f2c14e;opacity:1}
 .tactil .comic .ayuda{font-size:2cqw}.tactil .comic .saltala{font-size:2.4cqw;padding:1.4cqw 2cqw;bottom:.2cqw}
 .cartel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;text-align:center;color:#f3e3c3;text-shadow:0 .5cqw 0 #1a0a12,0 0 2cqw rgba(0,0,0,.8)}
-.cartel h2{font-size:7.6cqw;line-height:1.05;font-weight:700;color:#f2c14e;animation:cartel-letras 1s cubic-bezier(.2,.8,.3,1) both}
+.cartel h2{white-space:nowrap;font-size:7.6cqw;line-height:1.05;font-weight:700;color:#f2c14e;animation:cartel-letras 1s cubic-bezier(.2,.8,.3,1) both}
 .cartel b{font-size:5.4cqw;line-height:1;font-weight:400;letter-spacing:.9cqw;margin-right:-.9cqw;animation:aparece .7s .42s both}
 .cartel i{width:46cqw;height:.3cqw;background:linear-gradient(90deg,transparent,#d9a441 20%,#d9a441 80%,transparent);animation:raya .8s cubic-bezier(.2,.8,.3,1) both}
-@keyframes cartel-letras{from{opacity:0;letter-spacing:1.6cqw}to{opacity:1;letter-spacing:0}}
+@keyframes cartel-letras{from{opacity:0;letter-spacing:.4cqw}to{opacity:1;letter-spacing:0}}
 @keyframes raya{from{transform:scaleX(0)}to{transform:none}}
 #cartel{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s}#cartel.ver{opacity:1}
 #cartel .cartel{justify-content:flex-start;padding-top:9cqw}
