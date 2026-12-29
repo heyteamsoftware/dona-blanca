@@ -4,14 +4,14 @@ async function gritoVictoria(e) { const c = e.cid; { const v = e.cameras.main.wo
   await e.grito('victoria', null, true); e.escena = true; for (const n of [4, 3, 1]) { c.gesto = n; await e.espera(90); } c.gesto = null; await e.espera(350); }
 // Desenlace: la mirada a la torre, los resultados, el poema recompuesto y el rumbo a la Morería.
 async function desenlace(e) {
-  const c = e.cid, cam = e.cameras.main; await e.espera(1300); await gritoVictoria(e); c.vida = 4; c.dir = 1; c.setFlipX(false); Musica.baja(.35, .6); son('cancion'); Bocadillos.di(e, c, '…¿Quién canta ahí arriba?', 2300, 54); await e.espera(2500);
+  const c = e.cid, cam = e.cameras.main; await e.espera(1300); await gritoVictoria(e); c.vida = 4; c.dir = 1; c.setFlipX(false); Musica.baja(.35, .6); Bocadillos.di(e, c, '…¿Quién canta ahí arriba?', 2300, 54); await e.espera(2500);
   // Corte directo a la torre: Doña Blanca en su ventana
   Musica.baja(.5, 1.5);
   UI.sinTira(); const b = e.add.image(192, 108, 'blancatorre').setScrollFactor(0).setDepth(52); $('#jefe').hidden = true; [...e.corazones, ...e.extras].forEach(k => k.setVisible(false)); Bocadillos.limpia(); await e.espera(900);
   const boca = { x: 0, y: 0, active: true }, fija = () => { boca.x = cam.worldView.x + 232; boca.y = cam.worldView.y + 70; }; fija();
   Bocadillos.di(e, boca, '¿Es verdad lo que ven mis ojos? Mi petición ha sido escuchada.', 4200, 0); await e.espera(4400); fija(); Bocadillos.di(e, boca, '¡Adelante, Campeador!', 4300, 0); await e.espera(4500);
   Musica.baja(1, 1.5); b.destroy(); Bocadillos.limpia(); e.corazones.forEach(k => k.setVisible(true)); await e.espera(500);
-  Bocadillos.di(e, c, 'Aguantad, señora. El sacerdote me dirá cómo entrar.', 3400, 54); await e.espera(3500);
+  Bocadillos.di(e, c, 'Aguantad, señora. El hermano Enrique me mostrará el camino.', 3400, 54); await e.espera(3500);
   // Cruza el puente hacia el arrabal. El convento de San Francisco abrirá el nivel 2
   e.physics.world.setBounds(0, -200, ANCHO * TAM, 900); cam.setBounds(0, 0, ANCHO * TAM, ALTO * TAM); cam.startFollow(c, true, .08, .08, 0, 10); { const V = Musica.datos.victoria, va = s => { const p = Musica.quiere === 'victoria' ? Musica.pos() : null; return p === null || p >= s; }; /* espera al último acorde para echar a andar, y no sale hasta que la canción se ha apagado. Sin sonido, no espera */ await e.hasta(() => va(V.golpe - .15), 6000); e.mando = 1; await e.hasta(() => c.x > 458 * TAM && va(V.calla), 9000); } const nuevo = Guardado.d.nivel < 2; Guardado.d.nivel = Math.max(2, Guardado.d.nivel); UI.desbloqueado = nuevo; const mejor = Guardado.d.mejor; if (!mejor || Partida.t < mejor) Guardado.d.mejor = Math.round(Partida.t); Guardado.guardar(); cam.fadeOut(900); await e.espera(1000); e.mando = 0; Bocadillos.limpia(); e.scene.pause(); UI.resultados(!mejor || Partida.t < mejor); }
 const reloj = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -20,5 +20,5 @@ Object.assign(UI, {
     this.mostrar(`<section class="resultados"><h2>Molina respira</h2><div class="datos"><p><b>${reloj(Partida.t)}</b><span>Tiempo${record ? ' · tu mejor marca' : ''}</span></p><p><b>${n} de ${VERSOS.length}</b><span>Fragmentos del Cantar</span></p><p><b>${Partida.corazones}</b><span>Corazones de los vecinos</span></p></div>
       <div class="hoja ${todo ? 'entera' : ''}">${VERSOS.map((v, i) => Partida.frag.includes(i) ? `<p class="trozo t${i}">${v}</p>` : `<p class="trozo t${i} falta">Fragmento perdido</p>`).join('')}</div>
       <p class="licencia">${todo ? `<b>En castellano de hoy:</b> ${VERSOS_HOY.join(' ')}` : 'Los fragmentos están repartidos por todo el camino y cambian de sitio en cada partida. Reúne los seis para recomponer la hoja.'}</p><div class="pie"><span>${todo ? 'Cantar de mio Cid, vv. 1-4, 6 y 14 (ed. Menéndez Pidal). Son los primeros versos que se conservan.' : ''}</span><button class="b">Continuar</button></div></section>`, () => this.rumbo()); Musica.baja(1, .8); Musica.filtro(20000); /* la canción acaba aquí, entera y sin velar */ },
-  rumbo() { son('laud'); Musica.para(2.5); this.mostrar('<section class="rumbo"><p>Rumbo a la</p><h2>Morería</h2><small>' + (this.desbloqueado ? 'Nivel 2 desbloqueado' : 'Continuará') + '</small><button class="b sec">Volver al título</button></section>', () => titulo()); this.desbloqueado = false; }
+  rumbo() { Musica.para(1.5); Ambiental.calla(); this.mostrar('<section class="rumbo"><p>Rumbo a la</p><h2>Morería</h2><small>' + (this.desbloqueado ? 'Nivel 2 desbloqueado' : 'Continuará') + '</small><button class="b sec">Volver al título</button></section>', () => titulo()); this.desbloqueado = false; }
 });

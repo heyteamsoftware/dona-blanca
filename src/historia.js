@@ -44,7 +44,7 @@ const LUGARES = {
     mas: ["El Gallo es afluente del Tajo. Quien dominaba el puente dominaba el paso entre la villa y los caminos del otro lado.","Al cruzar se llega a San Francisco, el convento que Doña Blanca fundó en 1284."],
     clase: 'El puente', titulo: 'El Puente Viejo', sub: 'Has vencido al Lancero', dibujo: 'puente', dato: '',
     texto: ['Tres arcos de arenisca rosada, el central mayor, unen la villa con el arrabal de San Francisco. Hay quien lo llama «romano», pero es medieval, de los siglos XII o XIII.', 'Sus machones cuadrados aguantan las crecidas del Gallo. En muchos puentes se cobraba el pontazgo: un impuesto por cruzar.'],
-    licencia: 'La barrera, su guardián y el sacerdote cautivo son inventados. El basilisco sale de los bestiarios medievales: aquí vive por el nombre del río.', fuente: 'Waymarking; Wikipedia; documentación del proyecto' }
+    licencia: 'La barrera, su guardián y el hermano Enrique son inventados. El basilisco sale de los bestiarios medievales: aquí vive por el nombre del río.', fuente: 'Waymarking; Wikipedia; documentación del proyecto' }
 };
 const PERSONAJES = {
   blanca: {

@@ -21,7 +21,7 @@ class Saqueo {
     this.puertas = EDIFICIOS.flatMap(([k, a0, b0, , , , espejo], n) => (PUERTAS[k] || []).filter(([x0, x1]) => x0 >= a0 && x1 <= b0).map(([x0, x1, alto]) => { const c = e.casas[n], w = x1 - x0, x = c.x + (espejo ? Math.min(b0, IMAGENES[k].width) - x1 : x0 - a0); return { k, x0, w, alto, espejo, x: x + w / 2, y: c.y, n }; }));
     this.sig = 2000 + Math.random() * 4000; this.sigHumo = 0; }
   // Solo se abre una puerta si la calle está tranquila: nunca en las plazas, ni en una escena, ni con otro grupo encima, ni mientras un vecino da su corazón
-  puede() { const e = this.e, c = e.cid; if (e.escena || e.gritando || e.fin || e.oleadas || e.alcaide || e.arena || this.salen.length || c.vida < 2 || e.bodeguero && e.bodeguero.active && Math.abs(e.bodeguero.x - c.x) < 420) return false;
+  puede() { const e = this.e, c = e.cid; if (e.tregua || e.escena || e.gritando || e.fin || e.oleadas || e.alcaide || e.arena || this.salen.length || c.vida < 2 || e.bodeguero && e.bodeguero.active && Math.abs(e.bodeguero.x - c.x) < 420) return false;
     const suelo = altura(c.x); if (suelo === null || Math.abs(c.y - suelo) > 70) return false; if ((e.ventanas || []).some(v => ['asoma', 'tira', 'mira'].includes(v.est) && Math.abs(v.x - c.x) < 220)) return false;
     return e.fijos.filter(o => o instanceof Enemigo && o.active && o.est !== 'muerto' && !o.tejado && Math.abs(o.x - c.x) < 260).length < 1; }
   paso() { const e = this.e, t = e.t, v = e.cameras.main.worldView, c = e.cid, q = CALMA ? 0 : t;
