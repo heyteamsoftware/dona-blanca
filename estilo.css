@@ -312,3 +312,5 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .partes .rej .n b{font-size:2.2cqw;font-weight:400}
 .partes .rej .n i{display:inline-block;width:1.7em;font-style:normal;color:#f2c14e}
 .indice nav .b{padding-left:1.4cqw;padding-right:1.4cqw}
+/* Con la pausa o una ficha abierta, los subtítulos y bocadillos de la escena se apartan */
+.leyendo .pieCine,.leyendo #bocadillos,.leyendo .rotuloFase{visibility:hidden}
