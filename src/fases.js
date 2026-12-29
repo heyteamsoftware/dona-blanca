@@ -1,9 +1,9 @@
 // Motor común de las fases 2 a 5. Aprovecha las reglas del nivel 1 (Cid, golpes, enemigos, muñecos) sobre mapas hechos con datos.
 // Un mapa es una lista de suelos. Macizo: terreno. Fino: plataforma que se atraviesa desde abajo y se baja con escudo y salto.
 const GRAFICOS_FASES = {};
-const PAQUETES = { comun: { src: 'src/graficos_comun.js?v=my8tehsr' }, f2: { src: 'src/graficos_f2.js?v=my8tehsr' }, f3: { src: 'src/graficos_f3.js?v=my8tehsr' }, f4: { src: 'src/graficos_f4.js?v=my8tehsr' }, f5: { src: 'src/graficos_f5.js?v=my8tehsr' } };
+const PAQUETES = { comun: { src: 'src/graficos_comun.js?v=my8tlgid' }, f2: { src: 'src/graficos_f2.js?v=my8tlgid' }, f3: { src: 'src/graficos_f3.js?v=my8tlgid' }, f4: { src: 'src/graficos_f4.js?v=my8tlgid' }, f5: { src: 'src/graficos_f5.js?v=my8tlgid' } };
 // Hojas con varios cuadros; lo demás son imágenes sueltas
-const CUADROS_FASES = { cidmas: 12, zombi: 12, zombifraile: 12, aragones: 12, aryelmo: 12, arpaves: 6, ararquero: 6, ararquero2: 6, lanzapiedra: 6, lanzaolla: 6, sancho: 12, blanca: 8, babieca: 12, jinetes: 12, carro: 4, babiecasola: 3 };
+const CUADROS_FASES = { cidmas: 12, zombi: 12, zombifraile: 12, aragones: 12, aryelmo: 12, gemelo: 16, gemelogolpes: 3, arpaves: 6, ararquero: 6, ararquero2: 6, lanzapiedra: 6, lanzaolla: 6, sancho: 12, blanca: 8, babieca: 12, jinetes: 12, carro: 4, babiecasola: 3 };
 const Fases = { claves: [], orden: [],
   // Los dibujos de cada fase se piden al entrar en ella, para que el título salga igual de rápido
   async carga(ps) { await Promise.all(ps.map(p => PAQUETES[p].hecho ||= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = PAQUETES[p].src; s.onload = ok; s.onerror = () => { PAQUETES[p].hecho = null; mal(new Error('No se pudo cargar ' + p)); }; document.head.append(s); })));
@@ -91,7 +91,7 @@ class Fase extends Nivel1 {
   antorcha(x, y, gira) { const m = gira ? -1 : 1; this.teas.push(Object.assign(this.add.image(x, y, 'tea').setDepth(1.3).setFlipX(!!gira), { f: x * .37 })); this.faroles.push(this.add.image(x + 4 * m, y - 12, 'halo').setBlendMode(Phaser.BlendModes.ADD).setDepth(1.4).setScale(.85)); }
   escala(x, y0, y1) { const X = x * TAM, a = y0 * TAM, b = y1 * TAM; this.escalas.push({ x: X, a, b }); return this.add.image(X, a - 10, this.lienzo('escala' + x + '_' + y0, 36, b - a + 12, g => { const p = lapiz(g), H = b - a + 12; for (let y = 6; y < H; y += 8) { p(3, y, 30, 3, '#7a4a2a'); p(3, y, 30, 1, '#b07a4a'); } [1, 31].forEach(q => { p(q, 0, 4, H, '#6b3f26'); p(q, 0, 1, H, '#a8714a'); }); contorno(g, 36, H); })).setOrigin(.5, 0).setDepth(3.3); }
   /* ---- Gente ---- */
-  pone(K, tx, extra = {}, ty) { MUNDO.ref = ty === undefined ? -9999 : ty * TAM - 30; MUNDO.fino = 22; const y = altura(tx * TAM); return y === null ? null : this.pon(K, tx * TAM, y + 1, extra); }
+  pone(K, tx, extra = {}, ty) { MUNDO.ref = ty === undefined ? -9999 : ty * TAM - 12; MUNDO.fino = 14; const y = altura(tx * TAM); return y === null ? null : this.pon(K, tx * TAM, y + 1, extra); }
   figura(k, x, f, d = 4.6, y) { MUNDO.ref = y ?? -9999; return this.add.sprite(x, y ?? altura(x) + 1, k, f).setOrigin(.5, 1).setDepth(d); }
   async di(q, t, ms, habla) { Bocadillos.di(this, q, t, ms, q === this.cid ? 54 : q.alto || 50); const h = this.t + ms; let sale = false; this.espera(ms + 120, true).then(() => sale = true); while (!sale) { if (habla) habla(this.t < h - 500 && (this.t / 170 | 0) % 2 === 1); await this.espera(16); } if (habla) habla(false); }
   async camina(x, tope = 6000) { const c = this.cid, d = Math.sign(x - c.x) || 1; if (Math.abs(x - c.x) > 4) { this.mando = d; await this.hasta(() => (x - c.x) * d <= 2, tope); } this.mando = 0; c.setVelocityX(0); }

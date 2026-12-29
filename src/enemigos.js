@@ -45,16 +45,17 @@ class Caballero extends Enemigo {
 }
 // Hombre de armas: grande y lento. Se cubre tras el escudo a ratos y golpea con la maza (rojo: hay que apartarse). Al fallar, la maza queda clavada
 class Macero extends Enemigo {
+  get E() { return 1; } // tamaño: los Gemelos de la Torre son más grandes y llegan más lejos
   constructor(e, x, y) { super(e, x, y, 'macero', 5, 24, 50); this.setFrame(8); this.body.setImmovable(true); this.alto = 74; this.setDepth(4.9); this.cubre = e.t + 1500; }
   paso() { const e = this.scene, c = e.cid, dx = Math.abs(c.x - this.x), va = this.caza || (dx < 165 && Math.abs(c.y - this.y) < 70); this.saluda();
     switch (this.est) {
-      case 'quieto': { if (va && dx > 8) this.mira(); const anda = va && dx > 40 && e.hayPiso(this.x + this.dir * 14, this.y + 4); this.setVelocityX(anda ? this.dir * 27 : 0);
+      case 'quieto': { if (va && dx > 8) this.mira(); const anda = va && dx > 40 * this.E && e.hayPiso(this.x + this.dir * 14, this.y + 4); this.setVelocityX(anda ? this.dir * 27 : 0);
         if (anda) { this.rec = (this.rec || 0) + 27 * e.d / 1000; const f = (this.rec / 6.2 | 0) % 8; if (f !== this.fp) { this.fp = f; if (f % 4 === 0) { e.fx.pisa(this, 1.1, 4); } } this.setFrame(f); } else this.setFrame(8);
         if (va && dx < 130 && e.t > this.cubre && Math.abs(this.x - e.cameras.main.scrollX - 192) < 150) { this.pon('cubre'); this.setVelocityX(0); this.setFrame(9); son('bloqueo', this.x, .35); break; }
-        if (dx < 56 && Math.abs(c.y - this.y) < 50 && this.dt > 800 && e.turno(this, 1800)) { this.pon('alza'); this.setVelocityX(0); this.setFrame(12); this.avisa(true); this.arenga(); } break; }
+        if (dx < 56 * this.E && Math.abs(c.y - this.y) < 50 && this.dt > 800 && e.turno(this, 1800)) { this.pon('alza'); this.setVelocityX(0); this.setFrame(12); this.avisa(true); this.arenga(); } break; }
       case 'cubre': this.mira(); this.setFrame(this.dt < 120 || this.dt > 1390 ? 9 : e.t < (this.tocado || 0) ? 11 : 10); if (this.dt > 1500) { this.cubre = e.t + 2600; this.pon('quieto'); this.t0 -= 300; } break;
-      case 'alza': this.setFrame(this.dt < 300 ? 12 : 13); if (this.dt > 820) { this.pon('mazazo'); this.setFrame(14); this.dado = false; son('maza', this.x); e.camaraTiembla(); e.fx.polvo(this.x + this.dir * 40, this.y, 8); } break;
-      case 'mazazo': if (!this.dado && this.dt < 130) { const r = new Phaser.Geom.Rectangle(this.dir > 0 ? this.x + 4 : this.x - 58, this.y - 40, 54, 40); if (Phaser.Geom.Intersects.RectangleToRectangle(r, c.getCuerpo())) { this.dado = true; e.herir(1, this.x, true); } } if (this.dt > 950) this.pon('quieto'); break;
+      case 'alza': this.setFrame(this.dt < 300 ? 12 : 13); if (this.dt > 820) { this.pon('mazazo'); this.setFrame(14); this.dado = false; son('maza', this.x); e.camaraTiembla(); e.fx.polvo(this.x + this.dir * 40 * this.E, this.y, 8); } break;
+      case 'mazazo': if (!this.dado && this.dt < 130) { const r = new Phaser.Geom.Rectangle(this.dir > 0 ? this.x + 4 : this.x - 4 - 54 * this.E, this.y - 40, 54 * this.E, 40); if (Phaser.Geom.Intersects.RectangleToRectangle(r, c.getCuerpo())) { this.dado = true; e.herir(1, this.x, true); } } if (this.dt > 950) this.pon('quieto'); break;
       case 'aturdido': this.setFrame(15); this.setVelocityX(0); if (this.dt > 620) this.pon('quieto'); break;
     } }
   golpeado(n, fuerte) { const e = this.scene, c = e.cid; if (this.est === 'muerto') return false;
