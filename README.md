@@ -1,6 +1,6 @@
-# La Leyenda de Doña Blanca · Demo
+# La Leyenda de Doña Blanca
 
-Demo del nivel 1, con las fases 2 a 5 en versión beta. Un juego de plataformas en pixel art ambientado en la Molina medieval, con el Cid como protagonista.
+Un juego de plataformas en pixel art ambientado en la Molina medieval, con el Cid como protagonista.
 
 **Jugar:** https://heyteamsoftware.github.io/dona-blanca/
 
