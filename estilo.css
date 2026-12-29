@@ -2,8 +2,9 @@
 [hidden]{display:none!important}
 html,body{height:100%;background:#120a10;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 body{display:grid;place-items:center;font-family:"Palatino Linotype",Palatino,Georgia,serif;color:#f3e3c3}
-#marco{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:size;overflow:hidden;background:#000}
-#lienzo,#lienzo canvas{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important;image-rendering:pixelated}
+#marco{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:size;background:#000}
+#lienzo{position:absolute;top:0;height:100%;left:-15.625%;width:131.25%}
+#lienzo canvas{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important;image-rendering:pixelated}
 #jefe{position:absolute;left:25%;right:25%;bottom:4%;text-align:center;font-size:2.3cqw;text-shadow:0 .3cqw 0 #000}
 #jefe i{display:block;height:1.4cqw;background:#2a0f16;border:.25cqw solid #d9a441;margin-top:.4cqw}
 #jefe b{display:block;height:100%;background:#c4412f}
@@ -185,7 +186,7 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 @keyframes senda{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.prologo,.viaje,.viaje .meta,.viaje .destino{animation:none}.viaje mask path{animation:none;stroke-dashoffset:0}}
 /* ---- Introducción en forma de cómic (src/comic.js) ---- */
-.comic{position:absolute;inset:0;background:#0b0509;overflow:hidden;cursor:pointer}
+.comic{position:absolute;inset:0;background:#0b0509;cursor:pointer}
 .comic .hojas,.comic .textos,.comic canvas,.comic .flash{position:absolute;inset:0;width:100%;height:100%}
 .comic canvas{image-rendering:pixelated;pointer-events:none}
 .comic .flash{background:#fff8dc;opacity:0;pointer-events:none}
@@ -360,3 +361,17 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .cuentas{display:flex;gap:.45cqw;margin-top:.4cqw}.cuentas u{width:1.1cqw;height:1.1cqw;border:.2cqw solid #d9a441;transform:rotate(45deg)}.cuentas u.si{background:#f2c14e}
 .superado .abre{font-size:2.3cqw;color:#d9b48f}.superado .abre b{color:#f2c14e}
 .resultados .datos{gap:2.8cqw}
+
+/* Pantallas anchas: lo que tapa el juego lo tapa también a los lados (el recorte lo hace la ventana) */
+#capa{box-shadow:0 0 0 40vw rgba(18,8,14,.62)}
+#cargando{box-shadow:0 0 0 40vw #0b0509}
+.portada,.rumbo,.elfin,.creditos,#cargafase{box-shadow:0 0 0 40vw #000}
+.superado{box-shadow:0 0 0 40vw #0d050a}
+
+.comic{box-shadow:0 0 0 40vw #0b0509}
+.comic canvas.lados,.comic i.lados{position:absolute;inset:auto;left:-17%;top:-17%;width:134%;height:134%;filter:brightness(.42) blur(.5cqw);image-rendering:auto}
+.comic .flash{left:-40vw;right:-40vw;width:auto}
+.opciones .discos{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d9a441 #24101a}
+.opciones .discos .n{flex:none;height:auto;min-height:0}
+#tactil{transition:opacity .4s}
+.envinetas #tactil{opacity:.25}

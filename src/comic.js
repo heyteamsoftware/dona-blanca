@@ -5,7 +5,7 @@ const ORDEN = [['Libera a la dama de Molina,', 7.26, 8.78], ['y yo te daré la v
 const TODA = [[0, 0], [160, 0], [160, 90], [0, 90]];
 
 const GUION = [
-  async p => { p.cartel('Molina de Aragón', ANNO); await p.ms(3000); },
+  async p => { p.cartel('Molina de los Caballeros', ANNO, 'Actualmente, Molina de Aragón'); await p.ms(3000); },
   // La toma de la villa
   async p => { p.ambiente('guerra'); p.particulas('brasas'); p.vin('toma', TODA, { foco: [50, 45], de: 1.22, a: 1.02 }); await p.ms(700);
     p.cartela('El reino de Castilla, al que Doña Blanca creía su aliado…', 5, 6, 70); await p.ms(3300);
@@ -41,7 +41,7 @@ const Comic = { turno: null,
   async ver(luego) {
     this.cierra(); const P = this.turno = new Pagina(), acaba = salta => { if (this.turno !== P) return; this.cierra(); if (salta) Musica.callaGloria(); if (salta || (Musica.pos() ?? 99) < 70) Musica.para(.9); luego(); }; // si se ha visto entera, el último acorde se apaga solo mientras aparece el Cid
     const ayuda = Mando.usa ? 'A: seguir · B: saltar la introducción' : clave('X: seguir · Esc: saltar la introducción', 'Toca para seguir');
-    UI.mostrar(`<section class="comic"><div class="hojas"></div><canvas width="384" height="216" aria-hidden="true"></canvas><div class="textos" aria-live="polite"></div><i class="flash"></i><span class="ayuda">${ayuda}</span><span class="saltala" role="button">Saltar ▸▸</span></section>`, () => P.sigue(), () => acaba(true)); Musica.toca('intro');
+    UI.mostrar(`<section class="comic"><i class="lados"></i><div class="hojas"></div><canvas width="384" height="216" aria-hidden="true"></canvas><div class="textos" aria-live="polite"></div><i class="flash"></i><span class="ayuda">${ayuda}</span><span class="saltala" role="button">Saltar ▸▸</span></section>`, () => P.sigue(), () => acaba(true)); Musica.toca('intro');
     $('.saltala').onclick = ev => { ev.stopPropagation(); acaba(true); }; P.monta();
     for (const pagina of GUION) { P.limpia(); await pagina(P); if (this.turno !== P) return; }
     acaba();
@@ -56,7 +56,7 @@ function encoge(P, d) { const n = P.length, L = P.map((a, i) => { const b = P[(i
 
 class Pagina {
   constructor() { this.t = 0; this.vivas = []; this.esperas = []; this.nodos = []; this.granos = []; this.rapido = false; this.fin = false; this.sig = 0; this.subio = -9e9; }
-  monta() { this.hojas = $('.comic .hojas'); this.textos = $('.comic .textos'); this.g = $('.comic canvas').getContext('2d'); let u = performance.now();
+  monta() { this.hojas = $('.comic .hojas'); this.textos = $('.comic .textos'); this.g = $('.comic canvas').getContext('2d'); if (ladoVisto()) { const l = document.createElement('canvas'); l.width = 128; l.height = 72; l.className = 'lados'; $('.comic .lados').replaceWith(l); this.gl = l.getContext('2d'); } let u = performance.now();
     const paso = t => { if (this.fin) return; const d = Math.min(100, Math.max(0, t - u)); u = t; this.t += d; this.esperas = this.esperas.filter(e => { if (this.t < e.h && !this.rapido) return true; e.ok(); return false; }); this.pinta(d); requestAnimationFrame(paso); }; requestAnimationFrame(paso); }
   // El reloj del cómic se para solo si se cambia de pestaña
   ms(n) { return new Promise(ok => { if (this.fin) return; this.esperas.push({ h: this.t + n, ok }); }); }
@@ -69,7 +69,7 @@ class Pagina {
   // Viñeta. pts: esquinas en el sentido del reloj; foco: punto de la lámina al que se acerca la cámara; de y a: aumento
   vin(k, pts, { entra = '', foco = [50, 50], de = 1, a = 1.1, dura = 9 } = {}) { if (this.rapido) return; const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, toda = pts === TODA;
     const poli = P => 'polygon(' + P.map(([x, y]) => `${((x - x0) / w * 100).toFixed(2)}% ${((y - y0) / h * 100).toFixed(2)}%`).join(',') + ')', v = document.createElement('div'); v.className = 'vin ' + entra; v.style.cssText = `left:${x0 / 1.6}%;top:${y0 / .9}%;width:${w / 1.6}%;height:${h / .9}%;clip-path:${poli(pts)}`;
-    v.innerHTML = `<div style="clip-path:${poli(toda ? pts : encoge(pts, 1))}"><canvas style="transform-origin:${foco[0]}% ${foco[1]}%;object-position:${foco[0]}% ${foco[1]}%;--de:${CALMA ? 1 : de};--a:${CALMA ? 1 : a};animation-duration:${dura}s"></canvas></div>`; { const im = (Comic.lam || []).find(q => q.src.includes('/' + k + '.png')) || Object.assign(new Image(), { src: `img/comic/${k}.png` }), L = new Lamina(k, im), q = v.querySelector('canvas'); L.c.style.cssText = q.style.cssText; q.replaceWith(L.c); this.vivas.push({ L, v, t0: this.t }); }
+    v.innerHTML = `<div style="clip-path:${poli(toda ? pts : encoge(pts, 1))}"><canvas style="transform-origin:${foco[0]}% ${foco[1]}%;object-position:${foco[0]}% ${foco[1]}%;--de:${CALMA ? 1 : de};--a:${CALMA ? 1 : a};animation-duration:${dura}s"></canvas></div>`; { const im = (Comic.lam || []).find(q => q.src.includes('/' + k + '.png')) || Object.assign(new Image(), { src: `img/comic/${k}.png` }), L = new Lamina(k, im), q = v.querySelector('canvas'); L.c.style.cssText = q.style.cssText; q.replaceWith(L.c); this.vivas.push({ L, v, t0: this.t, toda }); }
     if (this.viejas) { const fuera = [...this.hojas.children]; this.viejas = false; const quita = () => fuera.forEach(f => f.remove()); if (toda) setTimeout(quita, 420); else quita(); if (toda && !entra) v.classList.add('funde'); }
     this.hojas.append(v); }
   pon(clase, x, y, ancho, html) { const d = document.createElement('div'); d.className = clase; d.style.cssText = `left:${x / 1.6}%;top:${y / .9}%;${ancho ? `max-width:${ancho / 1.6}%` : ''}`; d.innerHTML = html; if (!this.rapido) this.textos.append(d); return d; }
@@ -101,7 +101,7 @@ class Pagina {
     if (k === 'hoguera') { lecho(600, .1, .3, 'lowpass', 1.1, .3); lecho(1400, .035, .4, 'bandpass', .7, .5); }
     if (k === 'luz') { lecho(700, .16, .6, 'bandpass', 2.6, .4); lecho(2600, .03, .5, 'bandpass', 2.2, .5); } }
   particulas(k) { this.tipo = k; this.granos = []; }
-  pinta(d) { this.par = !this.par; if (this.par) { this.vivas = this.vivas.filter(q => q.v.isConnected); this.vivas.forEach(q => q.L.pinta((this.t - q.t0) / 1000)); } /* a la mitad de cuadros: sobra, y cuesta menos en el móvil */ const g = this.g; g.clearRect(0, 0, 384, 216); if (!this.tipo || CALMA) return; const bras = this.tipo === 'brasas'; while (this.granos.length < (bras ? 46 : 60)) this.granos.push({ x: Math.random() * 384, y: this.granos.lleno ? (bras ? 218 : -2) : Math.random() * 216, v: 12 + Math.random() * 34, f: Math.random() * 6, s: Math.random() < .3 ? 2 : 1 }); this.granos.lleno = true;
+  pinta(d) { this.par = !this.par; if (this.par) { this.vivas = this.vivas.filter(q => q.v.isConnected); this.vivas.forEach(q => q.L.pinta((this.t - q.t0) / 1000)); if (this.gl) { const q = this.vivas.filter(q => q.toda).at(-1); /* a los lados, la misma escena en penumbra */ if (q) { this.gl.globalAlpha = .25; this.gl.drawImage(q.L.c, 0, 0, 128, 72); } else this.gl.clearRect(0, 0, 128, 72); } } /* a la mitad de cuadros: sobra, y cuesta menos en el móvil */ const g = this.g; g.clearRect(0, 0, 384, 216); if (!this.tipo || CALMA) return; const bras = this.tipo === 'brasas'; while (this.granos.length < (bras ? 46 : 60)) this.granos.push({ x: Math.random() * 384, y: this.granos.lleno ? (bras ? 218 : -2) : Math.random() * 216, v: 12 + Math.random() * 34, f: Math.random() * 6, s: Math.random() < .3 ? 2 : 1 }); this.granos.lleno = true;
     const s = d / 1000; for (const p of this.granos) { p.y += (bras ? -1.3 : .45) * p.v * s; p.x += Math.sin(this.t / 600 + p.f) * (bras ? 14 : 6) * s; const luz = .5 + .5 * Math.sin(this.t / 170 + p.f * 3); g.fillStyle = bras ? (luz > .6 ? '#ffe08a' : luz > .25 ? '#f58a2c' : '#b5381e') : luz > .5 ? '#fffbe0' : '#f2c14e'; g.globalAlpha = bras ? .9 : .35 + luz * .6; g.fillRect(p.x | 0, p.y | 0, p.s, p.s); } g.globalAlpha = 1; const l = this.granos.lleno; this.granos = this.granos.filter(p => p.y > -4 && p.y < 220); this.granos.lleno = l; }
 }
 const cartelHTML = (lugar, anno, sub) => `<div class="cartel"><i></i><h2>${lugar}</h2><b>${anno}</b>${sub ? `<small>${sub}</small>` : ''}<i></i></div>`;
@@ -113,7 +113,7 @@ Object.assign(SONIDOS, {
 // La luz del cielo trae al Cid a Molina. Después, el nivel empieza como siempre, con el grito
 Nivel1.prototype.aparece = async function () { const c = this.cid, cartel = $('#cartel'); this.escena = this.gritando = true; c.luz = 0; c.setAlpha(0); c.dir = 1; c.setFlipX(false); this.postura(false); const alto = 230, y = c.y + 4;
   const haz = this.add.image(c.x, y, this.lienzo('hazcielo', 64, alto, g => { for (let x = 0; x < 64; x++) { const k = 1 - Math.abs(x - 31.5) / 32, n = k > .72 ? .95 : k > .5 ? .6 : k > .28 ? .3 : .12; for (let q = 0; q < alto; q++) if (k > .28 || (x + q) % 2) { g.fillStyle = `rgba(255,${k > .5 ? 244 : 214},${k > .72 ? 214 : 130},${n})`; g.fillRect(x, q, 1, 1); } } })).setOrigin(.5, 1).setBlendMode(Phaser.BlendModes.ADD).setDepth(c.depth - .05).setScale(.05, 1).setAlpha(0), halo = this.add.image(c.x, y - 22, 'halo').setBlendMode(Phaser.BlendModes.ADD).setDepth(14.1).setScale(.2).setAlpha(0);
-  cartel.innerHTML = cartelHTML('Molina de Aragón', ANNO); cartel.className = 'ver'; son('cartel'); await this.espera(650); Musica.gloria(0, 3.9); await this.espera(850);
+  cartel.innerHTML = cartelHTML('Molina de los Caballeros', ANNO, 'Actualmente, Molina de Aragón'); cartel.className = 'ver'; son('cartel'); await this.espera(650); Musica.gloria(0, 3.9); await this.espera(850);
   this.tweens.add({ targets: haz, alpha: 1, scaleX: 1.15, duration: 420, ease: 'Cubic.easeOut' }); this.tweens.add({ targets: halo, alpha: 1, scale: 1.5, duration: 700 }); this.camaraTiembla(); await this.espera(480);
   c.setTintFill(0xe8902c); this.tweens.add({ targets: c, luz: 1, duration: 500 }); for (let i = 0; i < 6; i++) this.time.delayedCall(i * 140, () => this.chispas(c.x + Phaser.Math.Between(-16, 16), c.y - Phaser.Math.Between(4, 50), i % 2 ? 0xf2c14e : 0xfff6d8, 6)); await this.espera(900);
   c.clearTint(); c.luz = undefined; cartel.className = ''; this.tweens.add({ targets: haz, scaleX: .04, alpha: 0, duration: 650, ease: 'Cubic.easeIn', onComplete: () => haz.destroy() }); this.tweens.add({ targets: halo, alpha: 0, duration: 800, onComplete: () => halo.destroy() }); await this.espera(650);
