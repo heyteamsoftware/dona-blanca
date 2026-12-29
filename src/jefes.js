@@ -21,7 +21,7 @@ class Alcaide extends Enemigo {
   piedra(desvio, jarra) { const e = this.scene, c = e.cid, s = e.piedras.create(this.x + this.dir * 14, this.y - 34, jarra ? 'jarra' : 'pedrada'), T = .95, dx = c.x + desvio + c.body.velocity.x * .25 - s.x, dy = c.y - 16 - s.y; s.setDepth(6.7).setCircle(4, 0, 0); s.body.setGravityY(-300); s.setVelocity(dx / T, dy / T - 600 * T / 2); s.setAngularVelocity(420); s.t0 = e.t; s.jarra = jarra; son('honda', this.x); }
   golpeado() { if (this.est === 'muerto') return false; const r = super.golpeado(1); if (this.vida > 0) { this.pon('aturdido'); Bocadillos.di(this.scene, this, this.vida === 2 ? '¡Mi propia piedra!' : '¡Maldito escudo!', 1500, 48); } return r; }
   espada() { return false; }
-  morir() { const e = this.scene; UI.jefe(null); this.pon('muerto'); this.grita(true); this.body.enable = false; this.setFrame(3); this.rotation = 0; e.camaraTiembla(); son('vencejefe'); e.piedras.clear(true, true); this.desploma(this.x > (this.x0 + this.x1) / 2 ? -1 : 1, .8, { cae: true, prof: 6.2 }); /* se cae por la balconada a la plaza */ e.time.delayedCall(2800, () => { e.abre(); e.hecho('alcaide'); }); }
+  morir() { const e = this.scene; UI.jefe(null); this.pon('muerto'); this.grita(true); this.body.enable = false; this.setFrame(3); this.rotation = 0; e.camaraTiembla(); son('vencejefe'); e.piedras.clear(true, true); this.desploma(this.x > (this.x0 + this.x1) / 2 ? -1 : 1, .8, { cae: true, prof: 6.2 }); /* se cae por la balconada a la plaza */ e.time.delayedCall(Modo.speedrun ? 500 : 2800, () => { e.abre(); e.hecho('alcaide'); }); }
 }
 // El Bodeguero: hace rodar toneles de vino Chirichi cuesta abajo. No hay toldos ni balcones a los que subirse, así que toca saltarlos
 class Bodeguero extends Enemigo {

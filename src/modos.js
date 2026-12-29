@@ -2,7 +2,7 @@
 // Difícil y speedrun se desbloquean, para siempre, al pasarse el normal una vez.
 const Modo = { k: 'normal', partes: [], parado: false, // parado: el rey ya ha caído y el reloj no corre
   get dificil() { return this.k === 'dificil'; }, get speedrun() { return this.k === 'speedrun'; },
-  pon(k) { this.k = k; this.partes = []; this.parado = false; const q = $('#crono'); if (q) q.hidden = k !== 'speedrun'; },
+  pon(k) { this.k = k; this.partes = []; this.parado = false; const q = $('#crono'); if (q) q.hidden = k !== 'speedrun'; const p = $('#parcial'); if (p) p.classList.remove('ver'); },
   // Cuentan los niveles pasados enteros en normal desde que existen los modos, aunque sea en varios días; las marcas de antes no abren nada
   get abiertos() { const L = Guardado.d.enNormal || []; return [0, 1, 2, 3, 4].every(i => L.includes(i)); },
   // Cada modo guarda sus marcas aparte
@@ -24,5 +24,5 @@ Object.assign(UI, {
   modos(volver) { const libre = Modo.abiertos, C = Guardado.d.carrera, mejor = C ? 'Tu mejor carrera: ' + cronometro(C.partes.reduce((a, t) => a + t, 0)) : 'Contra el reloj, del puente al último golpe. Sin viñetas.', candado = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1.5" y="6" width="9" height="7" fill="currentColor"/></svg>';
     const L = [['normal', 'Normal', 'La aventura completa.', imagen('p', NIVELES[0].dibujo)], ['dificil', 'Difícil', 'Cuatro corazones de principio a fin y la tropa más dura.', `img/codice/asedio.png${VERSION_DIBUJOS}`], ['speedrun', 'Speedrun', mejor, `img/codice/babieca.png${VERSION_DIBUJOS}`]];
     this.mostrar(`<section class="codice niveles modos"><h2>Partida nueva</h2><div class="conTop"><div class="rej">${L.map(([k, t, s, im], i) => { const si = !i || libre; return `<button class="n" data-m="${k}" ${si ? '' : 'disabled'}><span class="mini">${si ? `<img src="${im}" alt="">` : candado}</span><b>${t}</b><small>${si ? s : 'Pásate el modo normal'}</small></button>`; }).join('')}</div><aside class="ranking"><h3>Los más rápidos</h3><ol></ol></aside></div><div class="pie"><span></span><button class="b volver">Volver</button></div></section>`, null, volver);
-    $('.volver').onclick = ev => { ev.stopPropagation(); volver(); }; document.querySelectorAll('[data-m]').forEach(b => b.onclick = ev => { ev.stopPropagation(); if (b.dataset.m === 'speedrun') return Top.ver(() => UI.modos(volver), () => { Modo.pon('speedrun'); jugar(); }); Modo.pon(b.dataset.m); jugar(); }); $('[data-m]').focus(); Top.lista($('.ranking ol')); }
+    $('.volver').onclick = ev => { ev.stopPropagation(); volver(); }; document.querySelectorAll('[data-m]').forEach(b => b.onclick = ev => { ev.stopPropagation(); if (b.dataset.m === 'speedrun') return Top.ver(() => UI.modos(volver), () => { Modo.pon('speedrun'); jugar(); Fases.carga(Object.keys(PAQUETES)).catch(() => { }); /* todo cargado de antemano: así un mapa sigue al otro sin esperas */ }); Modo.pon(b.dataset.m); jugar(); }); $('[data-m]').focus(); Top.lista($('.ranking ol')); }
 });
