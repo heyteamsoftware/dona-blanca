@@ -49,13 +49,13 @@ const POSTALES = {
   muralla: g => { const I = IMAGENES; g.drawImage(I.cielo, -40, -10); g.drawImage(I.castillo, -300, -40); for (let x = 0; x < 192; x += 128) for (let y = 74; y < 144; y += 128) g.drawImage(I.sillar, x, y); for (let x = 2; x < 192; x += 26) g.drawImage(I.sillar, 0, 0, 16, 20, x, 56, 16, 20); g.fillStyle = '#e2b48f'; g.fillRect(0, 74, 192, 2); figura(g, 'yelmo', 12, 0, 60, 84, 1); figura(g, 'cid', 12, 7, 24, 78, 1); },
   torre: g => { const I = IMAGENES; g.drawImage(I.blancatorre, -150, -40); },
   rescate: g => { const I = IMAGENES; g.drawImage(I.cielo, -100, -30); g.drawImage(I.castillo, -60, -10); g.drawImage(I.arboleda, -40, 20); g.drawImage(I.tierra, 0, 112); g.drawImage(I.tierra, 128, 112); figura(g, 'grito', 8, 5, 50, 124, 1.2); },
-  convento: g => { const I = IMAGENES; g.drawImage(I.cielo, -20, -10); g.drawImage(I.convento, 6, 6, I.convento.width * .56, I.convento.height * .56 + 2); g.drawImage(I.tierra, 0, 118); g.drawImage(I.tierra, 128, 118); },
+  convento: g => { const I = IMAGENES; g.drawImage(I.cielo, -20, -10); const q = I.sanfrancisco; if (q) g.drawImage(q, 1, 15, 190, 106); else g.drawImage(I.convento, 6, 6, I.convento.width * .56, I.convento.height * .56 + 2); g.drawImage(I.tierra, 0, 118); g.drawImage(I.tierra, 128, 118); },
   bano: g => { const I = IMAGENES; g.drawImage(I.cielo, -120, -20); g.drawImage(I.castillo, -34, 8); g.drawImage(I.villalejos, -10, 104); g.save(); g.translate(192, 0); g.scale(-1, 1); edificio(g, 'torre', 0, 169, 34, 134, .62); g.restore(); calzada(g, 130); },
   puente: g => { const I = IMAGENES; g.drawImage(I.cielo, -20, -34); g.drawImage(I.castillo, -236, -34); g.drawImage(I.agua, 0, 122); g.drawImage(I.agua, 128, 122); for (const [x, k, w, h] of [[-58, 'puente', 112, 68], [54, 'puentemayor', 134, 74], [188, 'puente', 112, 68]]) g.drawImage(I[k], x, 66, w, h); }
 };
 // Carga las imágenes incrustadas antes de empezar
 const IMAGENES = {};
-const cargarGraficos = () => Promise.all(Object.entries(GRAFICOS).map(async ([k, src]) => { const i = new Image(); i.src = src; await i.decode(); IMAGENES[k] = i; }));
+const cargarGraficos = () => Promise.all(Object.entries(GRAFICOS).map(async ([k, src]) => { const i = new Image(); i.src = src; await i.decode(); IMAGENES[k] = i; }).concat((async () => { const i = new Image(); i.src = 'img/fases/sanfrancisco.png'; await i.decode(); IMAGENES.sanfrancisco = i; })().catch(() => { }))); // esta también sale en las postales del menú y del códice
 const _img = {};
 function imagen(tipo, k) { if (tipo === 'r') return GRAFICOS['r' + k]; const id = tipo + k; if (_img[id]) return _img[id]; const c = document.createElement('canvas'); c.width = 192; c.height = 144; POSTALES[k](c.getContext('2d'));
   return _img[id] = c.toDataURL(); }

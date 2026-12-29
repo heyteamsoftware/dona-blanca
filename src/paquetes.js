@@ -1,6 +1,6 @@
 // Generado por herramientas/fases.js: dibujos de cada fase, en img/fases. No editar a mano.
 const PAQUETES = {
-  f2: { dibujos: ['iglesia','cripta','mor1','mor2','altar','cruz','retablo','candelabro','atril','banco','sarcofago','portonsf','zombi','zombifraile'] },
+  f2: { dibujos: ['sanfrancisco','iglesia','cripta','mor1','mor2','altar','cruz','retablo','candelabro','atril','banco','sarcofago','portonsf','zombi','zombifraile'] },
   comun: { dibujos: ['almenas','muro','torreon','cidmas','sancho','blanca'] },
   f3: { dibujos: ['gemelo','gemelogolpes','entradatorre','aragones','aryelmo','arpaves','ararquero','ararquero2','batalla','cinearagon','cineescalas'] },
   f4: { dibujos: ['torredentro','alcoba','lanzapiedra','lanzaolla','rapto'] },

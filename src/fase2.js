@@ -55,13 +55,17 @@ const PASEO = { pistas: [] };
 
 /* ---- 2.1 Delante de San Francisco ---- */
 class Convento extends Fase {
-  datos() { return { ancho: 58, alto: 30, cielo: 'cielo', hojas: true, desvio: 34, musica: 'menu', controles: [[2]],
-    suelos: [{ p: [[0, 22.4], [8, 22], [16, 22.3], [24, 21.8], [32, 22], [58, 22]], curva: true, piel: 'campo' }],
-    fondos: [{ k: 'castillo', fx: .03, y: 22, fy: .02, d: -9 }, { k: 'villalejos', fx: .1, y: 150, fy: .1, d: -8.5 }, { k: 'arboleda', fx: .3, y: 112, fy: .15, d: -8 }], pistas: [[4, 'Entra en la iglesia de San Francisco →']] }; }
-  monta() { const im = IMAGENES.convento, X = 560, y = 22 * TAM + 4; this.textures.exists('conventosf') || this.lienzo('conventosf', im.width, im.height + 14, g => { g.drawImage(im, 0, 0); g.drawImage(im, 0, im.height - 14, im.width, 14, 0, im.height, im.width, 14); }); this.add.image(X, y - im.height, 'conventosf').setOrigin(0).setDepth(.3).setTint(0xdccdd2); this.puerta = X + 36;
-    [['encina', 90], ['chopo', 250], ['olmo', 400], ['chopo', 520], ['chopo', 830], ['encina', 890]].forEach(([k, x]) => { if (!this.textures.exists(k)) this.textures.addImage(k, IMAGENES[k]); this.prop(k, x, altura(x) + 6, .1, { tinte: 0xd2c4c4 }); }); this.antorcha(X + 62, y - 44); this.antorcha(X + 10, y - 44, true); }
-  async empieza() { this.rotulo('San Francisco', 'Extramuros de Molina'); this.escena = true; await this.espera(900); await this.di(this.cid, 'San Francisco. Aquí ha de estar el hermano Enrique.', 2800); this.escena = false; }
-  zona(c) { this.una('entra', c.x > this.puerta - 14 && (c.body.blocked.down || c.enCurva), async () => { this.escena = true; this.mando = 0; c.setVelocityX(0); son('portazo', c.x, .6); await this.camina(this.puerta); this.tweens.add({ targets: c, alpha: 0, duration: 500 }); this.sale('iglesia'); }); }
+  // Sin música: solo los pasos y el campo. Mismos fondos y capas que el nivel 1; delante de la iglesia no se pone nada que la tape
+  datos() { return { ancho: 66, alto: 30, hojas: true, desvio: 26, musica: null, controles: [[2]],
+    suelos: [{ p: [[0, 22.9], [6, 22.4], [12, 21.6], [18, 22.6], [24, 21.9], [27, 22.1], [30, 22], [66, 22]], curva: true, piel: 'campo' }],
+    aire: { clave: 'conv', mudo: true, flora: [[1, 30, FLORA[0][2], 3]], matas: [[1.5, 47], [52, 64.5]], grandes: GRANDES.filter(g => g[1] < 30), haces: [], arboles: [[1, 0], null, [20, 0]] }, pistas: [[4, 'Entra en la iglesia de San Francisco →']] }; }
+  monta() { const k = 'sanfrancisco', X = 500, y = 22 * TAM + 4; if (!this.textures.exists(k)) this.textures.addImage(k, IMAGENES[k]); this.add.image(X, y, k).setOrigin(0, 1).setDepth(.3).setTint(0xe6d6d6); this.puerta = X + 291;
+    [['encina', 90], ['chopo', 250], ['olmo', 400]].forEach(([q, x]) => { if (!this.textures.exists(q)) this.textures.addImage(q, IMAGENES[q]); this.prop(q, x, altura(x) + 6, .1, { tinte: 0xd2c4c4 }); }); this.antorcha(this.puerta + 31, y - 40); this.antorcha(this.puerta - 31, y - 40, true); }
+  empieza() { this.rotulo('San Francisco', 'Extramuros de Molina'); }
+  // La torre no cabe en pantalla: al llegar, la cámara sube hasta el Giraldo y vuelve. Después se queda algo más alta, para que se vea la iglesia
+  propio(d) { const x = this.cid.x, meta = this.alza ?? (x > 560 ? 62 : 26 + Math.max(0, x - 400) / 160 * 36); this.desvio += (meta - this.desvio) * Math.min(1, d / (this.alza ? 520 : 700)); }
+  zona(c) { this.una('torre', c.x > 455 && (c.body.blocked.down || c.enCurva), async () => { this.escena = true; c.setVelocityX(0); this.mirar(1); this.mirarLejos = -70; this.alza = 200; await this.espera(2600); this.alza = null; await this.espera(900); await this.di(c, 'San Francisco. Aquí ha de estar el hermano Enrique.', 2800); this.mirarLejos = 0; this.escena = false; });
+    this.una('entra', c.x > this.puerta - 14 && (c.body.blocked.down || c.enCurva), async () => { this.escena = true; this.mando = 0; c.setVelocityX(0); son('portazo', c.x, .6); await this.camina(this.puerta); this.tweens.add({ targets: c, alpha: 0, duration: 500 }); this.sale('iglesia'); }); }
 }
 
 /* ---- 2.2 La iglesia: el coro, el hermano Enrique y el altar que se abre ---- */
@@ -131,4 +135,4 @@ class Moreria extends Fase {
   zona(c, x) { this.una('jefe', x > 136 && this.jefe && this.jefe.active && this.jefe.est !== 'muerto', async () => { await this.combate(this.jefe, '', 134 * TAM, 20.4 * TAM - 66); Partida.hechos.push('campeonmoreria'); this.suelta('vida', c.x + 40, 17 * TAM); UI.aviso('La escalera queda libre →', 2600); });
     this.una('fin', x > 170, async () => { this.escena = true; this.mirar(1); await this.di(c, 'La muralla. Aguantad, Doña Blanca: ya veo vuestra torre.', 3000); this.victoriaFase(3); this.sale('muralla'); }); }
 }
-Fases.registra('convento', Convento, []); Fases.registra('iglesia', Iglesia, ['comun', 'f2']); Fases.registra('cripta', Cripta, ['comun', 'f2']); Fases.registra('moreria', Moreria, ['comun', 'f2']);
+Fases.registra('convento', Convento, ['f2']); Fases.registra('iglesia', Iglesia, ['comun', 'f2']); Fases.registra('cripta', Cripta, ['comun', 'f2']); Fases.registra('moreria', Moreria, ['comun', 'f2']);
