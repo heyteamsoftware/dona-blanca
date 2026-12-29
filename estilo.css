@@ -395,3 +395,16 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .tactil #crono{right:auto;left:2cqw;top:5.4cqw}
 .superado .dif{display:block;font-size:1.5cqw}.superado .dif.bien{color:#2f6b2a}.superado .dif.mal{color:#a3231f}
 .modos .mini{height:17cqw}.modos .mini img{height:100%;object-fit:cover}
+
+/* Top del speedrun y nombre con letras de recreativa */
+.topes h2,.nombre h2{margin-bottom:.6cqw}.topes .hueco{flex:1;display:flex;align-items:center;justify-content:center;font-size:2cqw}
+.marcas{width:100%;border-collapse:collapse;line-height:1.1;font-size:1.8cqw;font-variant-numeric:tabular-nums}
+.marcas th{font-weight:400;font-size:1.5cqw;color:#c9a58f;text-align:left;padding:.1cqw .8cqw}.marcas td{padding:.31cqw .8cqw;border-top:.1cqw solid rgba(217,164,65,.22);text-align:left}
+.marcas td:first-child{color:#f2c14e;width:4cqw;text-align:right}.marcas .p{text-align:right;color:#c9a58f;font-size:1.6cqw}.marcas td:last-child,.marcas th:last-child{text-align:right}.marcas td:last-child{color:#ffe9a8}
+.marcas .mio td{background:rgba(242,193,78,.2);color:#fff3d0}.marcas .libre td{color:#6d4a4a}
+.topes .pie,.nombre .pie{align-items:center;font-size:1.8cqw}.topes .pie b:not(button){color:#f2c14e}.pie .dos{display:flex;gap:1.4cqw}
+.nombre .escrito{display:flex;justify-content:center;gap:.7cqw;margin:.6cqw 0 1.4cqw}.nombre .escrito i{width:4.4cqw;border-bottom:.35cqw solid #8a5a34;font-style:normal;font-size:4.2cqw;line-height:1.15;text-align:center;color:#ffe9a8}.nombre .escrito i.cursor{border-color:#f2c14e}
+.nombre .letras{display:grid;grid-template-columns:repeat(13,1fr);gap:.6cqw;margin:auto 0}.nombre .l{height:6.6cqw;font:inherit;font-size:2.8cqw;color:#f3e3c3;background:#3b1a22;border:.2cqw solid #7a3a34;cursor:pointer;padding:0}.nombre .l[data-l=" "],.nombre .l[data-l="<"]{font-size:1.6cqw}
+.nombre .l:focus-visible,.mando .nombre .l:focus,.nombre .l:hover{outline:none;background:#f2c14e;color:#2a1420}.nombre .b:disabled{opacity:.4}
+.topes .hueco{min-height:0}.topes .pie{margin-top:.8cqw}.topes .pie span:first-child{white-space:nowrap}
+.portada{padding-bottom:4.6%}.portada .version{position:absolute;left:0;right:0;bottom:.7cqw;text-align:center;font-size:1.5cqw;color:#c9a58f;opacity:.75;pointer-events:none}
