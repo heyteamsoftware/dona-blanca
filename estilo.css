@@ -314,3 +314,4 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .indice nav .b{padding-left:1.4cqw;padding-right:1.4cqw}
 /* Con la pausa o una ficha abierta, los subtítulos y bocadillos de la escena se apartan */
 .leyendo .pieCine,.leyendo #bocadillos,.leyendo .rotuloFase{visibility:hidden}
+.destierro .pag .versos{gap:.38em}

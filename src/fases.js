@@ -1,6 +1,6 @@
 // Motor común de las fases 2 a 5. Aprovecha las reglas del nivel 1 (Cid, golpes, enemigos, muñecos) sobre mapas hechos con datos.
 // Un mapa es una lista de suelos. Macizo: terreno. Fino: plataforma que se atraviesa desde abajo y se baja con escudo y salto.
-const GRAFICOS_FASES = {}, VERSION_DIBUJOS = '?v=my8y3g7f'; // demo.sh pone aquí la versión, para que el navegador no use dibujos viejos
+const GRAFICOS_FASES = {}, VERSION_DIBUJOS = '?v=my8ykl9j'; // demo.sh pone aquí la versión, para que el navegador no use dibujos viejos
 // Hojas con varios cuadros; lo demás son imágenes sueltas
 const CUADROS_FASES = { cidmas: 12, zombi: 12, zombifraile: 12, aragones: 12, aryelmo: 12, gemelo: 16, gemelogolpes: 3, arpaves: 6, ararquero: 6, ararquero2: 6, lanzapiedra: 6, lanzaolla: 6, sancho: 12, blanca: 8, babieca: 12, jinetes: 12, carro: 4, babiecasola: 8, rapto: 8, remate: 4, reyfin: 4, cidduelo: 4, blancacanta: 4, reyduelo: 8 };
 const Fases = { claves: [], orden: [],
@@ -36,7 +36,7 @@ const PIELES = {
   calle: e => ({ I: e.textures.get('empedrado').getSourceImage(), sup: 1, C: IMAGENES.tierra, desde: 44 }),
   losa: e => ({ I: e.textures.get('losas').getSourceImage(), sup: 1, C: IMAGENES.sillar, desde: 0, tinte: 'rgba(46,42,36,.6)' }),
   cripta: e => ({ I: e.textures.get('empedrado').getSourceImage(), sup: 2, C: IMAGENES.sillar, desde: 0, tinte: 'rgba(20,44,52,.72)' }),
-  muro: () => ({ I: IMAGENES.muro, sup: 1, alto: 24, C: IMAGENES.muro, desde: 60 }),
+  muro: () => ({ I: IMAGENES.muro, sup: 1, alto: 24, C: IMAGENES.muro, desde: 60, espejo: true }),
   torre: e => ({ I: e.textures.get('losas').getSourceImage(), sup: 1, C: IMAGENES.sillar, desde: 0, tinte: 'rgba(60,34,34,.45)' })
 };
 function arteFases(e) {
@@ -52,7 +52,7 @@ class Fase extends Nivel1 {
   init(d) { if (!this.deSerie) this.deSerie = new Set([...Object.keys(this), 'deSerie']); else Object.keys(this).forEach(k => { if (!this.deSerie.has(k)) delete this[k]; }); super.init(d); this.trae = d.vida; this.traeExtra = d.extra; this.viene = d; }
   create() {
     Partida.escena = this.sys.settings.key; this.reinicia(); const D = this.D = this.datos(); MUNDO = this.mapa = new Mapa(D); Fases.texturas(this); arteFases(this); arteMuneco(this);
-    Object.assign(this, { fondo: D.fondo || (D.alto || 30) * TAM + 30, escalas: [], trozos: [], casas: [], teas: [], faroles: [], agua: [], guardias: null, mirarLejos: 0, badajos: null, ventanas: [], ondean: [], telas: [], saqueo: { sig: 1e12, paso() { } }, saliendo: false, zonasHechas: new Set(), hablando: null, marcaTiempo: null, ajeno: false });
+    Object.assign(this, { fondo: D.fondo || (D.alto || 30) * TAM + 30, escalas: [], hachones: [], fuegos: [], pergas: [], trozos: [], casas: [], teas: [], faroles: [], agua: [], guardias: null, mirarLejos: 0, badajos: null, ventanas: [], ondean: [], telas: [], saqueo: { sig: 1e12, paso() { } }, saliendo: false, zonasHechas: new Set(), hablando: null, marcaTiempo: null, ajeno: false });
     const cam = this.cameras.main, W = D.ancho * TAM, H = (D.alto || 30) * TAM; cam.setBackgroundColor(D.color || '#0a060c');
     // D.aire: escena al aire libre, con los mismos fondos, plantas, bruma, sol y primer plano que el nivel 1
     if (D.aire) this.montaFondos(); else if (D.cielo) this.add.image(-6, -6, D.cielo).setOrigin(0).setDisplaySize(396, 228).setScrollFactor(0).setDepth(-10).setTint(D.cieloTinte || 0xffffff);
@@ -73,22 +73,23 @@ class Fase extends Nivel1 {
     this.puebla();
     this.corazones = [0, 1, 2, 3].map(i => this.add.image(7 + i * 18, 6, 'corazon').setOrigin(0).setScrollFactor(0).setDepth(20)); this.extras = [0, 1, 2, 3].map(i => this.add.image(81 + i * 18, 6, 'extra').setOrigin(0).setScrollFactor(0).setDepth(20).setVisible(false));
     this.desvio = D.desvio ?? 26; cam.startFollow(this.cid, true, .12, D.lerpY ?? .1, 0, this.desvio); cam.fadeIn(600); Ambiental.calla(); if (D.musica) Musica.toca(D.musica); else if (D.musica === null) Musica.para(1.5);
-    this.empieza();
+    this.montaDetalles(); this.empieza();
   }
   monta() { } puebla() { } empieza() { } zona() { } propio() { }
   /* ---- Dibujo ---- */
   pintaSuelos() { this.mapa.suelos.forEach((s, n) => { if (s.oculto) return; if (s.fino) return this.pintaFino(s, n); const P = PIELES[s.piel || 'campo'](this), y0 = Math.min(...s.p.map(p => p[1])) * TAM - P.sup - 6, H = Math.min((s.hasta ? s.hasta * TAM : this.mapa.alto * TAM) - y0, 900);
-      for (let x0 = s.a; x0 < s.b; x0 += 1024) { const w = Math.min(1024, s.b - x0); this.add.image(x0, y0, this.lienzo(`${this.sys.settings.key}s${n}_${x0}`, w, H, g => { const hc = P.C.height - P.desde, ha = P.alto || P.I.height;
-          for (let x = 0; x < w; x++) { const y = this.mapa.alturaDe(s, x0 + x) - y0, X = x0 + x; for (let q = y - P.sup + ha - 2, k = 0; q < H; q += hc, k++) g.drawImage(P.C, X % P.C.width, P.desde, 1, hc, x, q, 1, hc); g.drawImage(P.I, X % P.I.width, 0, 1, ha, x, y - P.sup, 1, ha); }
+      for (let x0 = s.a; x0 < s.b; x0 += 1024) { const w = Math.min(1024, s.b - x0); this.add.image(x0, y0, this.lienzo(`${this.sys.settings.key}s${n}_${x0}`, w, H, g => { const hc = P.C.height - P.desde, ha = P.alto || P.I.height, vuelta = (X, w) => { if (!P.espejo) return X % w; const q = X % (2 * w); return q < w ? q : 2 * w - 1 - q; }; /* la piedra va en espejo: así no se nota dónde se repite */
+          for (let x = 0; x < w; x++) { const y = this.mapa.alturaDe(s, x0 + x) - y0, X = x0 + x; for (let q = y - P.sup + ha - 2, k = 0; q < H; q += hc, k++) g.drawImage(P.C, vuelta(X, P.C.width), P.desde, 1, hc, x, q, 1, hc); g.drawImage(P.I, vuelta(X, P.I.width), 0, 1, ha, x, y - P.sup, 1, ha); }
           g.globalCompositeOperation = 'source-atop'; if (P.tinte) { g.fillStyle = P.tinte; g.fillRect(0, 0, w, H); } const aire = !!this.D.aire, d = g.createLinearGradient(0, aire ? 60 : 20, 0, aire ? 288 : Math.min(H, 260)); d.addColorStop(0, aire ? 'rgba(28,12,20,0)' : 'rgba(20,8,16,0)'); d.addColorStop(1, aire ? 'rgba(28,12,20,.5)' : 'rgba(20,8,16,.62)'); g.fillStyle = d; g.fillRect(0, 0, w, H);
-          // Los cantos que dan a un hueco van sombreados y con filo
-          g.globalCompositeOperation = 'source-over'; [[x0 === s.a && s.a > 0, 0, 1], [x0 + w === s.b && s.b < this.mapa.ancho * TAM, w - 1, -1]].forEach(([si, x, d]) => { if (si) for (let i = 0; i < 7; i++) { g.fillStyle = `rgba(16,6,12,${i ? .42 - i * .055 : .9})`; const y = this.mapa.alturaDe(s, x0 + x) - y0; g.fillRect(x + i * d, y + 1, 1, H); } }); })).setOrigin(0).setDepth(s.prof ?? 3.6); } }); }
+          // Los cantos que dan a un hueco van sombreados y con filo; los que tocan otro terreno, no
+          const pegado = x => this.mapa.suelos.some(o => o !== s && !o.fino && (Math.abs(o.a - x) < 2 || Math.abs(o.b - x) < 2));
+          g.globalCompositeOperation = 'source-over'; [[x0 === s.a && s.a > 0 && !pegado(s.a), 0, 1], [x0 + w === s.b && s.b < this.mapa.ancho * TAM && !pegado(s.b), w - 1, -1]].forEach(([si, x, d]) => { if (si) for (let i = 0; i < 7; i++) { g.fillStyle = `rgba(16,6,12,${i ? .42 - i * .055 : .9})`; const y = this.mapa.alturaDe(s, x0 + x) - y0; g.fillRect(x + i * d, y + 1, 1, H); } }); })).setOrigin(0).setDepth(s.prof ?? 3.6); } }); }
   pintaFino(s, n) { const w = s.b - s.a, y = Math.min(...s.p.map(p => p[1])) * TAM, t = s.piel || 'madera', h = t === 'madera' ? 13 : 16; this.add.image(s.a, y - 1, this.lienzo(`${this.sys.settings.key}f${n}`, w, h + 30, g => { const p = lapiz(g);
       if (t === 'madera') { for (let x = 0; x < w; x += 12) { const k = (x / 12 * 7 + n) % 3; p(x, 0, Math.min(11, w - x), 6, ['#8a5630', '#7a4a2a', '#96603a'][k]); p(x, 0, Math.min(11, w - x), 1, '#c08a52'); p(x + 2, 3, 6, 1, '#5b3420'); } p(0, 6, w, 2, '#2f1a14'); [4, w - 9].forEach(x => { p(x, 8, 5, 5, '#5b3420'); for (let i = 0; i < 9; i++) p(x + (x < w / 2 ? -4 + i : 8 - i) * 1, 13 + i, 3, 1, '#4a2a1a'); }); }
       else { const im = IMAGENES.sillar; for (let x = 0; x < w; x++) { const b = 10 + Math.round(2.2 * Math.sin(x * .5 + n) + 1.6 * Math.sin(x * 1.3)), q = Math.min(1, Math.min(x, w - 1 - x) / 5); g.drawImage(im, (x + n * 31) % im.width, 3, 1, 12, x, 0, 1, Math.max(4, b * (.5 + .5 * q))); } g.globalCompositeOperation = 'source-atop'; g.fillStyle = t === 'cripta' ? 'rgba(20,44,52,.6)' : 'rgba(40,24,30,.3)'; g.fillRect(0, 0, w, 30); g.fillStyle = t === 'cripta' ? '#8fa8a0' : '#e0b48c'; g.fillRect(0, 0, w, 1); g.globalCompositeOperation = 'source-over'; contorno(g, w, h + 30); } })).setOrigin(0).setDepth(s.prof ?? 3.4); }
   prop(k, x, y, d = 1.2, o = {}) { if (!this.textures.exists(k)) return null; MUNDO.ref = -9999; const im = this.add.image(x, y ?? altura(x) + 2, k).setOrigin(.5, 1).setDepth(d); if (o.espejo) im.setFlipX(true); if (o.escala) im.setScale(o.escala); if (o.tinte) im.setTint(o.tinte); return im; }
   // Hachón de pie, clavado en el suelo. Donde el fondo se mueve a otro ritmo (criptas, muralla) no se puede colgar nada de la pared
-  hachon(tx, ty) { MUNDO.ref = ty === undefined ? -9999 : ty * TAM - 12; MUNDO.fino = 14; const x = tx * TAM, y = altura(x); if (y === null) return; this.teas.push(Object.assign(this.add.image(x, y + 2, 'tedero').setOrigin(.5, 1).setDepth(1.6), { f: x * .37 })); this.faroles.push(this.add.image(x, y - 38, 'halo').setBlendMode(Phaser.BlendModes.ADD).setDepth(1.65).setScale(.95)); }
+  hachon(tx, ty) { MUNDO.ref = ty === undefined ? -9999 : ty * TAM - 12; MUNDO.fino = 14; const x = tx * TAM, y = altura(x); if (y === null) return; const im = Object.assign(this.add.image(x, y + 2, 'tedero').setOrigin(.5, 1).setDepth(1.6), { f: x * .37 }), halo = this.add.image(x, y - 38, 'halo').setBlendMode(Phaser.BlendModes.ADD).setDepth(1.65).setScale(.95); this.teas.push(im); this.faroles.push(halo); this.hachones.push({ im, halo }); }
   antorcha(x, y, gira) { const m = gira ? -1 : 1; this.teas.push(Object.assign(this.add.image(x, y, 'tea').setDepth(1.3).setFlipX(!!gira), { f: x * .37 })); this.faroles.push(this.add.image(x + 4 * m, y - 12, 'halo').setBlendMode(Phaser.BlendModes.ADD).setDepth(1.4).setScale(.85)); }
   escala(x, y0, y1) { const X = x * TAM, a = y0 * TAM, b = y1 * TAM; this.escalas.push({ x: X, a, b }); return this.add.image(X, a - 10, this.lienzo('escala' + x + '_' + y0, 36, b - a + 12, g => { const p = lapiz(g), H = b - a + 12; for (let y = 6; y < H; y += 8) { p(3, y, 30, 3, '#7a4a2a'); p(3, y, 30, 1, '#b07a4a'); } [1, 31].forEach(q => { p(q, 0, 4, H, '#6b3f26'); p(q, 0, 1, H, '#a8714a'); }); contorno(g, 36, H); })).setOrigin(.5, 0).setDepth(3.3); }
   /* ---- Gente ---- */
@@ -133,7 +134,7 @@ class Fase extends Nivel1 {
     this.fondos.forEach(q => { const f = q.f; q.tilePositionX = cam.scrollX * (f.fx ?? .3) + (f.viento || 0) * this.t; if (f.vertical) q.tilePositionY = cam.scrollY * f.fy; else q.y = Math.round((f.y ?? 0) - cam.scrollY * (f.fy ?? 0)); });
     this.corazones.forEach((k, i) => k.setFrame(i < c.vida ? 0 : 1)); this.extras.forEach((k, i) => k.setVisible(i < c.extra)); this.faroles.forEach((h, i) => h.setAlpha(CALMA ? .7 : .62 + .14 * Math.sin(this.t / 260 + i * 1.9))); if (!CALMA) this.teas.forEach(q => q.setFrame((this.t / 110 + q.f | 0) % 5));
     if (this.cine) { this.amb.golpe = Math.max(0, this.amb.golpe - d / 420); const mal = c.vida === 1 && !c.extra && !this.fin; this.cine.pulso += ((this.amb.golpe * 1.5 + (mal ? .55 + .3 * Math.sin(this.t / 210) : 0)) - this.cine.pulso) * .25; if (Musica.suena) Musica.filtro(UI.abierto ? 650 : mal ? 2100 : this.D.filtro || 20000); }
-    Bocadillos.paso(this); if (!c.desvanece) c.setAlpha(this.t < c.parpadeo && (this.t / 60 | 0) % 2 ? .35 : 1); this.fx.paso(c); this.sombra(); if (this.divina) this.divina(); if (this.escribe) this.escribe(); this.sigueSol(); this.ondea(c); this.regresa(); this.zonas(c); this.munecos.forEach(m => m.paso(d)); MUNDO.ref = c.y; this.propio(d);
+    Bocadillos.paso(this); if (!c.desvanece) c.setAlpha(this.t < c.parpadeo && (this.t / 60 | 0) % 2 ? .35 : 1); this.fx.paso(c); this.sombra(); if (this.divina) this.divina(); this.pasoDetalles(d); if (this.escribe) this.escribe(); this.sigueSol(); this.ondea(c); this.regresa(); this.zonas(c); this.munecos.forEach(m => m.paso(d)); MUNDO.ref = c.y; this.propio(d);
   }
   ondea() { const v = this.cameras.main.worldView; this.banderas.forEach((b, i) => { if (b.x < v.x - 40 || b.x > v.right + 40) return; const s = i > this.cp ? 0 : b.toma ? Math.min(PASOS_COLOR - 1, 1 + (this.t - b.toma) / 130 | 0) : PASOS_COLOR - 1; b.setFrame(s * ONDAS + (CALMA ? 0 : (this.t / 120 + i * 1.3 | 0) % ONDAS)); }); }
   zonas(c) { if (this.fin) return; const x = c.x / TAM, y = c.y / TAM; this.controles.forEach(([k, z], i) => { if (i > this.cp && x >= k && x < k + 14 && (z === undefined || Math.abs(y - z) < 5)) { this.cp = i; this.tomaBandera(i); UI.aviso('Punto de control', 1400); } });

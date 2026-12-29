@@ -48,7 +48,7 @@ class ReySancho extends Enemigo {
 /* ---- 4.1 La subida ---- */
 const RELLANOS = [[3, 9, 103], [11, 17, 100], [17, 23, 97], [9, 15, 94], [2, 8, 91], [1, 23, 88, 1], [16, 23, 79], [8, 14, 76], [1, 7, 73], [8, 13, 70], [15, 20, 67], [1, 23, 64, 1], [17, 23, 61], [10, 15, 58], [3, 8, 55], [10, 15, 52], [17, 23, 49], [10, 15, 46], [3, 8, 43], [1, 23, 40, 1], [1, 8, 30], [10, 15, 27], [17, 23, 24], [10, 15, 21], [3, 8, 18], [1, 23, 14, 1]];
 class Torre extends Fase {
-  datos() { return { ancho: 24, alto: 108, color: '#140c0e', desvio: 38, lerpY: .12, quietaX: true, musica: 'torre', calle: true, controles: [[2, 106], [3, 88], [19, 64], [4, 40]], cine: [[.98, .9, .98], [1.08, 1, .9], 1.08, 1.1, .6],
+  datos() { return { ancho: 24, alto: 108, color: '#140c0e', desvio: 38, lerpY: .12, quietaX: true, luz: { base: 0x988680, radio: 136, cid: 84 }, musica: 'torre', calle: true, controles: [[2, 106], [3, 88], [19, 64], [4, 40]], cine: [[.98, .9, .98], [1.08, 1, .9], 1.08, 1.1, .6],
     suelos: [{ p: [[0, 106], [24, 106]], piel: 'torre' }, ...RELLANOS.map(([a, b, y, piso]) => ({ p: [[a, y], [b, y]], fino: true, piel: piso ? 'piedra' : 'madera' }))], muros: [[0, 0, 0, 107], [23, 23, 0, 107]],
     fondos: [{ k: conHoja(this, 'torredentro', IMAGENES.torredentro ? 'torredentro' : 'sillar'), fx: 0, fy: 1, vertical: true, d: -8, tinte: IMAGENES.torredentro ? 0xd0c0c0 : 0x6a5454 }], pistas: [[1, 'Sube a lo alto de la torre. Para bajar de un rellano: escudo y saltar']] }; }
   monta() { const im = IMAGENES.sillar; ['izq', 'der'].forEach((k, i) => { for (let y = 0; y < 108 * TAM; y += 1024) this.add.image(i ? 368 : 0, y, this.textures.exists('paredtorre' + i) ? 'paredtorre' + i : this.lienzo('paredtorre' + i, 16, 1024, g => { for (let q = 0; q < 1024; q += 128) g.drawImage(im, i * 40, 0, 16, 128, 0, q, 16, 128); g.fillStyle = 'rgba(40,22,26,.45)'; g.fillRect(0, 0, 16, 1024); g.fillStyle = 'rgba(12,4,8,.8)'; g.fillRect(i ? 0 : 15, 0, 1, 1024); })).setOrigin(0).setDepth(3.5); });
@@ -71,7 +71,7 @@ class Torre extends Fase {
 
 /* ---- 4.2 La alcoba: Sancho derriba al Cid, y la luz lo levanta con armadura de oro ---- */
 class Alcoba extends Fase {
-  datos() { const hay = !!IMAGENES.alcoba; return { ancho: 24, alto: 14, color: '#1a0e10', desvio: 0, quietaX: true, musica: null, calle: true, controles: [[2]], cine: [[.98, .9, .98], [1.08, 1, .9], 1.1, 1.1, .7], suelos: [{ p: [[0, 12.2], [24, 12.2]], piel: 'losa', oculto: hay }], fondos: [{ k: hay ? 'alcoba' : 'sillar', fx: 1, y: 0, fy: 1, d: -8, tinte: hay ? 0xffffff : 0x7a6060 }] }; }
+  datos() { const hay = !!IMAGENES.alcoba; return { ancho: 24, alto: 14, color: '#1a0e10', desvio: 0, quietaX: true, luz: { base: 0xc4b0a6, cid: 60, fijas: [[196, 150, 96, 0xffa050, .7]] }, musica: null, calle: true, controles: [[2]], cine: [[.98, .9, .98], [1.08, 1, .9], 1.1, 1.1, .7], suelos: [{ p: [[0, 12.2], [24, 12.2]], piel: 'losa', oculto: hay }], fondos: [{ k: hay ? 'alcoba' : 'sillar', fx: 1, y: 0, fy: 1, d: -8, tinte: hay ? 0xffffff : 0x7a6060 }] }; }
   monta() { this.dama = this.figura(conHoja(this, 'blanca', 'gentes'), 21 * TAM, 1, 4.4); this.dama.alto = 44; if (!this.textures.exists('blanca')) this.dama.setFrame(0); else this.dama.setFlipX(true); }
   puebla() { this.rey = this.pone(ReySancho, 15.5, {}); this.rey.vida = this.rey.max = 20; this.rey.setFlipX(true); }
   dentroArena(x) { return x > 20 && x < 330; }
