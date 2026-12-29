@@ -4,26 +4,28 @@ const SILABAS = [[4.6, 4.83], [4.87, 5.17], [5.2, 5.5], [5.53, 5.95], [8.45, 8.8
 const Musica = { VOL: .26, quiere: null, suena: null, bufer: {}, foco: 1, 
   // de y a: bucle. desde: por dónde entra cuando hay grito. voz: segundos en que se canta cada parte [texto, empieza, acaba], medidos en el espectro
   datos: {
-    nivel1: { clave: 'MUSICA_NIVEL1', src: 'src/musica_nivel1.js?v=my8v6i6o', tanda: true, desde: 3.3, voz: [['¡Oh, Molina!', 4.6, 5.75], ['¡Levántate,', 8.45, 9.6], ['Campeador!', 10.5, 11.85]], silabas: SILABAS },
+    nivel1: { clave: 'MUSICA_NIVEL1', src: 'src/musica_nivel1.js?v=my8vmmxv', tanda: true, desde: 3.3, voz: [['¡Oh, Molina!', 4.6, 5.75], ['¡Levántate,', 8.45, 9.6], ['Campeador!', 10.5, 11.85]], silabas: SILABAS },
     // Grito de victoria: el segundo estribillo, «Gloria Molina, libertas redit!». Usa la misma canción y sigue hasta su último acorde, sin repetir.
     // salto: tras el amén pasa a los últimos compases, 32 pulsos más allá, para acabar con la escena. golpe y calla: cuándo suena el último acorde y cuándo se apaga.
     // acaba: segundo en que enlaza con la cola limpia del final
     victoria: { usa: 'nivel1', salto: [126.8, 139.922], golpe: 129.9, calla: 133, acaba: 143.8, desde: 107.3, pronto: true, vol: 1.25, voz: [['¡Gloria, Molina,', 107.53, 109], ['vuelve la libertad!', 109.08, 110.38]], hasta: 110.6, silabas: [[107.53, 107.77], [107.8, 108.08], [108.2, 108.36], [108.38, 108.74], [108.77, 109.02], [109.08, 109.42], [109.44, 109.64], [109.72, 109.84], [109.93, 110.4]] },
     // Canción del título. La voz dice «La Leyenda de Doña Blanca de Molina» entre 5,98 y 9,8: la entrada del logo (logo.js) va cuadrada con ella
-    menu: { clave: 'MUSICA_MENU', src: 'src/musica_menu.js?v=my8v6i6o', pronto: true, vol: 1.3, de: 0, a: 111.95 },
-    coros: { clave: 'MUSICA_COROS', src: 'src/musica_coros.js?v=my8v6i6o', de: .5, a: 67.6, vol: 1.5 }, // «Pax Molina»: los frailes de San Francisco (herramientas/coros.sh)
+    menu: { clave: 'MUSICA_MENU', src: 'src/musica_menu.js?v=my8vmmxv', pronto: true, vol: 1.3, de: 0, a: 111.95 },
+    coros: { clave: 'MUSICA_COROS', src: 'src/musica_coros.js?v=my8vmmxv', de: .5, a: 67.6, vol: 1.5 }, // «Pax Molina»: los frailes de San Francisco (herramientas/coros.sh)
     batalla: { usa: 'menu', tanda: true, vol: 1.3 }, // en las fases largas, la del título y la del nivel 1 se van turnando
     moreria: { mp3: 'audio/moreria.mp3', de: 0, a: 173.4, vol: 1.2 }, // «Faris an-nur», en árabe: la Morería
+    torre: { mp3: 'audio/torre.mp3', de: 0, a: 144.6, vol: 1.35 }, // «The Tower's Watch», instrumental: la subida a la Torre de Aragón
+    sierpe_final: { mp3: 'audio/sierpe_final.mp3', vol: 1.35 }, // el final de verdad de la canción de la sierpe, que en su fichero está cortado
     // «Surge, Campeator»: la batalla de la muralla (herramientas/cancion.sh). canto: las tres veces que se canta «Surge, Campeator! Surge!»; ahí salta el aura del Cid (fase3.js)
     muralla: { mp3: 'audio/muralla.mp3', de: 0, a: 165.4, vol: 1.2, desde: 5.4, hasta: 11.5, voz: [['Surge,', 7.3, 8.3], ['Campeator!', 8.45, 9.98], ['Surge!', 10.3, 11.3]], silabas: [[7.35, 7.95], [8, 8.3], [8.45, 8.8], [8.88, 9.05], [9.08, 9.4], [9.45, 9.98], [10.3, 10.85], [10.88, 11.3]],
       canto: [[7.3, 8.3, 8.45, 9.98, 10.3, 11.3], [56.55, 57.4, 57.88, 58.88, 59.05, 59.85], [112.6, 113.45, 113.93, 114.93, 115.1, 115.9]] },
-    cola: { clave: 'MUSICA_COLA', src: 'src/musica_cola.js?v=my8v6i6o' },
+    cola: { clave: 'MUSICA_COLA', src: 'src/musica_cola.js?v=my8vmmxv' },
     voz_prologo: { clave: 'VOZ_PROLOGO', src: 'src/voz_prologo.js' }, // narrador del pergamino antiguo: Javier Rojas (ElevenLabs). Ahora no se usa
-    intro: { clave: 'MUSICA_INTRO', src: 'src/musica_intro.js?v=my8v6i6o', sola: true, pronto: true }, // el cómic: «Música medieval», de Parzibal Music. sola: suena una vez, sin repetir
-    gloria: { clave: 'MUSICA_GLORIA', src: 'src/musica_gloria.js?v=my8v6i6o' }, // el haz de luz: gran acorde final de la canción del nivel 1 (herramientas/gloria.sh)
-    campanas: { clave: 'MUSICA_CAMPANAS', src: 'src/musica_campanas.js?v=my8v6i6o' }, // las de San Pedro: herramientas/campanas.sh
+    intro: { clave: 'MUSICA_INTRO', src: 'src/musica_intro.js?v=my8vmmxv', sola: true, pronto: true }, // el cómic: «Música medieval», de Parzibal Music. sola: suena una vez, sin repetir
+    gloria: { clave: 'MUSICA_GLORIA', src: 'src/musica_gloria.js?v=my8vmmxv' }, // el haz de luz: gran acorde final de la canción del nivel 1 (herramientas/gloria.sh)
+    campanas: { clave: 'MUSICA_CAMPANAS', src: 'src/musica_campanas.js?v=my8vmmxv' }, // las de San Pedro: herramientas/campanas.sh
     // En la canción de la sierpe solo se canta «Exsurge, Campidoctor!», con la última sílaba muy larga. hasta: cuándo acaba el grito
-    sierpe: { vol: 1.35, clave: 'MUSICA_SIERPE', src: 'src/musica_sierpe.js?v=my8v6i6o', de: 57.765, a: 110.6, desde: .2, voz: [['¡Levántate,', 2.96, 4.15], ['Campeador!', 5.2, 6.55]], hasta: 8.05, silabas: [[2.96, 3.3], [3.46, 3.88], [3.92, 4.25], [5.2, 5.5], [5.65, 5.82], [5.85, 6], [6.22, 8.05]] }
+    sierpe: { vol: 1.35, clave: 'MUSICA_SIERPE', src: 'src/musica_sierpe.js?v=my8vmmxv', de: 57.765, a: 110.6, desde: .2, voz: [['¡Levántate,', 2.96, 4.15], ['Campeador!', 5.2, 6.55]], hasta: 8.05, silabas: [[2.96, 3.3], [3.46, 3.88], [3.92, 4.25], [5.2, 5.5], [5.65, 5.82], [5.85, 6], [6.22, 8.05]] }
   },
   // La pista pesa unos megas: se pide aparte para que el título salga enseguida
   pide(k) { k = this.datos[k].usa || k; const D = this.datos[k]; if (D.mp3) return this.bufer[k] ||= fetch(D.mp3 + VERSION_DIBUJOS).then(r => { if (!r.ok) throw new Error(D.mp3); return r.arrayBuffer(); }).then(b => new OfflineAudioContext(2, 1, 48000).decodeAudioData(b)).catch(e => { this.bufer[k] = null; throw e; }); return this.bufer[k] ||= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = this.datos[k].src; s.onload = ok; s.onerror = mal; document.head.append(s); }).then(() => { const c = this.datos[k].clave, b = atob(window[c]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); window[c] = null; return new OfflineAudioContext(2, 1, 48000).decodeAudioData(u.buffer); }); }, // se descifra ya en el título: al empezar suena al instante
@@ -46,8 +48,21 @@ const Musica = { VOL: .26, quiere: null, suena: null, bufer: {}, foco: 1,
   callaGloria() { const q = this.glo; this.glo = null; if (q && q.s) try { q.g.gain.cancelScheduledValues(0); q.g.gain.setTargetAtTime(0, Sonido.ctx.currentTime, .06); q.s.stop(Sonido.ctx.currentTime + .4); } catch { } },
   // Segundo de la canción que está sonando ahora (en la primera vuelta), o null si no suena
   pos() { return this.suena && Sonido.ctx.state === 'running' ? Sonido.ctx.currentTime - this.suena.t0 - Math.min(.35, Sonido.ctx.outputLatency || 0) : null; /* lo que tarda en salir por el altavoz: así el gesto va con lo que se oye */ },
+  /* ---- El final de la canción cierra el mapa ---- */
+  // golpe: último golpe. fin: cuándo se apaga. c: pulsos por compás (1 si no lo tiene marcado). de: fichero donde está el final, si es otro, y cuántos pulsos va desfasado
+  FINALES: { nivel1: { golpe: 142.56, fin: 145.6, c: 4, cola: 143.8 }, menu: { golpe: 107.2, fin: 111, c: 4 }, coros: { golpe: 61.58, fin: 65.6, c: 1 }, moreria: { golpe: 171.24, fin: 172.6, c: 2 }, muralla: { golpe: 160.66, fin: 163.6, c: 4 }, torre: { golpe: 142.03, fin: 143.8, c: 2 }, sierpe: { golpe: 27.84, fin: 28.9, c: 2, de: 'sierpe_final', desfase: 3 } },
+  final: null,
+  // Salta a compás a un punto de la canción desde el que su último golpe caiga dentro de ms milisegundos (nunca antes). Si ya va a caer ahí, la deja seguir
+  async cierra(ms) { let q = this.suena; if (!q) return; const k0 = q.cierra || q.k || this.quiere, k = (this.datos[k0] || {}).usa || k0, F = this.FINALES[k]; if (!F) return; const kf = F.de || k, b = await this.pide(kf), cola = F.cola && await this.pide('cola').catch(() => null); q = this.suena; if (!q || Sonido.ctx.state !== 'running') return;
+    const c = Sonido.ctx, t = c.currentTime, D = this.datos[k], ya = !!q.cierra, s = ms / 1000; let p = t - q.t0; if (!ya && q.s.loop && p > D.a) p = D.de + (p - D.de) % (D.a - D.de); if (ya || !F.de) { const f = F.golpe - p; if (f > s - .15 && f < s + 1.7) { if (!ya) { q.s.loop = false; q.cierra = k; q.q.forEach(n => n.onended = null); this.quiere = 'cierre'; } return this.final = { golpe: t + f, fin: t + F.fin - p }; } }
+    const P = COMPASES[ya ? kf : k], R = COMPASES[kf], i = P.findIndex(x => x > p + .08), w = i < 0 ? .08 : P[i] - p, meta = F.golpe - s + w, d = ya ? 0 : F.desfase || 0; let j = -1; R.forEach((x, n) => { if (x <= meta + .15 && (i < 0 || (n + d - i) % F.c === 0)) j = n; }); if (j < 0) j = 0; const T = t + w, x = R[j], g = c.createGain(), v = Sonido.modo ? 0 : this.VOL * this.foco * (this.datos[kf].vol || q.vol), nodos = [];
+    g.connect(q.f); g.gain.setValueAtTime(0, t); g.gain.setValueAtTime(0, Math.max(t, T - .02)); g.gain.linearRampToValueAtTime(v, T + .02); const suena = (buf, cuando, desde) => { const n = c.createBufferSource(), e = c.createGain(); n.buffer = buf; n.connect(e).connect(g); n.start(cuando, desde); nodos.push(n); return e.gain; }, antes = Math.min(.02, x, w); const e = suena(b, T - antes, x - antes); if (cola) { const C = T + F.cola - x; e.setValueAtTime(1, C); e.linearRampToValueAtTime(0, C + .12); const m = suena(cola, C, 0); m.setValueAtTime(0, C); m.linearRampToValueAtTime(1, C + .12); }
+    const h = q.g.gain, v0 = h.value; h.cancelScheduledValues(t); h.setValueAtTime(v0, t); h.setValueAtTime(v0, T); h.linearRampToValueAtTime(0, T + .07); (q.q.length ? q.q : [q.s]).forEach(n => { n.onended = null; try { n.stop(T + .15); } catch { } });
+    this.suena = { s: nodos[0], q: nodos, g, f: q.f, z: q.z, hz: q.hz, t0: T - x, vol: this.datos[kf].vol || q.vol, cierra: k }; this.quiere = 'cierre'; this.final = { golpe: T + F.golpe - x, fin: T + F.fin - x }; },
+  // Segundos que faltan para el último golpe (o para que se apague), o null si no hay final en marcha
+  falta(que = 'golpe') { return this.final && Sonido.ctx.state === 'running' ? this.final[que] - Sonido.ctx.currentTime + Math.min(.35, Sonido.ctx.outputLatency || 0) : null; },
   baja(f, seg) { this.foco = f; this.ajusta(seg); },
-  para(seg = 1.2) { this.quiere = null; this.foco = 1; const q = this.suena; if (!q) return; this.suena = null; const t = Sonido.ctx.currentTime; q.g.gain.cancelScheduledValues(t); q.g.gain.setTargetAtTime(0, t, seg / 3); (q.q.length ? q.q : [q.s]).forEach(n => { try { n.stop(t + seg * 1.6); } catch { } }); }
+  para(seg = 1.2) { this.quiere = null; this.final = null; this.foco = 1; const q = this.suena; if (!q) return; this.suena = null; const t = Sonido.ctx.currentTime; q.g.gain.cancelScheduledValues(t); q.g.gain.setTargetAtTime(0, t, seg / 3); (q.q.length ? q.q : [q.s]).forEach(n => { try { n.stop(t + seg * 1.6); } catch { } }); }
 };
 // Al cambiar de pestaña, silencio
 document.addEventListener('visibilitychange', () => { const c = Sonido.ctx; if (c) document.hidden ? c.suspend() : c.resume(); });
