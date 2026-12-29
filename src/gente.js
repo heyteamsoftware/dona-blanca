@@ -2,7 +2,8 @@
 // Lo que gritan los soldados al atacar. En 1286 reinaban en Castilla y León, unidas desde 1230, Sancho IV y María de Molina, hermana de Doña Blanca
 const VIVAS = ['¡Por Castilla!', '¡Viva el rey Sancho!', '¡Por la reina María!', '¡Castilla, Castilla!', '¡Por Sancho y María!', '¡Larga vida a los reyes!', '¡Castilla no se rinde!', '¡Por el rey y por Castilla!', '¡Viva doña María, nuestra reina!', '¡Gloria a Castilla!'];
 const FRASES = {
-  puerta: ['¡Alto! ¡No se puede entrar en la ciudad!'],
+  centinela: ['¡La ciudad está cerrada! ¡Nadie puede entrar!'],
+  puerta: ['¡Alto en nombre del rey!'],
   calle: ['¡Por el rey Sancho!', '¡Que nadie salga de su casa!', '¡Ese lleva espada! ¡A él!', '¡La villa es ahora del rey!', '¡Cerrad los talleres!', '¿Quién te ha dado paso, forastero?'],
   terraza: ['¡Te veo, forastero!', '¡Desde aquí no fallo!', '¡Flechas para el barbudo!', '¡Quieto ahí abajo!'],
   tejado: ['¡Anda por los tejados!', '¡Aquí arriba no hay escondite!', '¡Baja de ahí o te bajo yo!'],

@@ -9,7 +9,7 @@ function mapa1() {
 }
 // Puntos de control.
 const CONTROLES = [{ x: 3 }, { x: 75 }, { x: 157 }, { x: 247 }, { x: 322 }, { x: 420 }]; // la villa, San Pedro, plaza Mayor, tras el Bodeguero y la sierpe. Lo ya vencido en las plazas no se repite (Partida.hechos)
-const PISTAS = [[4, clave('Muévete con las flechas y salta con Z o espacio', 'Muévete con la mano izquierda y salta con la derecha')], [54, 'Mantén pulsado el salto para llegar más lejos'], [74, clave('Ataca con X. Agáchate con ↓ para cubrirte con el escudo', 'Ataca con la espada. Mantén el escudo para agacharte y cubrirte')], [84, 'Destello blanco: se bloquea. Destello rojo: se esquiva'], [92, clave('Mantén pulsada la X y suéltala: ataque cargado', 'Mantén pulsada la espada y suéltala: ataque cargado')], [99, 'Busca el Cantar por calles, toldos y tejados'], [112, clave('Para bajar de un toldo o un balcón: ↓ y saltar', 'Para bajar de un toldo o un balcón: escudo y saltar')], [393, 'La lanza se bloquea agachado. Luego, responde']];
+const PISTAS = [[4, clave('Muévete con las flechas y salta con Z o espacio', 'Muévete con la mano izquierda y salta con la derecha')], [42, clave('Ataca con X. Agáchate con ↓ para cubrirte con el escudo', 'Ataca con la espada. Mantén el escudo para agacharte y cubrirte')], [56, 'Mantén pulsado el salto para llegar más lejos'], [84, 'Destello blanco: se bloquea. Destello rojo: se esquiva'], [92, clave('Mantén pulsada la X y suéltala: ataque cargado', 'Mantén pulsada la espada y suéltala: ataque cargado')], [99, 'Busca el Cantar por calles, toldos y tejados'], [112, clave('Para bajar de un toldo o un balcón: ↓ y saltar', 'Para bajar de un toldo o un balcón: escudo y saltar')], [393, 'La lanza se bloquea agachado. Luego, responde']];
 const PLAZA1 = 2568, PLAZA2 = 248 * TAM, ARENA = 430 * TAM;
 
 class Nivel1 extends Phaser.Scene {
@@ -33,7 +33,7 @@ class Nivel1 extends Phaser.Scene {
     this.fx = new Efectos(this); this.ilumina(); this.primerPlano(); this.amb = new Ambiente(this); this.amb.pendones.forEach((p, n) => { if (Partida.rotos.includes(n)) this.pendonRoto(p); }); this.montaTrastos(); this.saqueo = new Saqueo(this); this.amanecer = new Amanecer(this);
     this.corazones = [0, 1, 2, 3].map(i => this.add.image(7 + i * 18, 6, 'corazon').setOrigin(0).setScrollFactor(0).setDepth(20)); this.extras = [0, 1, 2, 3].map(i => this.add.image(81 + i * 18, 6, 'extra').setOrigin(0).setScrollFactor(0).setDepth(20).setVisible(false));
     this.cameras.main.startFollow(this.cid, true, .12, .1, 0, this.desvio = 26); this.cameras.main.fadeIn(this.primera ? 1200 : 300);
-    if (this.primera) this.aparece(); else Musica.toca(this.cp === 5 && Partida.sierpe ? 'sierpe' : 'nivel1'); if (this.cp === 0) this.llegada();
+    if (this.primera) this.aparece(); else Musica.toca(this.cp === 5 && Partida.sierpe ? 'sierpe' : 'nivel1'); if (this.cp === 0) { this.llegada(); this.centinela(); }
   }
   // Coloca un personaje. y nulo = sobre el suelo
   pon(K, x, y, extra = {}) { const vuela = K === Cuervo, s = new K(this, x, y ?? altura(x) + 1); s.anda = !vuela && !extra.terraza; Object.assign(s, extra); if (extra.terraza) s.vida = s.max = 2; if (extra.terraza) s.body.setAllowGravity(false); this.fijos.push(s); if (!vuela && !extra.terraza) { this.physics.add.collider(s, this.capa); this.physics.add.collider(s, this.balcones, null, () => !!s.caza); } return s; }
@@ -95,6 +95,9 @@ class Nivel1 extends Phaser.Scene {
     await di(c, 'Teneos, buena mujer. ¿De qué huís?', 2300); await di(m, '¡Soldados! ¡Han tomado la villa esta noche!', 2500); await di(m, 'Llevan las armas del rey. Y a Doña Blanca nadie la ha visto desde ayer…', 3300); await di(m, 'El sacerdote sabe cómo entrar al castillo, pero lo tienen en San Francisco, al otro lado del Gallo.', 4200); await di(m, 'Y han roto el puente de tablas. Tendréis que saltar por los pilares.', 3000); await di(c, 'Entonces voy en la dirección correcta.', 2300);
     Partida.fichas.push('mujer'); this.escena = false; m.modo = 'huye'; m.frase = null; m.vel = 96; Bocadillos.di(this, m, '¡Que Dios os guarde, caballero!', 2000, 47);
   }
+  // Primer soldado, a solas y con poca vida: enseña a golpear antes de que haya que saltar. Entra desde fuera de la pantalla cuando la mujer ya se ha ido
+  async centinela() { if (Partida.hechos.includes('centinela')) return; await this.hasta(() => this.cid.x > 39 * TAM && !this.escena && !this.gritando); const x = Math.min(57 * TAM, Math.max(52 * TAM, this.cameras.main.worldView.right + 16)), o = this.pon(Caballero, x, null, { frase: FRASES.centinela[0] }); o.vida = o.max = 3; o.mira();
+    await this.hasta(() => o.est === 'muerto' || !o.active); Partida.hechos.push('centinela'); }
   // Tiempo de juego: las escenas esperan con el reloj del nivel, no con el del ordenador
   espera(ms, saltable) { const h = this.t + ms; return new Promise(ok => this.esperas.push({ si: () => this.t >= h || (saltable && this.t > h - ms + 500 && (Ent.tomar('ataque', 90) || Ent.tomar('salto', 90))), ok })); }
   hasta(si, tope = 1e9) { const h = this.t + tope; return new Promise(ok => this.esperas.push({ si: () => si() || this.t >= h, ok })); }
