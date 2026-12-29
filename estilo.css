@@ -309,3 +309,7 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 @keyframes machaca{from{transform:scale(1)}to{transform:scale(1.07)}}
 .machaca #tactil [data-t=ataque]{animation:machaca .16s steps(2) infinite alternate;background:#d9a441cc}
 @media (prefers-reduced-motion:reduce){#machaca span,.machaca #tactil [data-t=ataque]{animation:none}}
+/* Opciones: con siete canciones, la lista se aprieta para no pisar los mandos. La letra árabe lleva sus signos en su sitio */
+.opciones .discos{gap:.45cqw;min-height:0;overflow-y:auto;scrollbar-width:none}
+.opciones .discos button{padding-top:.3cqw;padding-bottom:.3cqw;line-height:1.12;flex-shrink:0}
+.opciones .verso em{unicode-bidi:plaintext;text-align:left}
