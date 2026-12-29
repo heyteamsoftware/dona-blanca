@@ -57,7 +57,7 @@ button.b:focus-visible,button.e:focus-visible{outline:.4cqw solid #fff;outline-o
 .tactil button.b{padding:1.3cqw 2.6cqw;font-size:2.3cqw}.tactil .portada button.b{font-size:3cqw;padding:1.1cqw 3.6cqw}
 @media (pointer:coarse) and (orientation:portrait){#girar{display:grid;place-items:center;position:fixed;inset:0;background:#120a10;font-size:6vw;text-align:center;padding:8vw}}
 .portada{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.2cqw;padding-bottom:3%;font-size:2.1cqw;text-align:center}
-.portada .logo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:translateY(-13%)} /* la punta de la espada queda en el 68 %: los botones van siempre por debajo */
+.portada .logo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:translateY(-9.5%)} /* la punta de la espada queda en el 68 %: los botones van siempre por debajo */
 .portada>:not(.logo){position:relative}
 .portada.entrando>:not(.logo){opacity:0;visibility:hidden}.portada>.pulsa{position:absolute;left:0;right:0;bottom:16%;margin:0;font-size:2.6cqw;color:#f2c14e;animation:pulsa 1.5s ease-in-out infinite alternate}.portada.entrando>.pulsa{opacity:1;visibility:visible}@keyframes pulsa{from{opacity:.35}to{opacity:1}}.portada>:not(.logo){transition:opacity .6s}
 .niveles .puntos{display:flex;align-items:center;gap:1.2cqw;margin:.6cqw 0;font-size:1.7cqw;color:#f3e3c3}.niveles .puntos .b{font-size:1.7cqw;padding:.6cqw 1.6cqw}
