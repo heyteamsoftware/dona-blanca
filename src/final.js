@@ -9,7 +9,7 @@ async function desenlace(e) {
   Musica.baja(.5, 1.5);
   $('#cantar').classList.remove('hay'); const b = e.add.image(192, 108, 'blancatorre').setScrollFactor(0).setDepth(52); $('#jefe').hidden = true; [...e.corazones, ...e.extras].forEach(k => k.setVisible(false)); Bocadillos.limpia(); await e.espera(900);
   const boca = { x: 0, y: 0, active: true }, fija = () => { boca.x = cam.worldView.x + 232; boca.y = cam.worldView.y + 70; }; fija();
-  Bocadillos.di(e, boca, 'Os oí llegar, Rodrigo. Mientras alguien cante, esta villa no está perdida.', 4200, 0); await e.espera(4400); fija(); Bocadillos.di(e, boca, 'Pero no fue el rey quien cerró esta puerta. Buscad al que borra los nombres.', 4300, 0); await e.espera(4500);
+  Bocadillos.di(e, boca, '¿Es verdad lo que ven mis ojos? Mi petición ha sido escuchada.', 4200, 0); await e.espera(4400); fija(); Bocadillos.di(e, boca, '¡Adelante, Campeador!', 4300, 0); await e.espera(4500);
   Musica.baja(1, 1.5); b.destroy(); Bocadillos.limpia(); e.corazones.forEach(k => k.setVisible(true)); await e.espera(500);
   Bocadillos.di(e, c, 'Aguantad, señora. El sacerdote me dirá cómo entrar.', 3400, 54); await e.espera(3500);
   // Cruza el puente hacia el arrabal. El convento de San Francisco abrirá el nivel 2

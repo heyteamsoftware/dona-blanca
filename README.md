@@ -7,6 +7,6 @@ Demo del nivel 1. Un juego de plataformas en pixel art ambientado en la Molina m
 - **Teclado:** flechas para moverse, Z o espacio para saltar, X para atacar, ↓ para el escudo, C para el códice, M para el sonido.
 - **Mando y móvil:** también funciona con mando y con botones táctiles.
 
-Música hecha con Suno. Ilustraciones hechas con Gemini.
+Música de la introducción: Parzibal Music. Resto de la música hecha con Suno. Ilustraciones hechas con Gemini.
 
 Todos los derechos reservados. Usa [Phaser](https://phaser.io), con licencia MIT.

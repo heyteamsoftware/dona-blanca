@@ -1,6 +1,6 @@
 // Introducción en forma de cómic: viñetas inclinadas que entran de golpe, cartelas, bocadillos y partículas. Las láminas están en img/comic.
-// Los textos van en GUION. Las medidas van sobre una página de 160 x 90. Botón de atacar o saltar: página siguiente. Escape, C o B: saltarla entera.
-const FRASE = [['Donde un labio pronuncie tu gesta y tu honor,', .28, 2.9], ['que el eco del Cantar', 3.18, 4.36], ['despierte al Campeador.', 4.5, 5.95]]; // [texto, segundo en que empieza y acaba en la voz]
+// Sin voces: texto, efectos y la música de Parzibal Music, cuya última nota cae con la luz blanca del final. Los textos van en GUION. Las medidas van sobre una página de 160 x 90. Botón de atacar o saltar: página siguiente. Escape, C o B: saltarla entera.
+const FRASE = [['Donde un labio pronuncie tu gesta y tu honor,', .28, 2.9], ['que el eco del Cantar', 3.18, 4.36], ['despierte al Campeador.', 4.5, 5.95]]; // [texto, segundo en que empieza y acaba de escribirse]
 const ORDEN = [['Libera a la dama de Molina,', 7.26, 8.78], ['y yo te daré la victoria en tu tierra.', 9.05, 11.03]];
 const TODA = [[0, 0], [160, 0], [160, 90], [0, 90]];
 
@@ -10,14 +10,14 @@ const GUION = [
   async p => { p.ambiente('guerra'); p.particulas('brasas'); p.vin('toma', TODA, { foco: [50, 45], de: 1.22, a: 1.02 }); await p.ms(700);
     p.cartela('El reino de Castilla y León, al que Doña Blanca creía su aliado…', 5, 6, 70); await p.ms(3300);
     p.vin('asalto', [[72, 0], [160, 0], [160, 90], [48, 90]], { entra: 'der', foco: [52, 50], de: 1.02, a: 1.18 }); p.golpe(); await p.ms(700);
-    p.cartela('…ataca por sorpresa e invade la ciudad.', 84, 69, 72); await p.ms(500); p.grito('¡Por Castilla<br>y León!', 135, 14, 60); await p.ms(3300); },
+    p.cartela('…ataca por sorpresa e invade la ciudad.', 84, 69, 72); await p.ms(500); p.grito('¡Por Castilla!', 133, 14, 64); await p.ms(3300); },
   // Presa en su castillo
   async p => { p.vin('presa', TODA, { foco: [38, 60], de: 1.02, a: 1.2 }); await p.ms(800); p.cartela('Doña Blanca está presa en su propio castillo.', 82, 7, 72); await p.ms(4200); },
   // La invocación
   async p => { p.ambiente('viento'); p.vin('balcon', TODA, { foco: [70, 50], de: 1.16, a: 1.02 }); await p.ms(600);
     p.cartela('Asomada a su balcón, invoca a los héroes de antaño: los que no luchaban por un bando, sino por la libertad.', 5, 6, 66); await p.ms(6200); p.quita('.cartela');
     p.vin('ruego', [[0, 40], [66, 34], [54, 90], [0, 90]], { entra: 'izq', foco: [50, 40], de: 1.02, a: 1.14 }); p.golpe(); await p.ms(450);
-    await p.habla('voz_blanca', FRASE, 44, 26, 78, 'invoca', 62); await p.ms(1500); },
+    await p.habla(FRASE, 44, 26, 78, 'invoca', 62); await p.ms(1500); },
   async p => { p.son('luz'); p.fogonazo(500); p.ambiente('luz'); p.particulas('motas'); p.vin('luz', TODA, { foco: [50, 40], de: 1.3, a: 1.02, dura: 6 }); await p.ms(1100); p.cartela('Una luz se abre en el cielo…', 5, 73, 90); await p.ms(3300); await p.blanco(700); },
   // Valencia
   async p => { p.ambiente(null); p.son('cartel'); p.cartel('Valencia', 1094); await p.ms(2800); },
@@ -28,21 +28,21 @@ const GUION = [
   async p => { p.ambiente('noche'); p.vin('camina', TODA, { foco: [55, 55], de: 1.02, a: 1.18, dura: 7 }); await p.ms(4600); },
   // La voz del cielo
   async p => { p.son('luz'); p.fogonazo(450); p.ambiente('luz'); p.particulas('motas'); p.vin('rayo', TODA, { foco: [50, 55], de: 1.2, a: 1.02 }); await p.ms(1300);
-    const fin = p.habla('voz_cielo', [...FRASE, ...ORDEN], 0, 0, 0, 'cielo', null, i => { if (i === 3) { p.vin('asombro', TODA, { entra: 'zoom', foco: [50, 35], de: 1.02, a: 1.14 }); p.golpe(); } }); await fin; await p.ms(1300); p.son('luz'); await p.blanco(900); }
+    const fin = p.habla([...FRASE, ...ORDEN], 0, 0, 0, 'cielo', null, i => { if (i === 3) { p.vin('asombro', TODA, { entra: 'zoom', foco: [50, 35], de: 1.02, a: 1.14 }); p.golpe(); } }); await fin; await p.ms(1300); p.son('luz'); await p.blanco(900); }
 ];
 
 const Comic = { turno: null,
   // Empieza la introducción. luego: qué hacer al acabar o al saltarla
   async ver(luego) {
-    this.cierra(); const P = this.turno = new Pagina(), acaba = () => { if (this.turno !== P) return; this.cierra(); luego(); };
+    this.cierra(); const P = this.turno = new Pagina(), acaba = salta => { if (this.turno !== P) return; this.cierra(); if (salta || (Musica.pos() ?? 99) < 70) Musica.para(.9); luego(); }; // si se ha visto entera, el último acorde se apaga solo mientras aparece el Cid
     const ayuda = Mando.usa ? 'A: seguir · B: saltar la introducción' : clave('X: seguir · Esc: saltar la introducción', 'Toca para seguir');
-    UI.mostrar(`<section class="comic"><div class="hojas"></div><canvas width="384" height="216" aria-hidden="true"></canvas><div class="textos" aria-live="polite"></div><i class="flash"></i><span class="ayuda">${ayuda}</span><span class="saltala" role="button">Saltar ▸▸</span></section>`, () => P.sigue(), acaba);
-    $('.saltala').onclick = ev => { ev.stopPropagation(); acaba(); }; P.monta();
+    UI.mostrar(`<section class="comic"><div class="hojas"></div><canvas width="384" height="216" aria-hidden="true"></canvas><div class="textos" aria-live="polite"></div><i class="flash"></i><span class="ayuda">${ayuda}</span><span class="saltala" role="button">Saltar ▸▸</span></section>`, () => P.sigue(), () => acaba(true)); Musica.toca('intro');
+    $('.saltala').onclick = ev => { ev.stopPropagation(); acaba(true); }; P.monta();
     for (const pagina of GUION) { P.limpia(); await pagina(P); if (this.turno !== P) return; }
     acaba();
   },
   cierra() { if (this.turno) { this.turno.fin = true; this.turno.calla(); } this.turno = null; },
-  carga() { this.lam ||= ['toma', 'asalto', 'presa', 'balcon', 'ruego', 'luz', 'hoguera', 'enpie', 'vitores', 'camina', 'rayo', 'asombro'].map(k => { const i = new Image(); i.src = `img/comic/${k}.png`; return i; }); ['voz_blanca', 'voz_cielo'].forEach(k => Musica.pide(k).catch(() => { })); }
+  carga() { this.lam ||= ['toma', 'asalto', 'presa', 'balcon', 'ruego', 'luz', 'hoguera', 'enpie', 'vitores', 'camina', 'rayo', 'asombro'].map(k => { const i = new Image(); i.src = `img/comic/${k}.png`; return i; }); Musica.pide('intro').catch(() => { }); }
 };
 
 // Encoge un cuadrilátero d unidades hacia dentro: así cada viñeta tiene su marco
@@ -55,7 +55,7 @@ class Pagina {
     const paso = t => { if (this.fin) return; const d = Math.min(100, Math.max(0, t - u)); u = t; this.t += d; this.esperas = this.esperas.filter(e => { if (this.t < e.h && !this.rapido) return true; e.ok(); return false; }); this.pinta(d); if (this.compas) this.compas(this.t); requestAnimationFrame(paso); }; requestAnimationFrame(paso); }
   // El reloj del cómic se para solo si se cambia de pestaña
   ms(n) { return new Promise(ok => { if (this.fin) return; this.esperas.push({ h: this.t + n, ok }); }); }
-  sigue() { this.rapido = true; this.callaVoz(); }
+  sigue() { this.rapido = true; }
   limpia() { this.rapido = false; [...this.hojas.children].forEach(h => h.classList.add('vieja')); this.textos.innerHTML = ''; this.tipo = null; this.granos = []; this.viejas = true; $('.comic .flash').style.transition = 'none'; $('.comic .flash').style.opacity = 0; }
   son(k) { if (!this.rapido) son(k); }
   golpe() { this.son('vineta'); if (!CALMA) { const c = $('.comic'); c.classList.remove('tiembla'); c.offsetWidth; c.classList.add('tiembla'); } }
@@ -73,25 +73,22 @@ class Pagina {
   cartel(lugar, anno) { this.hojas.innerHTML = ''; this.viejas = false; this.textos.innerHTML = cartelHTML(lugar, anno); }
   fogonazo(ms) { if (this.rapido) return; const f = $('.comic .flash'); f.style.transition = 'none'; f.style.opacity = 1; f.offsetWidth; f.style.transition = `opacity ${ms * 2}ms ease-out`; f.style.opacity = 0; }
   async blanco(ms) { if (this.rapido) return; const f = $('.comic .flash'); f.style.transition = `opacity ${ms}ms ease-in`; f.style.opacity = 1; await this.ms(ms + 80); }
-  // Frase con voz: se va escribiendo a la vez que suena. alEmpezar(i): aviso al llegar a cada parte
-  async habla(voz, partes, x, y, ancho, clase, cola, alEmpezar) { if (this.rapido) return; const b = await Promise.race([Musica.pide(voz).catch(() => null), this.ms(1200)]); if (this.fin || this.rapido) return;
+  // Frase que se va escribiendo. alEmpezar(i): aviso al llegar a cada parte
+  async habla(partes, x, y, ancho, clase, cola, alEmpezar) { if (this.rapido) return;
     const d = this.pon((clase === 'cielo' ? '' : 'bocadillo ') + clase, x, y, ancho, partes.map(([t]) => `<span class="parte">${[...t].map(l => `<i>${l}</i>`).join('')}</span>`).join(' ')), P = [...d.querySelectorAll('.parte')]; if (cola) d.style.setProperty('--cola', cola + '%'); if (alEmpezar) P.forEach((p, i) => { if (i >= 3) p.hidden = true; });
-    if (b) this.dice(b); const t0 = this.t; let hecho = -1;
+    const t0 = this.t; let hecho = -1;
     for (;;) { const s = (this.t - t0) / 1000; partes.forEach(([t, a, z], i) => { if (s >= a && hecho < i) { hecho = i; if (alEmpezar) { alEmpezar(i); if (i >= 3) { P.forEach((p, j) => p.hidden = j < 3); d.classList.add('abajo'); } } } const n = Math.ceil(Math.max(0, Math.min(1, (s - a) / (z - a))) * t.length), L = P[i].children; for (let q = 0; q < n; q++) L[q].className = 'v'; }); if (s >= partes[partes.length - 1][2] || this.rapido) return; await this.ms(30); } }
-  dice(b) { try { if (!Sonido.ctx) Sonido.arranca(); const c = Sonido.ctx, s = c.createBufferSource(), g = c.createGain(); if (c.state === 'suspended') c.resume(); s.buffer = b; g.gain.value = Sonido.modo === 2 ? 0 : .95; s.connect(g).connect(c.destination); s.start(); this.voz = { s, g }; } catch { } }
-  callaVoz() { const v = this.voz; this.voz = null; if (!v) return; try { v.g.gain.setTargetAtTime(0, Sonido.ctx.currentTime, .05); v.s.stop(Sonido.ctx.currentTime + .3); } catch { } }
-  calla() { this.callaVoz(); this.ambiente(null); this.esperas = []; }
+  calla() { this.ambiente(null); this.esperas = []; }
   // Fondo sonoro de cada escena, hecho al vuelo. Se funde con el anterior
   ambiente(k) { if (this.rapido && k) { this.pendiente = k; } const c = Sonido.ctx, A = this.amb; this.compas = null; if (A) { try { A.g.gain.setTargetAtTime(0, c.currentTime, .25); A.n.forEach(n => n.stop(c.currentTime + 1.4)); } catch { } this.amb = null; } if (!k || !c || Sonido.modo === 2) return;
     const S = Sonido, g = c.createGain(), n = []; g.gain.value = 0; g.gain.setTargetAtTime(1, c.currentTime, .3); g.connect(S.sale); g.connect(S.eco); this.amb = { g, n };
     const lecho = (f, v, q = .5, tipo = 'lowpass', onda = 0) => { const s = c.createBufferSource(), b = c.createBiquadFilter(), w = c.createGain(); s.buffer = S.ruido; s.loop = true; b.type = tipo; b.frequency.value = f; b.Q.value = q; w.gain.value = v; if (onda) { const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = onda; lg.gain.value = v * .5; l.connect(lg).connect(w.gain); l.start(); n.push(l); } s.connect(b).connect(w).connect(g); s.start(0, Math.random()); n.push(s); };
-    const nota = (f, v, tipo = 'sine') => { const o = c.createOscillator(), w = c.createGain(), l = c.createOscillator(), lg = c.createGain(); o.type = tipo; o.frequency.value = f; w.gain.value = v; l.frequency.value = .2 + Math.random() * .4; lg.gain.value = v * .35; l.connect(lg).connect(w.gain); o.connect(w).connect(g); o.start(); l.start(); n.push(o, l); };
-    const musica = Sonido.modo === 0; let prox = {}; const cada = (id, t, min, azar, f) => { if (t < (prox[id] ?? 0)) return; if (id in prox) f(c.currentTime + .02); prox[id] = t + min + Math.random() * azar; }; const chasca = q => S.soplo(g, q, { v: .03 + Math.random() * .05, f: 1500 + Math.random() * 2200, q: 1.5, a: .001, d: .008 + Math.random() * .02 });
-    if (k === 'guerra') { lecho(240, .1, .5, 'lowpass', .5); let i = 0; this.compas = t => { cada('chasca', t, 60, 160, chasca); if (musica) cada('tambor', t, 430, 0, q => { const f = [1, 0, .5, .5, .8, 0, .6, 0][i++ % 8]; if (f) S.tambor(g, q, .34 * f, 62); }); cada('cuerno', t, 3800, 900, q => { if (musica) { S.cuerno(g, q, 98, .1, 1.3); S.cuerno(g, q + .02, 146.8, .06, 1.2); } }); }; }
-    if (k === 'viento') { lecho(420, .11, .8, 'bandpass', .23); if (musica) { nota(73.4, .05, 'triangle'); nota(110, .025); } }
-    if (k === 'noche') { lecho(620, .035, .7, 'bandpass', .3); lecho(1900, .012, .5, 'bandpass', .7); }
-    if (k === 'hoguera') { lecho(330, .07, .5, 'lowpass', 3.1); const M = [293.7, 349.2, 440, 392, 349.2, 329.6, 293.7, 220, 261.6, 293.7, 349.2, 329.6, 293.7, 261.6, 293.7, 0]; let i = 0; this.compas = t => { cada('chasca', t, 40, 170, chasca); if (musica) cada('laud', t, 370, 0, q => { const f = M[i % 16]; if (f) S.laud(g, q, f, .11, .8); if (i % 4 === 0) S.laud(g, q, i % 8 ? 110 : 146.8, .09, 1.2); i++; }); }; }
-    if (k === 'luz') { [146.8, 220, 293.7, 370, 440, 587.3, 880].forEach((f, i) => { nota(f, .05 / (1 + i * .45), i < 2 ? 'triangle' : 'sine'); nota(f * 1.004, .035 / (1 + i * .5)); }); this.compas = t => { if (musica) cada('campanilla', t, 260, 420, q => S.tono(g, q, { v: .018, f: [1174.7, 1480, 1760, 2349.3][Math.random() * 4 | 0], d: .9 })); }; } }
+    const prox = {}, cada = (id, t, min, azar, f) => { if (t < (prox[id] ?? 0)) return; if (id in prox) f(c.currentTime + .02); prox[id] = t + min + Math.random() * azar; }, chasca = q => S.soplo(g, q, { v: .04 + Math.random() * .06, f: 1500 + Math.random() * 2200, q: 1.5, a: .001, d: .008 + Math.random() * .02 });
+    if (k === 'guerra') { lecho(240, .13, .5, 'lowpass', .5); this.compas = t => { cada('chasca', t, 60, 160, chasca); cada('acero', t, 420, 900, q => { S.hierro(g, q, .025 + Math.random() * .035, 480 + Math.random() * 700, .16); S.soplo(g, q, { v: .03, f: 4300, q: .8, a: .001, d: .02 }); }); cada('derrumbe', t, 1900, 1800, q => { S.soplo(g, q, { v: .12, f: 300, f2: 90, q: .6, a: .02, d: .3, tipo: 'lowpass' }); S.tabla(g, q + .08, .07, 130); }); }; } // fuego, aceros a lo lejos y maderas que ceden
+    if (k === 'viento') { lecho(420, .15, .8, 'bandpass', .23); lecho(900, .03, .6, 'bandpass', .37); }
+    if (k === 'noche') { lecho(620, .04, .7, 'bandpass', .3); lecho(1500, .022, .5, 'bandpass', .7); this.compas = t => cada('hierba', t, 560, 60, q => S.soplo(g, q, { v: .035, f: 1500, f2: 800, q: .6, a: .03, d: .07 })); } // el arroyo y los pasos en la hierba
+    if (k === 'hoguera') { lecho(330, .09, .5, 'lowpass', 3.1); this.compas = t => cada('chasca', t, 40, 170, chasca); }
+    if (k === 'luz') { lecho(520, .09, .7, 'bandpass', .4); lecho(3800, .02, .6, 'bandpass', 1.3); lecho(90, .16, .6, 'lowpass', .9); } } // un soplo que vibra
   particulas(k) { this.tipo = k; this.granos = []; }
   pinta(d) { const g = this.g; g.clearRect(0, 0, 384, 216); if (!this.tipo || CALMA) return; const bras = this.tipo === 'brasas'; while (this.granos.length < (bras ? 46 : 60)) this.granos.push({ x: Math.random() * 384, y: this.granos.lleno ? (bras ? 218 : -2) : Math.random() * 216, v: 12 + Math.random() * 34, f: Math.random() * 6, s: Math.random() < .3 ? 2 : 1 }); this.granos.lleno = true;
     const s = d / 1000; for (const p of this.granos) { p.y += (bras ? -1.3 : .45) * p.v * s; p.x += Math.sin(this.t / 600 + p.f) * (bras ? 14 : 6) * s; const luz = .5 + .5 * Math.sin(this.t / 170 + p.f * 3); g.fillStyle = bras ? (luz > .6 ? '#ffe08a' : luz > .25 ? '#f58a2c' : '#b5381e') : luz > .5 ? '#fffbe0' : '#f2c14e'; g.globalAlpha = bras ? .9 : .35 + luz * .6; g.fillRect(p.x | 0, p.y | 0, p.s, p.s); } g.globalAlpha = 1; const l = this.granos.lleno; this.granos = this.granos.filter(p => p.y > -4 && p.y < 220); this.granos.lleno = l; }
@@ -100,9 +97,9 @@ const cartelHTML = (lugar, anno) => `<div class="cartel"><i></i><h2>${lugar}</h2
 
 Object.assign(SONIDOS, {
   vineta: (S, o, t) => { S.soplo(o, t, { v: .2, f: 500, f2: 2600, q: .8, a: .05, d: .07 }); S.tambor(o, t + .1, .36, 58); S.soplo(o, t + .1, { v: .16, f: 900, f2: 200, q: .6, d: .12 }); },
-  cartel: (S, o, t) => { S.tambor(o, t, .38, 50); S.tambor(o, t + .42, .3, 50); S.hierro(o, t + .42, .1, 98, 1.6); S.cuerno(o, t + .42, 73.4, .1, 1.5); },
-  vitores: (S, o, t) => { S.cuerno(o, t, 146.8, .12, .35); S.cuerno(o, t + .3, 220, .13, .9); S.cuerno(o, t + .32, 293.7, .08, .9); [0, .16, .3].forEach(d => S.tambor(o, t + d, .4, 70)); },
-  luz: (S, o, t) => { [293.7, 440, 587.3, 880, 1174.7].forEach((f, i) => S.tono(o, t + i * .07, { v: .07 / (1 + i * .3), f, a: .12, d: 1.6 })); S.soplo(o, t, { v: .1, f: 700, f2: 4200, q: .6, a: .5, d: .5 }); S.tambor(o, t, .35, 48); }
+  cartel: (S, o, t) => { [0, .42].forEach((d, i) => { S.tambor(o, t + d, .38 - i * .06, 50); S.soplo(o, t + d, { v: .14, f: 600, f2: 120, q: .6, d: .2, tipo: 'lowpass' }); }); }, // dos golpes secos
+  vitores: (S, o, t) => { [0, .19, .38, .66].forEach((d, i) => { S.hierro(o, t + d, .1, 520 + i * 110, .3); S.tabla(o, t + d + .03, .14, 150 + i * 12); S.soplo(o, t + d, { v: .1, f: 4600, q: .8, a: .001, d: .03 }); }); }, // espadas y copas que chocan
+  luz: (S, o, t) => { S.soplo(o, t, { v: .14, f: 260, f2: 3600, q: .7, a: .45, d: .35 }); S.tambor(o, t + .42, .26, 44); S.soplo(o, t + .42, { v: .12, f: 2600, f2: 300, q: .5, a: .01, d: .7 }); } // aire que sube y estalla
 });
 
 // La luz del cielo trae al Cid a Molina. Después, el nivel empieza como siempre, con el grito

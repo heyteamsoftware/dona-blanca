@@ -8,14 +8,19 @@ const Ambiental = { capas: null, sig: {},
     pone('viento', .05 * campo + .016 * calle + .055 * rio + .05 * fin + .07 * torm); pone('hojas', .013 * campo + .003 * calle + .011 * fin); pone('rio', .085 * rio + .03 * torm); pone('espuma', .02 * rio + .012 * torm); pone('lluvia', .045 * torm);
     S.eco.gain.setTargetAtTime(tile < 78 ? .05 : tile > 160 && tile < 184 || tile > 248 && tile < 274 ? .27 : tile < 364 ? .19 : .11, t, .5); // campo abierto, calle estrecha, plazas y puente
     const cada = (k, a, b, f) => { if (t > (this.sig[k] ?? (this.sig[k] = t + a * Math.random()))) { this.sig[k] = t + a + Math.random() * b; f(); } }, lado = r => e.cameras.main.scrollX + 192 + (Math.random() - .5) * r;
-    if (!torm && !e.arena) cada('pajaro', campo > .5 || fin > .5 ? 1.6 : 6, campo > .5 ? 4 : 11, () => son('pajaro', lado(420), campo > .5 ? .9 : .5)); if (tile > 150 && tile < 200 && !e.oleadas) cada('campana', 16, 14, () => son('campana', 2760, .5));
+    if (!torm && !e.arena) cada('pajaro', campo > .5 || fin > .5 ? 1.6 : 6, campo > .5 ? 4 : 11, () => son('pajaro', lado(420), campo > .5 ? .9 : .5));
     if (amb.fragua && Math.abs(amb.fragua.x - e.cid.x) < 210) cada('brasa', .12, .5, () => son('brasa', amb.fragua.x, .8)); if (amb.fuente && Math.abs(amb.fuente.x - e.cid.x) < 190) cada('fuente', .16, .25, () => son('gorgoteo', amb.fuente.x, .8));
     if (torm && !e.gritando) cada('trueno', 9, 9, () => son('trueno', undefined, .5 + Math.random() * .5));
     const mal = e.cid.vida === 1 && !e.cid.extra && !e.fin; if (mal) cada('latido', .92, 0, () => son('latido')); Musica.filtro(UI.abierto ? 650 : mal ? 2100 : 20000); }
 };
+// Campana: badajazo y parciales de bronce, con la tercera menor que le da su color. Los dos hilos casi iguales la hacen vibrar
+const bronce = (S, o, t, f) => { [[.5, 1, 1.9], [1, .85, 1.5], [1.004, .4, 1.5], [1.19, .55, 1.1], [1.5, .35, .8], [2, .6, .75], [2.52, .22, .45], [3.01, .2, .32], [4.1, .14, .2]].forEach(([k, g, d]) => S.tono(o, t, { v: .11 * g, f: f * k, a: .003, d })); S.soplo(o, t, { v: .07, f: 3100, q: .9, a: .001, d: .02 }); };
+// Toque de rebato al entrar en la plaza de San Pedro: las dos campanas a vuelo. Siguen, más flojas, mientras dura la batalla y callan al ganarla
+Nivel1.prototype.rebato = function () { if (this.tocando || Partida.hechos.includes('plaza')) return; this.tocando = true; let n = 0; const da = () => { if (Partida.hechos.includes('plaza') || this.fin || this.cid.x < 146 * TAM) { this.tocando = false; return; } if (!this.gritando) son(n % 2 ? 'campanagrande' : 'campana', 2760, n < 14 ? 1 : .42); n++; this.time.delayedCall(n < 14 ? (n % 2 ? 420 : 620) : n % 2 ? 480 : 2600, da); }; Musica.aparta(); da(); };
 Object.assign(SONIDOS, {
   pajaro: (S, o, t) => { const b = 2500 + Math.random() * 1700, n = 2 + Math.random() * 4 | 0, tipo = Math.random(); for (let i = 0; i < n; i++) S.tono(o, t + i * (.09 + tipo * .07), { v: .013, f: b * (1 + (i % 2) * .16), f2: b * (tipo > .5 ? 1.35 : .8), a: .012, d: .045 + tipo * .04 }); },
-  campana: (S, o, t) => [[.5, 1], [1, .8], [1.19, .5], [1.5, .35], [2, .45], [2.74, .2]].forEach(([k, g]) => S.tono(o, t, { v: .045 * g, f: 392 * k, a: .004, d: 2.6 / (.6 + k * .4) })),
+  // Las dos campanas de la espadaña de San Pedro
+  campana: (S, o, t) => bronce(S, o, t, 392), campanagrande: (S, o, t) => bronce(S, o, t, 293.7),
   brasa: (S, o, t) => S.soplo(o, t, { v: .02 + Math.random() * .025, f: 1800 + Math.random() * 2600, q: 2, a: .001, d: .012 }),
   gorgoteo: (S, o, t) => { const f = 500 + Math.random() * 700; S.tono(o, t, { v: .012, f, f2: f * 1.6, a: .008, d: .05 }); S.soplo(o, t, { v: .008, f: 2200, q: .6, a: .04, d: .12 }); },
   trueno: (S, o, t) => { S.soplo(o, t, { v: .16, f: 900, f2: 120, q: .5, a: .02, d: .5, tipo: 'lowpass' }); for (let i = 0; i < 5; i++) S.soplo(o, t + .25 + i * .3 + Math.random() * .16, { v: .12 / (1 + i * .5), f: 200, f2: 55, q: .7, a: .1, d: .5, tipo: 'lowpass' }); },
