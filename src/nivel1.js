@@ -146,7 +146,7 @@ class Nivel1 extends Phaser.Scene {
         for (let y = 0; y < BAJO; y++) { const t = (y + T) % (T * 2), f = corte - 1 - (t < T ? T - 1 - t : t - T), w = Math.round(an * (1 + .3 * (y / BAJO) ** 1.5)); g.drawImage(I, a, f, an, 1, Math.round(m - w / 2 + Math.sin(y / 31) * 1.4 * Math.min(1, y / 40)), corte + y, w, 1); }
         g.globalCompositeOperation = 'source-atop'; const d = g.createLinearGradient(0, 0, 0, H); d.addColorStop(0, 'rgba(23,11,28,.5)'); d.addColorStop(.6, 'rgba(23,11,28,.62)'); d.addColorStop(1, 'rgba(23,11,28,.8)'); g.fillStyle = d; g.fillRect(0, 0, W, H); });
       this.add.image(192 + (x * TAM - 192) * F, altura(x * TAM) - 186 - sube, n).setOrigin(.5, 0).setScrollFactor(F, 1).setDepth(12.1).setFlipX(!!espejo); };
-    [[1, 0], [13, 26], [23.5, 0], [41.5, 30], [54, 8], [371, 6], [383, 10], [459, 0], [471, 24]].forEach(([x, s], i) => arbol(i % 3 === 1 ? 'platanof' : 'olmof', x, i % 3 === 1 ? s + 52 : s + 44, i % 2));
+    [[1, 0], null, [23.5, 0], [41.5, 30], [54, 8], [371, 6], [383, 10], [459, 0], [471, 24]].forEach((v, i) => v && arbol(i % 3 === 1 ? 'platanof' : 'olmof', v[0], v[1] + (i % 3 === 1 ? 52 : 44), i % 2)); // el hueco: ahí tapaba la primera escena
     [92, 134, 190, 224, 285, 343].forEach(x => pone('fbarriles', x)); [105, 147, 195, 210, 276, 330].forEach(x => pone('fposte', x)); 
   }
   lienzo(k, w, h, f) { if (this.textures.exists(k)) this.textures.remove(k); const t = this.textures.createCanvas(k, w, h); t.context.imageSmoothingEnabled = false; f(t.context); t.refresh(); return k; }
