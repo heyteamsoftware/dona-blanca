@@ -386,3 +386,12 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .superado.cantar .hoja{width:100%;text-align:left}.superado.cantar .trozo{font-size:1.95cqw;padding:.4cqw 1.6cqw;box-shadow:none}.superado.cantar .trozo:not(.falta){background:#e3c991}.superado.cantar .hoja.entera{padding:1.2cqw 2.4cqw;background-color:#ead3a0}.superado.cantar .hoja.entera .trozo{background:none}
 .superado.cantar .trozo.falta{color:#9a7a5a;border-color:#b08c62}
 .superado .hoy{font-size:1.65cqw;line-height:1.3;color:#5a4034}.superado .hoy b{color:#8e1f1c}.superado.cantar small{font-size:1.5cqw}.superado.cantar .lacre{font-size:2cqw}
+
+/* Modos de juego */
+.modos .rej{grid-template-columns:repeat(3,1fr);align-content:center;gap:2cqw}
+.modos .rej b{font-size:2.5cqw}.modos .rej small{font-size:1.75cqw;line-height:1.3}
+#crono{position:absolute;right:1.6cqw;top:1.2cqw;z-index:3;font-size:2.6cqw;font-weight:700;font-variant-numeric:tabular-nums;color:#ffe9a8;text-shadow:0 .2cqw 0 #2a1420,0 0 .7cqw #000;pointer-events:none}
+#crono[hidden]{display:none}.leyendo #crono,.envinetas #crono{opacity:0}
+.tactil #crono{right:auto;left:2cqw;top:5.4cqw}
+.superado .dif{display:block;font-size:1.5cqw}.superado .dif.bien{color:#2f6b2a}.superado .dif.mal{color:#a3231f}
+.modos .mini{height:17cqw}.modos .mini img{height:100%;object-fit:cover}
