@@ -1,6 +1,6 @@
 // Motor común de las fases 2 a 5. Aprovecha las reglas del nivel 1 (Cid, golpes, enemigos, muñecos) sobre mapas hechos con datos.
 // Un mapa es una lista de suelos. Macizo: terreno. Fino: plataforma que se atraviesa desde abajo y se baja con escudo y salto.
-const GRAFICOS_FASES = {}, VERSION_DIBUJOS = '?v=my96hkb1'; // demo.sh pone aquí la versión, para que el navegador no use dibujos viejos
+const GRAFICOS_FASES = {}, VERSION_DIBUJOS = '?v=my97mx1h'; // demo.sh pone aquí la versión, para que el navegador no use dibujos viejos
 // Hojas con varios cuadros; lo demás son imágenes sueltas
 const CUADROS_FASES = { cidmas: 12, zombi: 12, zombifraile: 12, aragones: 12, aryelmo: 12, gemelo: 16, gemelogolpes: 3, arpaves: 6, ararquero: 6, ararquero2: 6, lanzapiedra: 6, lanzaolla: 6, sancho: 12, blanca: 8, babieca: 12, jinetes: 12, carro: 4, babiecasola: 8, rapto: 8, remate: 4, reyfin: 4, cidduelo: 4, blancacanta: 4, reyduelo: 8, vigias: 4, monjesillas: 4, priora: 8, tarasca: 4, reycarro: 3, carrosolo: 4, sanchosin: 12, reyduelosin: 8, reyfinsin: 4 };
 const Fases = { claves: [], orden: [],
@@ -64,7 +64,7 @@ class Fase extends Nivel1 {
     this.pintaSuelos(); this.monta();
     this.controles = D.controles || [[2]]; this.cp = Math.min(this.cp, this.controles.length - 1); const alt = ([x, y]) => { MUNDO.ref = y === undefined ? -9999 : y * TAM - 20; return altura(x * TAM); };
     this.banderas = this.controles.map((c, i) => this.add.image(c[0] * TAM, alt(c) + 1, 'control', i <= this.cp ? (PASOS_COLOR - 1) * ONDAS : 0).setOrigin(.15, 1).setDepth(4.25).setVisible(i > 0));
-    const c0 = this.controles[this.cp]; this.crearCid(c0[0] * TAM + 8, alt(c0)); if (this.trae) { this.cid.vida = this.trae; this.cid.extra = this.traeExtra || 0; }
+    const c0 = this.controles[this.cp]; this.crearCid(c0[0] * TAM + 8, alt(c0)); if (this.trae) this.cid.vida = this.trae; this.cid.extra = this.traeExtra || 0;
     if (D.dorado) this.oro = dora(this.cid); // después de la torre, la armadura sigue siendo de oro
     this.flechas = this.physics.add.group({ allowGravity: false }); this.piedras = this.physics.add.group(); this.objetos = this.physics.add.staticGroup();
     if (D.aire) { MUNDO.ref = -9999; this.amb = new Ambiente(this, { controles: this.controles.map(([x]) => ({ x })), trastos: [], pendones: [], ...D.aire }); this.cine = null; } else {
@@ -140,7 +140,7 @@ class Fase extends Nivel1 {
   // Tropa escogida: para más golpes, se repone antes y los que tiran sueltan dos o tres flechas seguidas
   elite(o) { if (!o || o instanceof Campeon) return; if (o.T) o.T = { ...o.T, para: Math.min(.86, o.T.para * 1.45 + .18), guarda: 1100, alza: o.T.alza * .9 }; if (o instanceof Arquero) o.rafaga = o instanceof Arquero2 ? 3 : 2; else if (o instanceof Ballestero) { const n = o instanceof Pavesero ? 3 : 2, e = this; o.suelta = function (x, y, tiro) { for (let i = 0; i < n; i++) i ? e.time.delayedCall(i * 270, () => { if (this.active && this.est !== 'muerto' && !this.reac) tiro(x, y); }) : tiro(x, y); }; } }
   // Cambia de escena con fundido, conservando la vida
-  async sale(k, d = {}) { if (this.saliendo) return; this.saliendo = true; this.escena = true; const c = this.cid; const f = Musica.falta('fin'), ms = f === null ? 700 : Math.max(700, Math.min(4200, f * 1000)); /* si la canción está dando su último acorde, el fundido dura lo que él */ this.cameras.main.fadeOut(ms > 1500 ? ms * .8 : 700); await this.espera(ms + 60); Bocadillos.limpia(); $('#aviso').classList.remove('ver'); if (d.nivel !== undefined) { const { nivel, ...resto } = d; d = resto; this.muertes(); this.scene.pause(); await new Promise(ok => UI.superado(nivel, ok)); UI.cerrar(); this.scene.resume(); } const falta = Fases.escenas[k].paquetes.filter(p => !PAQUETES[p].hecho); if (falta.length) UI.aviso('Cargando…', 1500); await Fases.carga(Fases.escenas[k].paquetes); this.scene.start(k, { vida: Math.max(1, c.vida), extra: c.extra, ...d }); }
+  async sale(k, d = {}) { if (this.saliendo) return; this.saliendo = true; this.escena = true; const c = this.cid; const f = Musica.falta('fin'), ms = f === null ? 700 : Math.max(700, Math.min(4200, f * 1000)); /* si la canción está dando su último acorde, el fundido dura lo que él */ this.cameras.main.fadeOut(ms > 1500 ? ms * .8 : 700); await this.espera(ms + 60); Bocadillos.limpia(); $('#aviso').classList.remove('ver'); if (d.nivel !== undefined) { const { nivel, ...resto } = d; d = resto; this.muertes(); this.scene.pause(); await new Promise(ok => UI.superado(nivel, ok)); UI.cerrar(); this.scene.resume(); } const falta = Fases.escenas[k].paquetes.filter(p => !PAQUETES[p].hecho); if (falta.length) UI.aviso('Cargando…', 1500); await Fases.carga(Fases.escenas[k].paquetes); this.scene.start(k, { extra: c.extra, ...d }); /* cada fase se empieza con todos los corazones */ }
   /* ---- Cada cuadro ---- */
   update(_, d) {
     if (this.helado > 0) { this.helado -= d; if (this.helado > 0) return; this.helado = 0; this.physics.world.resume(); }

@@ -4,14 +4,14 @@ const SILABAS = [[4.6, 4.83], [4.87, 5.17], [5.2, 5.5], [5.53, 5.95], [8.45, 8.8
 const Musica = { VOL: .26, quiere: null, suena: null, bufer: {}, foco: 1, 
   // de y a: bucle. desde: por dónde entra cuando hay grito. voz: segundos en que se canta cada parte [texto, empieza, acaba], medidos en el espectro
   datos: {
-    nivel1: { clave: 'MUSICA_NIVEL1', src: 'src/musica_nivel1.js?v=my96hkb1', tanda: true, desde: 3.3, voz: [['¡Oh, Molina!', 4.6, 5.75], ['¡Levántate,', 8.45, 9.6], ['Campeador!', 10.5, 11.85]], silabas: SILABAS },
+    nivel1: { clave: 'MUSICA_NIVEL1', src: 'src/musica_nivel1.js?v=my97mx1h', tanda: true, desde: 3.3, voz: [['¡Oh, Molina!', 4.6, 5.75], ['¡Levántate,', 8.45, 9.6], ['Campeador!', 10.5, 11.85]], silabas: SILABAS },
     // Grito de victoria: el segundo estribillo, «Gloria Molina, libertas redit!». Usa la misma canción y sigue hasta su último acorde, sin repetir.
     // salto: tras el amén pasa a los últimos compases, 32 pulsos más allá, para acabar con la escena. golpe y calla: cuándo suena el último acorde y cuándo se apaga.
     // acaba: segundo en que enlaza con la cola limpia del final
     victoria: { usa: 'nivel1', salto: [126.8, 139.922], golpe: 129.9, calla: 133, acaba: 143.8, desde: 107.3, pronto: true, vol: 1.25, voz: [['¡Gloria, Molina,', 107.53, 109], ['vuelve la libertad!', 109.08, 110.38]], hasta: 110.6, silabas: [[107.53, 107.77], [107.8, 108.08], [108.2, 108.36], [108.38, 108.74], [108.77, 109.02], [109.08, 109.42], [109.44, 109.64], [109.72, 109.84], [109.93, 110.4]] },
     // Canción del título. La voz dice «La Leyenda de Doña Blanca de Molina» entre 5,98 y 9,8: la entrada del logo (logo.js) va cuadrada con ella
-    menu: { clave: 'MUSICA_MENU', src: 'src/musica_menu.js?v=my96hkb1', pronto: true, vol: 1.3, de: 0, a: 111.95 },
-    coros: { clave: 'MUSICA_COROS', src: 'src/musica_coros.js?v=my96hkb1', de: .5, a: 67.6, vol: 1.5 }, // «Pax Molina»: los frailes de San Francisco (herramientas/coros.sh)
+    menu: { clave: 'MUSICA_MENU', src: 'src/musica_menu.js?v=my97mx1h', pronto: true, vol: 1.3, de: 0, a: 111.95 },
+    coros: { clave: 'MUSICA_COROS', src: 'src/musica_coros.js?v=my97mx1h', de: .5, a: 67.6, vol: 1.5 }, // «Pax Molina»: los frailes de San Francisco (herramientas/coros.sh)
     batalla: { usa: 'menu', tanda: true, vol: 1.3 }, // en las fases largas, la del título y la del nivel 1 se van turnando
     moreria: { mp3: 'audio/moreria.mp3', de: 0, a: 173.4, vol: 1.2 }, // «Faris an-nur», en árabe: la Morería
     torre: { mp3: 'audio/torre.mp3', de: 0, a: 144.6, vol: 1.35 }, // «The Tower's Watch», instrumental: la subida a la Torre de Aragón
@@ -24,13 +24,13 @@ const Musica = { VOL: .26, quiere: null, suena: null, bufer: {}, foco: 1,
     // «Surge, Campeator»: la batalla de la muralla (herramientas/cancion.sh). canto: las tres veces que se canta «Surge, Campeator! Surge!»; ahí salta el aura del Cid (fase3.js)
     muralla: { mp3: 'audio/muralla.mp3', de: 0, a: 165.4, vol: 1.2, desde: 5.4, hasta: 11.5, voz: [['Surge,', 7.3, 8.3], ['Campeator!', 8.45, 9.98], ['Surge!', 10.3, 11.3]], silabas: [[7.35, 7.95], [8, 8.3], [8.45, 8.8], [8.88, 9.05], [9.08, 9.4], [9.45, 9.98], [10.3, 10.85], [10.88, 11.3]],
       canto: [[7.3, 8.3, 8.45, 9.98, 10.3, 11.3], [56.55, 57.4, 57.88, 58.88, 59.05, 59.85], [112.6, 113.45, 113.93, 114.93, 115.1, 115.9]] },
-    cola: { clave: 'MUSICA_COLA', src: 'src/musica_cola.js?v=my96hkb1' },
+    cola: { clave: 'MUSICA_COLA', src: 'src/musica_cola.js?v=my97mx1h' },
     voz_prologo: { clave: 'VOZ_PROLOGO', src: 'src/voz_prologo.js' }, // narrador del pergamino antiguo: Javier Rojas (ElevenLabs). Ahora no se usa
-    intro: { clave: 'MUSICA_INTRO', src: 'src/musica_intro.js?v=my96hkb1', sola: true, pronto: true }, // el cómic: «Música medieval», de Parzibal Music. sola: suena una vez, sin repetir
-    gloria: { clave: 'MUSICA_GLORIA', src: 'src/musica_gloria.js?v=my96hkb1' }, // el haz de luz: gran acorde final de la canción del nivel 1 (herramientas/gloria.sh)
-    campanas: { clave: 'MUSICA_CAMPANAS', src: 'src/musica_campanas.js?v=my96hkb1' }, // las de San Pedro: herramientas/campanas.sh
+    intro: { clave: 'MUSICA_INTRO', src: 'src/musica_intro.js?v=my97mx1h', sola: true, pronto: true }, // el cómic: «Música medieval», de Parzibal Music. sola: suena una vez, sin repetir
+    gloria: { clave: 'MUSICA_GLORIA', src: 'src/musica_gloria.js?v=my97mx1h' }, // el haz de luz: gran acorde final de la canción del nivel 1 (herramientas/gloria.sh)
+    campanas: { clave: 'MUSICA_CAMPANAS', src: 'src/musica_campanas.js?v=my97mx1h' }, // las de San Pedro: herramientas/campanas.sh
     // En la canción de la sierpe solo se canta «Exsurge, Campidoctor!», con la última sílaba muy larga. hasta: cuándo acaba el grito
-    sierpe: { vol: 1.35, clave: 'MUSICA_SIERPE', src: 'src/musica_sierpe.js?v=my96hkb1', de: 57.765, a: 110.6, desde: .2, voz: [['¡Levántate,', 2.96, 4.15], ['Campeador!', 5.2, 6.55]], hasta: 8.05, silabas: [[2.96, 3.3], [3.46, 3.88], [3.92, 4.25], [5.2, 5.5], [5.65, 5.82], [5.85, 6], [6.22, 8.05]] }
+    sierpe: { vol: 1.35, clave: 'MUSICA_SIERPE', src: 'src/musica_sierpe.js?v=my97mx1h', de: 57.765, a: 110.6, desde: .2, voz: [['¡Levántate,', 2.96, 4.15], ['Campeador!', 5.2, 6.55]], hasta: 8.05, silabas: [[2.96, 3.3], [3.46, 3.88], [3.92, 4.25], [5.2, 5.5], [5.65, 5.82], [5.85, 6], [6.22, 8.05]] }
   },
   // La pista pesa unos megas: se pide aparte para que el título salga enseguida
   pide(k) { k = this.datos[k].usa || k; const D = this.datos[k]; if (D.mp3) return this.bufer[k] ||= fetch(D.mp3 + VERSION_DIBUJOS).then(r => { if (!r.ok) throw new Error(D.mp3); return r.arrayBuffer(); }).then(b => new OfflineAudioContext(2, 1, 48000).decodeAudioData(b)).catch(e => { this.bufer[k] = null; throw e; }); return this.bufer[k] ||= new Promise((ok, mal) => { const s = document.createElement('script'); s.src = this.datos[k].src; s.onload = ok; s.onerror = mal; document.head.append(s); }).then(() => { const c = this.datos[k].clave, b = atob(window[c]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); window[c] = null; return new OfflineAudioContext(2, 1, 48000).decodeAudioData(u.buffer); }); }, // se descifra ya en el título: al empezar suena al instante
