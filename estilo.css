@@ -408,3 +408,4 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .nombre .l:focus-visible,.mando .nombre .l:focus,.nombre .l:hover{outline:none;background:#f2c14e;color:#2a1420}.nombre .b:disabled{opacity:.4}
 .topes .hueco{min-height:0}.topes .pie{margin-top:.8cqw}.topes .pie span:first-child{white-space:nowrap}
 .portada{padding-bottom:4.6%}.portada .version{position:absolute;left:0;right:0;bottom:.7cqw;text-align:center;font-size:1.5cqw;color:#c9a58f;opacity:.75;pointer-events:none}
+.creditos{gap:2.1cqw}.creditos b{font-size:4.6cqw}.creditos span{font-size:2.6cqw}
