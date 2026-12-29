@@ -6,7 +6,7 @@ const VERSOS_HOY = ['Llorando de sus ojos con tanta fuerza,', 'volvía la cabeza
 // Dónde puede salir cada fragmento: uno por tramo del camino, en un sitio distinto en cada partida.
 // [casilla, 'calle', altura] = sobre el suelo o a salto · ['casa', n, plataforma, 0-1] = toldo, balcón o tejado · [x, y] = punto exacto
 const TRAMOS = [
-  [[45, 'calle', 46], [57, 'calle', 4], [1072, 322]], // campo y río
+  [[1072, 322], [77.5, 'calle', 46], [80, 'calle', 4]], // los pilares del río y la orilla: nada antes del primer salto, que es la parte de aprender
   [[88, 'calle', 46], [97, 'calle', 4], ['casa', 1, 2, .6], ['casa', 2, 0, .3], ['casa', 3, 0, .5], ['casa', 4, 2, .7]], // primera mitad de la calle
   [[119, 'calle', 46], [134, 'calle', 4], ['casa', 5, 0, .3], ['casa', 6, 0, -.05], ['casa', 7, 2, .5], ['casa', 18, 2, .5]], // segunda mitad
   [[195, 'calle', 46], [203, 'calle', 4], ['casa', 10, 0, .5], ['casa', 11, 2, .5], ['casa', 12, 0, .5], [216, 'calle', 46], [231, 'calle', 4], ['casa', 23, 0, .5], ['casa', 27, 0, .5]], // de San Pedro a la plaza Mayor

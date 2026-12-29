@@ -62,7 +62,7 @@ class Efectos {
   paso(c) { const t = this.e.t, s = c.body.blocked.down || c.body.touching.down, cam = this.e.cameras.main;
     if (s && !this.suelo && this.vy > 170) { this.polvo(c.x, c.y, this.vy > 330 ? 9 : 5); this.pisa(c, this.vy > 330 ? 2.1 : 1.6, 6); this.andado = 0; } // al caer, los dos pies
     if (!s && this.suelo && c.body.velocity.y < -200) this.polvo(c.x, c.y, 4); // al saltar
-    { const f = c.texture.key === 'andar' ? +c.frame.name : -1; if (f !== this.pie) { if (s && (f === 0 || f === 4) && Math.abs(c.body.velocity.x) > 60) { if (t - (this.tPaso || 0) > 600) this.andado = 0; this.tPaso = t; this.pisa(c, .42 + .58 * Math.exp(-(this.andado = (this.andado || 0) + 1) / 5), 3); } /* al seguir andando, los pasos se van al fondo */ this.pie = f; } } // suena justo cuando el pie toca el suelo
+    { const f = c.texture.key === 'andar' ? +c.frame.name : -1; if (f !== this.pie) { if (s && (f === 0 || f === 8) && Math.abs(c.body.velocity.x) > 60) { if (t - (this.tPaso || 0) > 600) this.andado = 0; this.tPaso = t; this.pisa(c, .42 + .58 * Math.exp(-(this.andado = (this.andado || 0) + 1) / 5), 3); } /* al seguir andando, los pasos se van al fondo */ this.pie = f; } } // suena justo cuando el pie toca el suelo
     this.suelo = s; this.vy = c.body.velocity.y;
     if (cam.midPoint.x > 381 * TAM) { this.crestas.forEach((o, i) => { o.scaleX = 1 + .16 * Math.sin(t / 170 + i * 1.3); o.y = RIO + 6 + (i % 3) * 5 + Math.sin(t / 210 + i) * 1.5; }); if (t > (this.rompe || 0)) { this.rompe = t + 95; this.pilas.forEach(x => { if (Math.abs(x - cam.midPoint.x) < 230) this.espuma.emitParticleAt(x - 42 + Math.random() * 14, RIO + 6, 2 + (Math.sin(t / 700 + x) > .5 ? 4 : 0)); }); } }
     const chispa = t > this.asc; if (chispa) this.asc = t + 170;

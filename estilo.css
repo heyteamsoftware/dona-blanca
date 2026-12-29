@@ -226,3 +226,24 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 @media (prefers-reduced-motion:reduce){.comic *,.cartel *{animation-duration:.01s!important}}
 
 .portada button.b.nueva{background:#3f8a4a;color:#fff6dc}
+
+/* ---- Lo elegido con el mando o las flechas ---- */
+.mando #capa button.elegido{outline:.4cqw solid #fff3c0!important;outline-offset:.15cqw;background:#a3231f;color:#fff6dc}
+.mando #capa button.e.elegido{outline:none!important;background:#a3231f;color:#fff6dc;box-shadow:0 0 0 .3cqw #a3231f,0 0 0 .55cqw #e0b04a}
+.mando #capa button.e.elegido::after{content:"◂";margin-left:auto;padding-right:.6cqw;color:#f2c14e}
+.mando .libro nav .b.elegido,.mando .portada .b.elegido{transform:scale(1.07)}
+.mando .libro nav::after{content:"A: abrir · B: volver";align-self:center;font-size:1.7cqw;color:#f3e3c3;margin-left:1cqw}
+.mando .concamino nav::after{content:"A: seguir"}
+/* Dónde está el Cid en el mapa, y el camino que enseña el monje */
+.aqui{position:absolute;width:0;height:0;z-index:2;pointer-events:none}
+#capa .aqui img{position:absolute;width:3.7cqw;height:3.7cqw;left:-1.85cqw;top:-5.6cqw;object-fit:cover;object-position:50% 20%;border-radius:50%;border:.3cqw solid #a3231f;outline:.18cqw solid #f6e3a4;background:#2a1420}
+.aqui::before{content:"";position:absolute;left:-.8cqw;top:-2.1cqw;border:.8cqw solid transparent;border-top:1.7cqw solid #a3231f;border-bottom:0}
+.aqui i{position:absolute;left:-1.5cqw;top:-.9cqw;width:3cqw;height:1.8cqw;border-radius:50%;border:.3cqw solid #a3231f;animation:onda 1.4s ease-out infinite}
+.aqui b{position:absolute;left:50%;top:1.3cqw;transform:translateX(-50%);white-space:nowrap;font-size:1.55cqw;line-height:1.1;padding:.2cqw .7cqw .3cqw;background:#a3231f;color:#fff6dc}
+@keyframes onda{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
+.mapa .ruta{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.ruta path{fill:none;stroke-linecap:round}.ruta .camino{stroke:#b3201b;stroke-width:7;stroke-dasharray:1 11}.ruta mask path{stroke:#fff;stroke-width:16;stroke-dasharray:1;stroke-dashoffset:1;animation:senda 2.6s .5s ease-in-out forwards}.ruta .meta{stroke:#b3201b;stroke-width:5;animation:aparece .4s 2.9s both}
+.mapa .destino{animation:aparece .4s 2.9s both;font-size:2cqw;z-index:2}
+.encargo{position:absolute;left:50%;bottom:1.2cqw;transform:translateX(-50%);width:max-content;max-width:97%;white-space:nowrap;padding:.6cqw 1.4cqw .7cqw;background:rgba(42,20,32,.9);color:#f6e6c8;font-size:1.8cqw;font-style:italic;text-align:center;z-index:2}.encargo b{color:#f2c14e}
+.concamino .cuenta{display:none}
+@media (prefers-reduced-motion:reduce){.aqui i,.ruta mask path,.ruta .meta,.mapa .destino{animation:none;stroke-dashoffset:0}}

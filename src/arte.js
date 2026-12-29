@@ -1,9 +1,9 @@
 // Personajes, retratos y escenario vienen de Gemini (graficos.js). Los objetos pequeños se dibujan aquí por código.
-const C = { borde:'#1c0c14', malla:'#8d97a8', mallaS:'#5d6679', acero:'#dfe6ee', azul:'#2f5fb3', azulS:'#1f3f7d', oro:'#f2c14e', oroS:'#b57a26',
+const C = { borde:'#190e0c', malla:'#8d97a8', mallaS:'#5d6679', acero:'#dfe6ee', azul:'#2f5fb3', azulS:'#1f3f7d', oro:'#f2c14e', oroS:'#b57a26',
   piel:'#e0a878', pielS:'#b87a52', barba:'#3b2218', cuero:'#6b3d22', cueroS:'#43241a', rojo:'#b03a2e', rojoS:'#74222a', piedra:'#b5533c', piedraL:'#d0714d', piedraS:'#7f3431', verde:'#5f7d3a', verdeS:'#3c5530' };
 function lapiz(g, dx = 0, dy = 0) { return (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x + dx), Math.round(y + dy), w, h); }; }
 function linea(p, x0, y0, x1, y1, g, c) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let i = 0; i <= n; i++) p(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, g, g, c); }
-function contorno(g, w, h, col = [28, 12, 20]) {
+function contorno(g, w, h, col = [25, 14, 12]) {
   const im = g.getImageData(0, 0, w, h), a = new Uint8Array(w * h); for (let i = 0; i < a.length; i++) a[i] = im.data[i * 4 + 3] > 0 ? 1 : 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (a[i]) continue;
     if ((x && a[i - 1]) || (x < w - 1 && a[i + 1]) || (y && a[i - w]) || (y < h - 1 && a[i + w])) { im.data.set([...col, 255], i * 4); } }
@@ -61,7 +61,7 @@ function crearArte(esc) {
   Object.entries({ tedero: 5, tea: 5, incendio: 5, corazon: 2, extra: 1, copa: 1, verso: 1 }).forEach(([k, n]) => { const i = IMAGENES[k]; if (i && !esc.textures.exists(k)) esc.textures.addSpriteSheet(k, i, { frameWidth: i.width / n, frameHeight: i.height }); }); // fuego, corazones y tesoros de la lámina; van antes que los dibujos de reserva
   if (!esc.textures.exists('cid')) esc.textures.addSpriteSheet('cid', IMAGENES.cid, { frameWidth: 80, frameHeight: 56 }); if (IMAGENES.grito && !esc.textures.exists('grito')) esc.textures.addSpriteSheet('grito', IMAGENES.grito, { frameWidth: 88, frameHeight: 80 } /* 0-4 alza la espada, 5-7 en alto con la boca cerrada, a medias y abierta */); if (IMAGENES.bebe && !esc.textures.exists('bebe')) esc.textures.addSpriteSheet('bebe', IMAGENES.bebe, { frameWidth: 80, frameHeight: 56 });
   ['cielo', 'castillo', 'villalejos', 'arboleda', 'agua', 'blancatorre'].forEach(k => { if (!esc.textures.exists(k)) esc.textures.addImage(k, IMAGENES[k]); });
-  Object.entries({ monje: 8, andar: 8, ventanas: 8, carga: 6, golpes: 40, ballesterogolpes: 6, soldadogolpes: 6, macerogolpes: 3, lancerogolpes: 3, soldadoguardia: 2, alcaidecaido: 1, bodeguerocaido: 1, ballestero: 2, caballero: 5, soldado: 8, macero: 16, cuervo: 2, lancero: 4, basilisco: 4, gentes: 8, carreras: 16, alcaide: 4, bodeguero: 4 }).forEach(([k, n]) => { let i = IMAGENES[k]; if (!i || esc.textures.exists(k)) return; const w = i.width / n, h = i.height;
+  Object.entries({ monje: 8, andar: 16, ventanas: 8, carga: 6, golpes: 40, ballesterogolpes: 6, soldadogolpes: 6, macerogolpes: 3, lancerogolpes: 3, soldadoguardia: 2, alcaidecaido: 1, bodeguerocaido: 1, ballestero: 2, caballero: 5, soldado: 8, macero: 16, cuervo: 2, lancero: 4, basilisco: 4, gentes: 8, carreras: 16, alcaide: 4, bodeguero: 4 }).forEach(([k, n]) => { let i = IMAGENES[k]; if (!i || esc.textures.exists(k)) return; const w = i.width / n, h = i.height;
     if (i.width > 4000) { const o = i, q = Math.floor(2048 / w); i = document.createElement('canvas'); i.width = q * w; i.height = Math.ceil(n / q) * h; const g = i.getContext('2d'); for (let f = 0; f < n; f++) g.drawImage(o, f * w, 0, w, h, f % q * w, (f / q | 0) * h, w, h); } // muchos móviles no admiten texturas de más de 4096: la hoja se dobla en filas
     esc.textures.addSpriteSheet(k, i, { frameWidth: w, frameHeight: h }); });
   hoja(esc, 'virote', 16, 5, [p => { p(1, 2, 11, 1, C.cuero); p(11, 1, 4, 3, C.acero); p(1, 1, 3, 3, C.rojo); }]);
