@@ -111,6 +111,6 @@ const PARTES = [
   [['Desde el principio'], ['San Pedro', 'nivel1', { cp: 1 }], ['Plaza Mayor', 'nivel1', { cp: 2 }], ['San Miguel', 'nivel1', { cp: 3 }], ['Puerta del Baño', 'nivel1', { cp: 4 }], ['El Basilisco', 'nivel1', { cp: 5 }]],
   [['Extramuros', 'convento'], ['La iglesia', 'iglesia'], ['Las criptas', 'cripta'], ['Criptas: final', 'cripta', { cp: 3 }], ['La Morería', 'moreria'], ['El Campeón', 'moreria', { cp: 3 }]],
   [['La muralla', 'muralla'], ['Llega Aragón', 'muralla', { cp: 1 }], ['La batalla', 'muralla', { cp: 2 }], ['La Tarasca', 'muralla', { cp: 4 }], ['Los gemelos', 'muralla', { cp: 5 }]],
-  [['La subida', 'torre'], ['Media torre', 'torre', { cp: 2 }], ['La puerta', 'torre', { cp: 3 }], ['Sancho te derriba', 'alcoba'], ['La luz sagrada', 'alcoba', { parte: 1 }]],
+  [['La subida', 'torre'], ['Media torre', 'torre', { cp: 2 }], ['La puerta', 'torre', { cp: 4 }], ['Sancho te derriba', 'alcoba'], ['La luz sagrada', 'alcoba', { parte: 1 }]],
   [['La tirolina', 'persecucion', { tirolina: true }], ['A caballo', 'persecucion', { hechos: ['tirolina'] }], ['El carro del rey', 'persecucion', { hechos: ['tirolina', 'carro'] }], ['Duelo final', 'duelo'], ['Duelo: combate', 'duelo', { parte: 1 }], ['Duelo: canta Blanca', 'duelo', { parte: 2 }], ['Duelo: rayo dorado', 'duelo', { parte: 3 }], ['Duelo: golpe final', 'duelo', { parte: 4 }]]
 ];
