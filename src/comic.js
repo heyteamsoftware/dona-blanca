@@ -1,11 +1,11 @@
 // Introducción en forma de cómic: viñetas inclinadas que entran de golpe, cartelas, bocadillos y partículas. Las láminas están en img/comic.
-// Sin voces: texto, efectos y la música de Parzibal Music, cuya última nota cae con la luz blanca del final. Los textos van en GUION. Las medidas van sobre una página de 160 x 90. Botón de atacar o saltar: página siguiente. Escape, C o B: saltarla entera.
+// Sin voces ni ruidos sueltos (a petición del autor): texto, fondos continuos (fuego, viento, arroyo) y la música de Parzibal Music, cuya última nota cae con la luz blanca del final. Los textos van en GUION. Las medidas van sobre una página de 160 x 90. Botón de atacar o saltar: página siguiente. Escape, C o B: saltarla entera.
 const FRASE = [['Donde un labio pronuncie tu gesta y tu honor,', .28, 2.9], ['que el eco del Cantar', 3.18, 4.36], ['despierte al Campeador.', 4.5, 5.95]]; // [texto, segundo en que empieza y acaba de escribirse]
 const ORDEN = [['Libera a la dama de Molina,', 7.26, 8.78], ['y yo te daré la victoria en tu tierra.', 9.05, 11.03]];
 const TODA = [[0, 0], [160, 0], [160, 90], [0, 90]];
 
 const GUION = [
-  async p => { p.son('cartel'); p.cartel('Molina de Aragón', ANNO); await p.ms(3000); },
+  async p => { p.cartel('Molina de Aragón', ANNO); await p.ms(3000); },
   // La toma de la villa
   async p => { p.ambiente('guerra'); p.particulas('brasas'); p.vin('toma', TODA, { foco: [50, 45], de: 1.22, a: 1.02 }); await p.ms(700);
     p.cartela('El reino de Castilla y León, al que Doña Blanca creía su aliado…', 5, 6, 70); await p.ms(3300);
@@ -17,24 +17,24 @@ const GUION = [
   async p => { p.ambiente('viento'); p.vin('balcon', TODA, { foco: [70, 50], de: 1.16, a: 1.02 }); await p.ms(600);
     p.cartela('Asomada a su balcón, invoca a los héroes de antaño: los que no luchaban por un bando, sino por la libertad.', 5, 6, 66); await p.ms(6200); p.quita('.cartela');
     p.vin('ruego', [[0, 40], [66, 34], [54, 90], [0, 90]], { entra: 'izq', foco: [50, 40], de: 1.02, a: 1.14 }); p.golpe(); await p.ms(450);
-    await p.habla(FRASE, 44, 26, 78, 'invoca', 62); await p.ms(1500); },
-  async p => { p.son('luz'); p.fogonazo(500); p.ambiente('luz'); p.particulas('motas'); p.vin('luz', TODA, { foco: [50, 40], de: 1.3, a: 1.02, dura: 6 }); await p.ms(1100); p.cartela('Una luz se abre en el cielo…', 5, 73, 90); await p.ms(3300); await p.blanco(700); },
+    await p.habla(FRASE, 44, 26, 78, 'invoca', 62); await p.ms(700); p.sube(); await p.ms(850); },
+  async p => { p.estalla(); p.fogonazo(500); p.ambiente('luz'); p.particulas('motas'); p.vin('luz', TODA, { foco: [50, 40], de: 1.3, a: 1.02, dura: 6 }); await p.ms(1100); p.cartela('Una luz se abre en el cielo…', 5, 73, 90); await p.ms(3300); await p.blanco(700); },
   // Valencia
-  async p => { p.ambiente(null); p.son('cartel'); p.cartel('Valencia', 1094); await p.ms(2800); },
+  async p => { p.ambiente(null); p.cartel('Valencia', 1094); await p.ms(2800); },
   async p => { p.ambiente('hoguera'); p.particulas('brasas'); p.vin('hoguera', TODA, { foco: [50, 60], de: 1.04, a: 1.2 }); await p.ms(3600);
     p.vin('enpie', [[78, 0], [160, 0], [160, 90], [60, 90]], { entra: 'der', foco: [50, 40], de: 1.02, a: 1.12 }); p.golpe(); await p.ms(500); p.globo('Voy a dar de beber a mi sediento Babieca.', 126, 19, 58, 34); await p.ms(4200); },
-  async p => { p.son('vitores'); p.particulas('brasas'); p.vin('vitores', TODA, { entra: 'zoom', foco: [50, 50], de: 1.02, a: 1.16 }); p.golpe(); await p.ms(350);
-    p.grito('¡Viva el Campeador!', 40, 17, 70); await p.ms(800); p.son('choque'); p.grito('¡Por mio Cid!', 121, 21, 64); await p.ms(800); p.son('choque'); p.grito('¡Valencia es nuestra!', 80, 78, 70); await p.ms(2600); },
-  async p => { p.ambiente('noche'); p.vin('camina', TODA, { foco: [55, 55], de: 1.02, a: 1.18, dura: 7 }); await p.ms(4600); },
+  async p => { p.particulas('brasas'); p.vin('vitores', TODA, { entra: 'zoom', foco: [50, 50], de: 1.02, a: 1.16 }); p.golpe(); await p.ms(350);
+    p.grito('¡Viva el Campeador!', 40, 17, 70); await p.ms(800); p.grito('¡Por mio Cid!', 121, 21, 64); await p.ms(800); p.grito('¡Valencia es nuestra!', 80, 78, 70); await p.ms(2600); },
+  async p => { p.ambiente('noche'); p.vin('camina', TODA, { foco: [55, 55], de: 1.02, a: 1.18, dura: 7 }); await p.ms(3800); p.sube(); await p.ms(850); },
   // La voz del cielo
-  async p => { p.son('luz'); p.fogonazo(450); p.ambiente('luz'); p.particulas('motas'); p.vin('rayo', TODA, { foco: [50, 55], de: 1.2, a: 1.02 }); await p.ms(1300);
-    const fin = p.habla([...FRASE, ...ORDEN], 0, 0, 0, 'cielo', null, i => { if (i === 3) { p.vin('asombro', TODA, { entra: 'zoom', foco: [50, 35], de: 1.02, a: 1.14 }); p.golpe(); } }); await fin; await p.ms(1300); p.son('luz'); await p.blanco(900); }
+  async p => { p.estalla(); p.fogonazo(450); p.ambiente('luz'); p.particulas('motas'); p.vin('rayo', TODA, { foco: [50, 55], de: 1.2, a: 1.02 }); await p.ms(1300);
+    const fin = p.habla([...FRASE, ...ORDEN], 0, 0, 0, 'cielo', null, i => { if (i === 3) { p.vin('asombro', TODA, { entra: 'zoom', foco: [50, 35], de: 1.02, a: 1.14 }); p.golpe(); } }); await fin; await p.ms(1300); await p.blanco(900); }
 ];
 
 const Comic = { turno: null,
   // Empieza la introducción. luego: qué hacer al acabar o al saltarla
   async ver(luego) {
-    this.cierra(); const P = this.turno = new Pagina(), acaba = salta => { if (this.turno !== P) return; this.cierra(); if (salta || (Musica.pos() ?? 99) < 70) Musica.para(.9); luego(); }; // si se ha visto entera, el último acorde se apaga solo mientras aparece el Cid
+    this.cierra(); const P = this.turno = new Pagina(), acaba = salta => { if (this.turno !== P) return; this.cierra(); if (salta) Musica.callaGloria(); if (salta || (Musica.pos() ?? 99) < 70) Musica.para(.9); luego(); }; // si se ha visto entera, el último acorde se apaga solo mientras aparece el Cid
     const ayuda = Mando.usa ? 'A: seguir · B: saltar la introducción' : clave('X: seguir · Esc: saltar la introducción', 'Toca para seguir');
     UI.mostrar(`<section class="comic"><div class="hojas"></div><canvas width="384" height="216" aria-hidden="true"></canvas><div class="textos" aria-live="polite"></div><i class="flash"></i><span class="ayuda">${ayuda}</span><span class="saltala" role="button">Saltar ▸▸</span></section>`, () => P.sigue(), () => acaba(true)); Musica.toca('intro');
     $('.saltala').onclick = ev => { ev.stopPropagation(); acaba(true); }; P.monta();
@@ -42,7 +42,7 @@ const Comic = { turno: null,
     acaba();
   },
   cierra() { if (this.turno) { this.turno.fin = true; this.turno.calla(); } this.turno = null; },
-  carga() { this.lam ||= ['toma', 'asalto', 'presa', 'balcon', 'ruego', 'luz', 'hoguera', 'enpie', 'vitores', 'camina', 'rayo', 'asombro'].map(k => { const i = new Image(); i.src = `img/comic/${k}.png`; return i; }); Musica.pide('intro').catch(() => { }); }
+  carga() { this.lam ||= ['toma', 'asalto', 'presa', 'balcon', 'ruego', 'luz', 'hoguera', 'enpie', 'vitores', 'camina', 'rayo', 'asombro'].map(k => { const i = new Image(); i.src = `img/comic/${k}.png`; return i; }); ['intro', 'gloria'].forEach(k => Musica.pide(k).catch(() => { })); }
 };
 
 // Encoge un cuadrilátero d unidades hacia dentro: así cada viñeta tiene su marco
@@ -50,15 +50,17 @@ function encoge(P, d) { const n = P.length, L = P.map((a, i) => { const b = P[(i
   return L.map((q, i) => { const r = L[(i + n - 1) % n], D = r[2] * q[3] - r[3] * q[2], k = ((q[0] - r[0]) * q[3] - (q[1] - r[1]) * q[2]) / D; return [r[0] + r[2] * k, r[1] + r[3] * k]; }); }
 
 class Pagina {
-  constructor() { this.t = 0; this.esperas = []; this.nodos = []; this.granos = []; this.rapido = false; this.fin = false; this.sig = 0; }
+  constructor() { this.t = 0; this.esperas = []; this.nodos = []; this.granos = []; this.rapido = false; this.fin = false; this.sig = 0; this.subio = -9e9; }
   monta() { this.hojas = $('.comic .hojas'); this.textos = $('.comic .textos'); this.g = $('.comic canvas').getContext('2d'); let u = performance.now();
-    const paso = t => { if (this.fin) return; const d = Math.min(100, Math.max(0, t - u)); u = t; this.t += d; this.esperas = this.esperas.filter(e => { if (this.t < e.h && !this.rapido) return true; e.ok(); return false; }); this.pinta(d); if (this.compas) this.compas(this.t); requestAnimationFrame(paso); }; requestAnimationFrame(paso); }
+    const paso = t => { if (this.fin) return; const d = Math.min(100, Math.max(0, t - u)); u = t; this.t += d; this.esperas = this.esperas.filter(e => { if (this.t < e.h && !this.rapido) return true; e.ok(); return false; }); this.pinta(d); requestAnimationFrame(paso); }; requestAnimationFrame(paso); }
   // El reloj del cómic se para solo si se cambia de pestaña
   ms(n) { return new Promise(ok => { if (this.fin) return; this.esperas.push({ h: this.t + n, ok }); }); }
   sigue() { this.rapido = true; }
   limpia() { this.rapido = false; [...this.hojas.children].forEach(h => h.classList.add('vieja')); this.textos.innerHTML = ''; this.tipo = null; this.granos = []; this.viejas = true; $('.comic .flash').style.transition = 'none'; $('.comic .flash').style.opacity = 0; }
-  son(k) { if (!this.rapido) son(k); }
-  golpe() { this.son('vineta'); if (!CALMA) { const c = $('.comic'); c.classList.remove('tiembla'); c.offsetWidth; c.classList.add('tiembla'); } }
+  // El acorde del haz de luz empieza a crecer al final de una página y estalla al pasar a la siguiente. Si se pasa página a mano, entra ya en el estallido
+  sube() { if (this.rapido) return; this.subio = this.t; Musica.gloria(); }
+  estalla() { if (!(this.t - this.subio < 1100 && this.t - this.subio > 700)) Musica.gloria(Musica.SUBE); this.subio = -9e9; }
+  golpe() { if (!CALMA) { const c = $('.comic'); c.classList.remove('tiembla'); c.offsetWidth; c.classList.add('tiembla'); } }
   // Viñeta. pts: esquinas en el sentido del reloj; foco: punto de la lámina al que se acerca la cámara; de y a: aumento
   vin(k, pts, { entra = '', foco = [50, 50], de = 1, a = 1.1, dura = 9 } = {}) { if (this.rapido) return; const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, toda = pts === TODA;
     const poli = P => 'polygon(' + P.map(([x, y]) => `${((x - x0) / w * 100).toFixed(2)}% ${((y - y0) / h * 100).toFixed(2)}%`).join(',') + ')', v = document.createElement('div'); v.className = 'vin ' + entra; v.style.cssText = `left:${x0 / 1.6}%;top:${y0 / .9}%;width:${w / 1.6}%;height:${h / .9}%;clip-path:${poli(pts)}`;
@@ -80,15 +82,14 @@ class Pagina {
     for (;;) { const s = (this.t - t0) / 1000; partes.forEach(([t, a, z], i) => { if (s >= a && hecho < i) { hecho = i; if (alEmpezar) { alEmpezar(i); if (i >= 3) { P.forEach((p, j) => p.hidden = j < 3); d.classList.add('abajo'); } } } const n = Math.ceil(Math.max(0, Math.min(1, (s - a) / (z - a))) * t.length), L = P[i].children; for (let q = 0; q < n; q++) L[q].className = 'v'; }); if (s >= partes[partes.length - 1][2] || this.rapido) return; await this.ms(30); } }
   calla() { this.ambiente(null); this.esperas = []; }
   // Fondo sonoro de cada escena, hecho al vuelo. Se funde con el anterior
-  ambiente(k) { if (this.rapido && k) { this.pendiente = k; } const c = Sonido.ctx, A = this.amb; this.compas = null; if (A) { try { A.g.gain.setTargetAtTime(0, c.currentTime, .25); A.n.forEach(n => n.stop(c.currentTime + 1.4)); } catch { } this.amb = null; } if (!k || !c || Sonido.modo === 2) return;
+  ambiente(k) { const c = Sonido.ctx, A = this.amb; if (A) { try { A.g.gain.setTargetAtTime(0, c.currentTime, .25); A.n.forEach(n => n.stop(c.currentTime + 1.4)); } catch { } this.amb = null; } if (!k || !c || Sonido.modo === 2) return;
     const S = Sonido, g = c.createGain(), n = []; g.gain.value = 0; g.gain.setTargetAtTime(1, c.currentTime, .3); g.connect(S.sale); g.connect(S.eco); this.amb = { g, n };
     const lecho = (f, v, q = .5, tipo = 'lowpass', onda = 0) => { const s = c.createBufferSource(), b = c.createBiquadFilter(), w = c.createGain(); s.buffer = S.ruido; s.loop = true; b.type = tipo; b.frequency.value = f; b.Q.value = q; w.gain.value = v; if (onda) { const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = onda; lg.gain.value = v * .5; l.connect(lg).connect(w.gain); l.start(); n.push(l); } s.connect(b).connect(w).connect(g); s.start(0, Math.random()); n.push(s); };
-    const prox = {}, cada = (id, t, min, azar, f) => { if (t < (prox[id] ?? 0)) return; if (id in prox) f(c.currentTime + .02); prox[id] = t + min + Math.random() * azar; }, chasca = q => S.soplo(g, q, { v: .04 + Math.random() * .06, f: 1500 + Math.random() * 2200, q: 1.5, a: .001, d: .008 + Math.random() * .02 });
-    if (k === 'guerra') { lecho(240, .13, .5, 'lowpass', .5); this.compas = t => { cada('chasca', t, 60, 160, chasca); cada('acero', t, 420, 900, q => { S.hierro(g, q, .025 + Math.random() * .035, 480 + Math.random() * 700, .16); S.soplo(g, q, { v: .03, f: 4300, q: .8, a: .001, d: .02 }); }); cada('derrumbe', t, 1900, 1800, q => { S.soplo(g, q, { v: .12, f: 300, f2: 90, q: .6, a: .02, d: .3, tipo: 'lowpass' }); S.tabla(g, q + .08, .07, 130); }); }; } // fuego, aceros a lo lejos y maderas que ceden
+    if (k === 'guerra') { lecho(240, .13, .5, 'lowpass', .5); lecho(620, .035, .6, 'bandpass', 5.3); } // el incendio, a lo lejos
     if (k === 'viento') { lecho(420, .15, .8, 'bandpass', .23); lecho(900, .03, .6, 'bandpass', .37); }
-    if (k === 'noche') { lecho(620, .04, .7, 'bandpass', .3); lecho(1500, .022, .5, 'bandpass', .7); this.compas = t => cada('hierba', t, 560, 60, q => S.soplo(g, q, { v: .035, f: 1500, f2: 800, q: .6, a: .03, d: .07 })); } // el arroyo y los pasos en la hierba
-    if (k === 'hoguera') { lecho(330, .09, .5, 'lowpass', 3.1); this.compas = t => cada('chasca', t, 40, 170, chasca); }
-    if (k === 'luz') { lecho(520, .09, .7, 'bandpass', .4); lecho(3800, .02, .6, 'bandpass', 1.3); lecho(90, .16, .6, 'lowpass', .9); } } // un soplo que vibra
+    if (k === 'noche') { lecho(620, .04, .7, 'bandpass', .3); lecho(1300, .02, .5, 'bandpass', .7); } // el arroyo
+    if (k === 'hoguera') { lecho(330, .1, .5, 'lowpass', 3.1); lecho(700, .03, .6, 'bandpass', 6.1); }
+    if (k === 'luz') { lecho(520, .09, .7, 'bandpass', .4); lecho(90, .16, .6, 'lowpass', .9); } } // un soplo que vibra
   particulas(k) { this.tipo = k; this.granos = []; }
   pinta(d) { const g = this.g; g.clearRect(0, 0, 384, 216); if (!this.tipo || CALMA) return; const bras = this.tipo === 'brasas'; while (this.granos.length < (bras ? 46 : 60)) this.granos.push({ x: Math.random() * 384, y: this.granos.lleno ? (bras ? 218 : -2) : Math.random() * 216, v: 12 + Math.random() * 34, f: Math.random() * 6, s: Math.random() < .3 ? 2 : 1 }); this.granos.lleno = true;
     const s = d / 1000; for (const p of this.granos) { p.y += (bras ? -1.3 : .45) * p.v * s; p.x += Math.sin(this.t / 600 + p.f) * (bras ? 14 : 6) * s; const luz = .5 + .5 * Math.sin(this.t / 170 + p.f * 3); g.fillStyle = bras ? (luz > .6 ? '#ffe08a' : luz > .25 ? '#f58a2c' : '#b5381e') : luz > .5 ? '#fffbe0' : '#f2c14e'; g.globalAlpha = bras ? .9 : .35 + luz * .6; g.fillRect(p.x | 0, p.y | 0, p.s, p.s); } g.globalAlpha = 1; const l = this.granos.lleno; this.granos = this.granos.filter(p => p.y > -4 && p.y < 220); this.granos.lleno = l; }
@@ -96,17 +97,14 @@ class Pagina {
 const cartelHTML = (lugar, anno) => `<div class="cartel"><i></i><h2>${lugar}</h2><b>${anno}</b><i></i></div>`;
 
 Object.assign(SONIDOS, {
-  vineta: (S, o, t) => { S.soplo(o, t, { v: .2, f: 500, f2: 2600, q: .8, a: .05, d: .07 }); S.tambor(o, t + .1, .36, 58); S.soplo(o, t + .1, { v: .16, f: 900, f2: 200, q: .6, d: .12 }); },
   cartel: (S, o, t) => { [0, .42].forEach((d, i) => { S.tambor(o, t + d, .38 - i * .06, 50); S.soplo(o, t + d, { v: .14, f: 600, f2: 120, q: .6, d: .2, tipo: 'lowpass' }); }); }, // dos golpes secos
-  vitores: (S, o, t) => { [0, .19, .38, .66].forEach((d, i) => { S.hierro(o, t + d, .1, 520 + i * 110, .3); S.tabla(o, t + d + .03, .14, 150 + i * 12); S.soplo(o, t + d, { v: .1, f: 4600, q: .8, a: .001, d: .03 }); }); }, // espadas y copas que chocan
-  luz: (S, o, t) => { S.soplo(o, t, { v: .14, f: 260, f2: 3600, q: .7, a: .45, d: .35 }); S.tambor(o, t + .42, .26, 44); S.soplo(o, t + .42, { v: .12, f: 2600, f2: 300, q: .5, a: .01, d: .7 }); } // aire que sube y estalla
 });
 
 // La luz del cielo trae al Cid a Molina. Después, el nivel empieza como siempre, con el grito
 Nivel1.prototype.aparece = async function () { const c = this.cid, cartel = $('#cartel'); this.escena = this.gritando = true; c.luz = 0; c.setAlpha(0); c.dir = 1; c.setFlipX(false); this.postura(false); const alto = 230, y = c.y + 4;
   const haz = this.add.image(c.x, y, this.lienzo('hazcielo', 64, alto, g => { for (let x = 0; x < 64; x++) { const k = 1 - Math.abs(x - 31.5) / 32, n = k > .72 ? .95 : k > .5 ? .6 : k > .28 ? .3 : .12; for (let q = 0; q < alto; q++) if (k > .28 || (x + q) % 2) { g.fillStyle = `rgba(255,${k > .5 ? 244 : 214},${k > .72 ? 214 : 130},${n})`; g.fillRect(x, q, 1, 1); } } })).setOrigin(.5, 1).setBlendMode(Phaser.BlendModes.ADD).setDepth(c.depth - .05).setScale(.05, 1).setAlpha(0), halo = this.add.image(c.x, y - 22, 'halo').setBlendMode(Phaser.BlendModes.ADD).setDepth(14.1).setScale(.2).setAlpha(0);
-  cartel.innerHTML = cartelHTML('Molina de Aragón', ANNO); cartel.className = 'ver'; son('cartel'); await this.espera(1500);
-  son('luz'); this.tweens.add({ targets: haz, alpha: 1, scaleX: 1.15, duration: 420, ease: 'Cubic.easeOut' }); this.tweens.add({ targets: halo, alpha: 1, scale: 1.5, duration: 700 }); this.camaraTiembla(); await this.espera(480);
+  cartel.innerHTML = cartelHTML('Molina de Aragón', ANNO); cartel.className = 'ver'; son('cartel'); await this.espera(650); Musica.gloria(0, 3.9); await this.espera(850);
+  this.tweens.add({ targets: haz, alpha: 1, scaleX: 1.15, duration: 420, ease: 'Cubic.easeOut' }); this.tweens.add({ targets: halo, alpha: 1, scale: 1.5, duration: 700 }); this.camaraTiembla(); await this.espera(480);
   c.setTintFill(0xe8902c); this.tweens.add({ targets: c, luz: 1, duration: 500 }); for (let i = 0; i < 6; i++) this.time.delayedCall(i * 140, () => this.chispas(c.x + Phaser.Math.Between(-16, 16), c.y - Phaser.Math.Between(4, 50), i % 2 ? 0xf2c14e : 0xfff6d8, 6)); await this.espera(900);
   c.clearTint(); c.luz = undefined; cartel.className = ''; this.tweens.add({ targets: haz, scaleX: .04, alpha: 0, duration: 650, ease: 'Cubic.easeIn', onComplete: () => haz.destroy() }); this.tweens.add({ targets: halo, alpha: 0, duration: 800, onComplete: () => halo.destroy() }); await this.espera(650);
   return this.grito(); };

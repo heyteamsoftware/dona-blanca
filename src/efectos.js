@@ -25,8 +25,8 @@ class Efectos {
     const hojas = (n, prof, esca, alfa) => e.add.particles(0, 0, 'hojita', { frequency: CALMA ? n * 5 : n, lifespan: 7000, frame: [0, 1, 2, 3], x: { onEmit: () => cam.scrollX + R(0, 520) }, y: { onEmit: () => cam.scrollY + R(-24, 90) }, speedX: { min: -46, max: -18 }, speedY: { min: 9, max: 24 }, accelerationX: { onEmit: () => 0, onUpdate: (p, k, t) => Math.sin(t * 26 + p.velocityY) * 55 }, scaleX: { onEmit: () => esca, onUpdate: (p, k, t) => esca * Math.cos(t * 34 + p.velocityY) }, scaleY: esca, alpha: alfa, advance: 5000 }).setDepth(prof);
     this.hojas = [hojas(520, -7.5, .8, .8), hojas(900, 7.4, 1.2, 1)];
     this.ascuas = e.add.particles(0, 0, 'px', { emitting: false, lifespan: { min: 500, max: 1100 }, speedX: { min: -9, max: 6 }, speedY: { min: -34, max: -14 }, scale: { start: .8, end: .3 }, alpha: { start: 1, end: 0 }, tint: [0xffd76a, 0xff8a3a], blendMode: mas }).setDepth(7.3);
-    this.luces = ANTORCHAS.map((x, i) => { const px = Math.round(x * TAM), y = altura(px), ll = y - 33; e.add.image(px, y + 1, 'poste').setOrigin(.5, 1).setDepth(1.5);
-      return { x: px, y: ll, i, fuego: e.add.image(px, ll + 4, 'llama', 0).setOrigin(.5, 1).setDepth(1.6), halo: e.add.image(px, ll - 4, 'halo').setBlendMode(mas).setDepth(7.1) }; });
+    this.luces = ANTORCHAS.map((x, i) => { const px = Math.round(x * TAM), y = altura(px), ll = y - 32; 
+      return { x: px, y: ll, i, fuego: e.add.image(px, y + 1, 'tedero', 0).setOrigin(.5, 1).setDepth(1.6), halo: e.add.image(px, ll - 4, 'halo').setBlendMode(mas).setDepth(7.1) }; });
     // Choques contra el escudo: chispas que saltan hacia el atacante
     const metal = (tint, v) => [1, -1].map(d => e.add.particles(0, 0, 'px', { emitting: false, lifespan: { min: 180, max: 420 }, speedX: { min: d * v * .25, max: d * v }, speedY: { min: -v * .85, max: v * .35 }, gravityY: 420, scaleX: { start: 2, end: .5 }, scaleY: { start: 1, end: .5 }, alpha: { start: 1, end: .4 }, tint }).setDepth(7.6));
     this.chispa = { metal: metal([0xffffff, 0xffe08a, 0xffa53a], 170), flecha: metal([0xffffff, 0xd8c09a, 0x9a6a3e], 105), rayo: metal([0xffffff, 0xfff6b0, 0xf7f0a0], 210) };
@@ -66,5 +66,5 @@ class Efectos {
     this.suelo = s; this.vy = c.body.velocity.y;
     if (cam.midPoint.x > 381 * TAM) { this.crestas.forEach((o, i) => { o.scaleX = 1 + .16 * Math.sin(t / 170 + i * 1.3); o.y = RIO + 6 + (i % 3) * 5 + Math.sin(t / 210 + i) * 1.5; }); if (t > (this.rompe || 0)) { this.rompe = t + 95; this.pilas.forEach(x => { if (Math.abs(x - cam.midPoint.x) < 230) this.espuma.emitParticleAt(x - 42 + Math.random() * 14, RIO + 6, 2 + (Math.sin(t / 700 + x) > .5 ? 4 : 0)); }); } }
     const chispa = t > this.asc; if (chispa) this.asc = t + 170;
-    this.luces.forEach(l => { if (Math.abs(l.x - cam.midPoint.x) > 270) return; const f = CALMA ? 0 : (t / 95 + l.i * 1.7 | 0) % 4; l.fuego.setFrame(f); l.halo.setAlpha(CALMA ? .8 : .72 + .16 * Math.sin(t / 130 + l.i * 2) + .08 * Math.sin(t / 47 + l.i)); if (chispa && Math.random() < .4) this.ascuas.emitParticleAt(l.x, l.y - 8, 1); }); }
+    this.luces.forEach(l => { if (Math.abs(l.x - cam.midPoint.x) > 270) return; const f = CALMA ? 0 : (t / 110 + l.i * 1.7 | 0) % 5; l.fuego.setFrame(f); l.halo.setAlpha(CALMA ? .8 : .72 + .16 * Math.sin(t / 130 + l.i * 2) + .08 * Math.sin(t / 47 + l.i)); if (chispa && Math.random() < .4) this.ascuas.emitParticleAt(l.x, l.y - 8, 1); }); }
 }

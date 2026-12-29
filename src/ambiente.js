@@ -60,3 +60,15 @@ class Ambiente {
     if (c.esp && t - c.esp > 50 && t - c.esp < 260 && t > this.fantasmas) { this.fantasmas = t + 38; const g = e.add.image(c.x, c.y, c.texture.key, c.frame.name).setOrigin(.5, 1).setFlipX(c.flipX).setTintFill(0x7fb4ff).setAlpha(.45).setDepth(5.9).setBlendMode(Phaser.BlendModes.ADD); e.tweens.add({ targets: g, alpha: 0, duration: 240, onComplete: () => g.destroy() }); }
     Ambiental.paso(e, tile, this); }
 }
+
+/* ---- Amanecer: el nivel empieza de noche y sale el sol mientras el Cid echa a andar. Solo al empezar la partida ---- */
+class Amanecer {
+  constructor(e) { this.e = e; const M = Phaser.BlendModes, fijo = o => o.setScrollFactor(0); if (!e.textures.exists('sol')) { const R = 13, t = e.textures.createCanvas('sol', R * 2, R * 2), g = t.context; for (let y = 0; y < R * 2; y++) for (let x = 0; x < R * 2; x++) { const d = Math.hypot(x - R + .5, y - R + .5); if (d < R - .3) { g.fillStyle = d < 6 ? '#fffbe2' : d < 9.5 ? '#ffeeb0' : '#ffd277'; g.fillRect(x, y, 1, 1); } } t.refresh(); }
+    this.sol = fijo(e.add.image(252, 112, 'sol')).setDepth(-9.6); this.halo = fijo(e.add.image(252, 112, 'halo')).setBlendMode(M.ADD).setDepth(-9.5).setTint(0xff9a4a);
+    this.estrellas = Array.from({ length: 34 }, (_, i) => Object.assign(fijo(e.add.image((i * 97 + 13) % 384, (i * 53 % 78) + 3, 'px')).setDepth(-7.55).setScale(i % 5 ? .5 : 1).setTint(i % 3 ? 0xdfe8ff : 0xfff0d0), { f: i * 1.7 }));
+    this.fondo = fijo(e.add.rectangle(-8, -8, 400, 232, 0x26306a)).setOrigin(0).setDepth(-7.58).setBlendMode(M.MULTIPLY); this.frente = fijo(e.add.rectangle(-8, -8, 400, 232, 0x6d7cc4)).setOrigin(0).setDepth(13.75).setBlendMode(M.MULTIPLY); this.paso(); }
+  // k: 0 noche cerrada, 1 ya es de día. Primero clarea el cielo, luego asoma el sol y al final llega la luz a la calle
+  paso() { const e = this.e, u = Math.max(0, Math.min(1, (e.t - 3300) / 21000)), k = u * u * (3 - 2 * u), s = Math.max(0, Math.min(1, (u - .22) / .6)), sube = s * s * (3 - 2 * s); this.k = k;
+    this.fondo.setAlpha((1 - k) * .97); this.frente.setAlpha((1 - k) ** 1.2 * .6); this.sol.setPosition(252 - e.cameras.main.scrollX * .01, 116 - sube * 36).setAlpha(Math.min(1, s * 3)); this.halo.setPosition(this.sol.x, this.sol.y).setScale(.8 + sube * 2.3).setAlpha(Math.min(.95, s * 2));
+    this.estrellas.forEach(q => q.setAlpha(Math.max(0, 1 - u * 2.6) * (.55 + .45 * Math.sin(e.t / 400 + q.f)))); if (u >= 1) { this.fondo.destroy(); this.frente.destroy(); this.estrellas.forEach(q => q.destroy()); e.amanecer = null; } }
+}

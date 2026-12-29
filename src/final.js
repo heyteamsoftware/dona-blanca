@@ -7,7 +7,7 @@ async function desenlace(e) {
   const c = e.cid, cam = e.cameras.main; await e.espera(1300); await gritoVictoria(e); c.vida = 4; c.dir = 1; c.setFlipX(false); Musica.baja(.35, .6); son('cancion'); Bocadillos.di(e, c, '…¿Quién canta ahí arriba?', 2300, 54); await e.espera(2500);
   // Corte directo a la torre: Doña Blanca en su ventana
   Musica.baja(.5, 1.5);
-  $('#cantar').classList.remove('hay'); const b = e.add.image(192, 108, 'blancatorre').setScrollFactor(0).setDepth(52); $('#jefe').hidden = true; [...e.corazones, ...e.extras].forEach(k => k.setVisible(false)); Bocadillos.limpia(); await e.espera(900);
+  UI.sinTira(); const b = e.add.image(192, 108, 'blancatorre').setScrollFactor(0).setDepth(52); $('#jefe').hidden = true; [...e.corazones, ...e.extras].forEach(k => k.setVisible(false)); Bocadillos.limpia(); await e.espera(900);
   const boca = { x: 0, y: 0, active: true }, fija = () => { boca.x = cam.worldView.x + 232; boca.y = cam.worldView.y + 70; }; fija();
   Bocadillos.di(e, boca, '¿Es verdad lo que ven mis ojos? Mi petición ha sido escuchada.', 4200, 0); await e.espera(4400); fija(); Bocadillos.di(e, boca, '¡Adelante, Campeador!', 4300, 0); await e.espera(4500);
   Musica.baja(1, 1.5); b.destroy(); Bocadillos.limpia(); e.corazones.forEach(k => k.setVisible(true)); await e.espera(500);
