@@ -299,3 +299,13 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .niveles .puntos { gap: .8cqw; }
 .niveles .puntos .b { font-size: 1.55cqw; padding: .5cqw 1.1cqw; }
 .rumbo.beta small { text-align: center; }
+
+/* Pulso de espadas del duelo final: aviso y barra (src/fase5.js) */
+#machaca{position:absolute;left:28%;right:28%;top:12%;text-align:center;font-size:2.7cqw;color:#fff0c8;text-shadow:0 .3cqw 0 #1a0709,0 0 1cqw #1a0709;pointer-events:none;z-index:6}
+#machaca span{display:inline-flex;align-items:center;gap:1cqw;white-space:nowrap;animation:machaca .22s steps(2) infinite alternate}
+#machaca svg{width:4.4cqw;height:4.4cqw;fill:currentColor}
+#machaca i{display:block;height:2cqw;margin-top:.8cqw;background:#2a0f16;border:.3cqw solid #d9a441}
+#machaca b{display:block;height:100%;background:linear-gradient(#ffe08a,#f08a2c)}
+@keyframes machaca{from{transform:scale(1)}to{transform:scale(1.07)}}
+.machaca #tactil [data-t=ataque]{animation:machaca .16s steps(2) infinite alternate;background:#d9a441cc}
+@media (prefers-reduced-motion:reduce){#machaca span,.machaca #tactil [data-t=ataque]{animation:none}}
