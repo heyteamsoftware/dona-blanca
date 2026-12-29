@@ -6,7 +6,7 @@ const TROPA = {
   bruto: { vida: 6, vel: 30, cerca: 46, largo: 54, alza: 780, tras: 820, para: .16, rojo: true, alto: 60, paso: 6.5 }, // mandoble: no se bloquea, hay que apartarse
   mozo: { vida: 3, vel: 64, cerca: 58, largo: 46, alza: 400, tras: 460, para: .22, salta: 210, paso: 7 }, // rápido: se tira a fondo
   yelmo: { vida: 6, vel: 25, cerca: 36, largo: 40, alza: 640, tras: 520, para: .72, alto: 56, paso: 5 }, // casi siempre se cubre: pide el ataque cargado
-  tuerto: { vida: 4, vel: 44, cerca: 38, largo: 40, alza: 500, tras: 420, para: .36, doble: true, paso: 6 } // dos golpes seguidos
+  sargento: { vida: 4, vel: 44, cerca: 38, largo: 40, alza: 500, tras: 420, para: .36, doble: true, paso: 6 } // dos golpes seguidos
 };
 class Tropa extends Caballero {
   constructor(e, x, y, tex) { const T = TROPA[tex]; super(e, x, y, tex, T.vida); this.T = T; if (T.alto) this.alto = T.alto; }
@@ -16,8 +16,8 @@ class Tropa extends Caballero {
 class Bruto extends Tropa { constructor(e, x, y) { super(e, x, y, 'bruto'); } }
 class Mozo extends Tropa { constructor(e, x, y) { super(e, x, y, 'mozo'); } }
 class Yelmo extends Tropa { constructor(e, x, y) { super(e, x, y, 'yelmo'); } }
-class Tuerto extends Tropa { constructor(e, x, y) { super(e, x, y, 'tuerto'); } }
-const ESPADAS = [Caballero, Mozo, Tuerto, Caballero, Bruto, Yelmo]; // de aquí saca el azar a los que salen por las puertas
+class Sargento extends Tropa { constructor(e, x, y) { super(e, x, y, 'sargento'); } }
+const ESPADAS = [Caballero, Mozo, Sargento, Caballero, Bruto, Yelmo]; // de aquí saca el azar a los que salen por las puertas
 
 // Lancero de calle: como el del puente, pero uno más de la tropa. Hay que bloquearle la lanza, o romperle la guardia con el ataque cargado
 class Lanza extends Lancero {
@@ -39,13 +39,13 @@ class Arquero extends Ballestero {
 }
 class Arquero2 extends Arquero { constructor(e, x, y) { super(e, x, y, 'arquero2', 2); } }
 
-Object.assign(REACCION, Object.fromEntries(Object.keys(TROPA).map(k => [k, { tex: k, golpes: [7, 7], aire: 9, suelo: 10, sentado: 11, levanta: 11 }])), Object.fromEntries(['pavesero', 'arquero', 'arquero2'].map(k => [k, { tex: k, golpes: [3, 3], aire: 3, suelo: 4, sentado: 5, levanta: 5 }])));
+Object.assign(REACCION, Object.fromEntries(Object.keys(TROPA).map(k => [k, { tex: k, golpes: [7, 7], aire: 9, suelo: 10, sentado: 11, levanta: 11 }])), Object.fromEntries(['virotero', 'pavesero', 'arquero', 'arquero2'].map(k => [k, { tex: k, golpes: [3, 3], aire: 3, suelo: 4, sentado: 5, levanta: 5 }])));
 
 function arteTropa(e) {
   hoja(e, 'flecha', 22, 7, [p => { p(3, 3, 15, 1, '#a0643a'); p(17, 2, 2, 3, '#c9ced6'); p(19, 3, 2, 1, '#f2f6fa'); p(1, 1, 4, 1, '#d8432e'); p(1, 5, 4, 1, '#d8432e'); p(2, 2, 3, 3, '#ece0cc'); }]);
   hoja(e, 'mandoblesuelto', 44, 9, [p => { p(13, 3, 28, 2, '#dfe6ee'); p(13, 5, 26, 1, '#8d97a8'); p(41, 4, 2, 1, '#f2f6fa'); p(10, 0, 3, 9, '#d9a441'); p(3, 3, 7, 3, '#6b3d22'); p(1, 2, 3, 5, '#d9a441'); }]);
   hoja(e, 'alfanjesuelto', 24, 9, [p => { p(8, 3, 6, 2, '#dfe6ee'); p(13, 3, 6, 3, '#dfe6ee'); p(18, 4, 4, 3, '#c9ced6'); p(8, 5, 6, 1, '#8d97a8'); p(6, 1, 2, 6, '#d9a441'); p(1, 3, 5, 2, '#6b3d22'); }]);
-  hoja(e, 'rodelasuelta', 13, 13, [p => { p(3, 1, 7, 11, '#8d97a8'); p(1, 3, 11, 7, '#8d97a8'); p(3, 2, 6, 3, '#c9ced6'); p(5, 5, 3, 3, '#5d6679'); }]);
+  hoja(e, 'rodelasuelta', 13, 13, [p => { p(3, 1, 7, 11, '#a8322c'); p(1, 3, 11, 7, '#a8322c'); p(3, 2, 6, 3, '#d0503c'); p(5, 5, 3, 3, '#f2c14e'); }]);
   hoja(e, 'dagasuelta', 16, 6, [p => { p(6, 2, 8, 1, '#f2f6fa'); p(6, 3, 7, 1, '#8d97a8'); p(5, 1, 1, 4, '#d9a441'); p(1, 2, 4, 2, '#3b2218'); }]);
   hoja(e, 'arcosuelto', 40, 8, [p => { for (let x = 1; x < 39; x++) { const u = (x - 20) / 19, y = Math.round(5 - 4 * (1 - u * u)); p(x, y, 1, 2, x > 16 && x < 24 ? '#6b3d22' : '#a0643a'); } p(1, 6, 38, 1, '#d9ccb0'); }]);
 }

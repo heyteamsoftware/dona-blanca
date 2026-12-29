@@ -14,13 +14,13 @@ class Enemigo extends Phaser.Physics.Arcade.Sprite {
   getCuerpo() { const b = this.body; return new Phaser.Geom.Rectangle(b.x, b.y, b.width, b.height); }
 }
 class Ballestero extends Enemigo {
-  constructor(e, x, y, tex = 'ballestero', vida = 3) { super(e, x, y, tex, vida, 14, 34); this.body.setImmovable(true); }
+  constructor(e, x, y, tex = 'virotero', vida = 3) { super(e, x, y, tex, vida, 14, 34); this.body.setImmovable(true); }
   suelta(x, y, tiro) { tiro(x, y); } // el virote sale recto
   paso() { const c = this.scene.cid, dx = Math.abs(c.x - this.x), dy = Math.abs(c.y - this.y); this.mira(); if (this.tejado && c.y > this.y + 62) { this.pon('quieto'); this.setFrame(0); return; } // el del tejado solo mira a los tejados
     this.saluda(); if (this.caza && this.x !== (this.puesto ??= this.scene.plazaX + (this.dir > 0 ? 22 : 362))) { const m = this.puesto - this.x; if (Math.abs(m) > 3) { this.x += Math.sign(m) * 1.1; this.t0 = this.scene.t; return; } }
     if (this.est === 'quieto' && dx < (this.caza ? 400 : this.terraza ? 175 : 190) && (this.terraza || this.caza || dy < 44) && this.dt > (this.terraza ? 2400 : 1700) && this.scene.turno(this, 1500)) { this.pon('apunta'); this.setFrame(1); this.avisa(); this.arenga(); }
-    if (this.est === 'apunta' && this.dt > 640) { this.pon('quieto'); this.setFrame(this.base === 'ballestero' ? 0 : 2); this.suelta(this.x + this.dir * 20, this.y - 24, (x, y) => { if (this.terraza || dy > 30) { const a = Math.atan2(c.y - 15 - y, c.x - x); this.scene.dispara(x, y, Math.cos(a) * 138, Math.sin(a) * 138); } else this.scene.dispara(x, y, this.dir * 150); }); }
-    if (this.est === 'quieto' && this.base !== 'ballestero' && this.dt > 520) this.setFrame(0);
+    if (this.est === 'apunta' && this.dt > 640) { this.pon('quieto'); this.setFrame(2); this.suelta(this.x + this.dir * 20, this.y - 24, (x, y) => { if (this.terraza || dy > 30) { const a = Math.atan2(c.y - 15 - y, c.x - x); this.scene.dispara(x, y, Math.cos(a) * 138, Math.sin(a) * 138); } else this.scene.dispara(x, y, this.dir * 150); }); }
+    if (this.est === 'quieto' && this.dt > 520) this.setFrame(0);
     if (dx < 18) this.toca(); }
 }
 // Caballero del rey, con las armas de Castilla y León: se acerca, alza la espada (destello blanco) y da un tajo que el escudo para

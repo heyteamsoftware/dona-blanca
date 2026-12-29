@@ -43,8 +43,8 @@ class Nivel1 extends Phaser.Scene {
     p(Caballero, 83.5, { frase: FRASES.puerta[0], grupo: 1 });
     alto(4, 0, .5, 2); [[3, .55], [6, .5], [8, .6], [19, .5], [12, .45]].forEach(([k, u]) => alto(k, 2, u, 0, true)); // y en los tejados, por si se sube
     // Después de San Pedro los tejados están vigilados: espadas que cierran el paso y ballestas de una casa a otra
-    [[11, .55, Mozo], [23, .6, Arquero], [24, .5, Tuerto], [25, .55, Arquero2], [26, .5, Caballero], [27, .5, Pavesero], [28, .6, Yelmo]].forEach(([k, u, K]) => alto(k, 2, u, 0, true, K));
-    p(Lanza, 122, { grupo: 2.5 }); p(Mozo, 130, { grupo: 3 }); p(Caballero, 134, { grupo: 3 }); p(Tuerto, 143, { grupo: 4 }); alto(18, 0, .5, 4);
+    [[11, .55, Mozo], [23, .6, Arquero], [24, .5, Sargento], [25, .55, Arquero2], [26, .5, Caballero], [27, .5, Pavesero], [28, .6, Yelmo]].forEach(([k, u, K]) => alto(k, 2, u, 0, true, K));
+    p(Lanza, 122, { grupo: 2.5 }); p(Mozo, 130, { grupo: 3 }); p(Caballero, 134, { grupo: 3 }); p(Sargento, 143, { grupo: 4 }); alto(18, 0, .5, 4);
     // Entre las dos plazas: de uno en uno y con calma
     p(Bruto, 213, { grupo: 5 }); alto(24, 0, .5, 6); p(Yelmo, 234, { grupo: 7 });
     p(Caballero, 345.5, { grupo: 9, frase: '¡La Puerta del Baño está cerrada!' });

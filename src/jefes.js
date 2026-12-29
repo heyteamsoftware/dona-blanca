@@ -1,7 +1,7 @@
 // Oleadas de la plaza de San Pedro y minijefes de la villa.
 class Oleadas { // la plaza se cierra y los soldados entran por los dos lados
   constructor(e, x0) { this.e = e; this.x0 = x0; this.x1 = x0 + 384; this.n = -1; this.vivos = []; this.sig = e.t + 2100; e.cierra(x0, 18.2 * TAM - 59);
-    this.tandas = [[[Mozo, 1]], [[Ballestero, -1]], [[Tuerto, -1]], [[Bruto, 1], [Arquero, -1]]]; Bocadillos.di(e, e.cid, '¡He venido a por Doña Blanca!', 2600, 54); }
+    this.tandas = [[[Mozo, 1]], [[Ballestero, -1]], [[Sargento, -1]], [[Bruto, 1], [Arquero, -1]]]; Bocadillos.di(e, e.cid, '¡He venido a por Doña Blanca!', 2600, 54); }
   paso() { const e = this.e; this.vivos = this.vivos.filter(v => v.active && v.est !== 'muerto'); if (this.vivos.length) { this.sig = e.t + 900; return; } if (e.t < this.sig) return;
     if (!this.calma) this.n++; const t = this.tandas[this.n]; if (!t) { if (!this.calma) { this.calma = true; this.sig = e.t + 500; return; } this.fin = true; e.oleadas = null; e.abre(); e.hecho('plaza'); return; } UI.aviso(`Oleada ${this.n + 1} de ${this.tandas.length}`, 1500); son('oleada');
     t.forEach(([K, l], i) => { const x = l < 0 ? this.x0 - 14 - i * 12 : this.x1 + 14 + i * 12, v = e.pon(K, x, K === Cuervo ? altura(this.x0 + 192) - 90 : null); v.caza = true; v.zona = 'plaza'; v.dir = -l; this.vivos.push(v); }); }
