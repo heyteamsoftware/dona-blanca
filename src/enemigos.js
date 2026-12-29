@@ -18,7 +18,7 @@ class Ballestero extends Enemigo {
   suelta(x, y, tiro) { tiro(x, y); } // el virote sale recto
   paso() { const c = this.scene.cid, dx = Math.abs(c.x - this.x), dy = Math.abs(c.y - this.y); this.mira(); if (this.tejado && c.y > this.y + 62) { this.pon('quieto'); this.setFrame(0); return; } // el del tejado solo mira a los tejados
     this.saluda(); if (this.caza && this.x !== (this.puesto ??= this.scene.plazaX + (this.dir > 0 ? 22 : 362))) { const m = this.puesto - this.x; if (Math.abs(m) > 3) { this.x += Math.sign(m) * 1.1; this.t0 = this.scene.t; return; } }
-    if (this.est === 'quieto' && dx < (this.caza ? 400 : this.scene.alcance || (this.terraza ? 175 : 190)) && (this.terraza || this.caza || dy < 44) && this.dt > (this.terraza ? 2400 : 1700) && this.scene.turno(this, 1500)) { this.pon('apunta'); this.setFrame(1); this.avisa(); this.arenga(); }
+    if (this.est === 'quieto' && dx < (this.caza ? 400 : this.scene.alcance || (this.terraza ? 175 : 190)) && (this.terraza || this.caza || dy < 44) && this.dt > (this.terraza ? 2400 : 1700) && (!this.scene.alcance || this.y - 34 > this.scene.cameras.main.worldView.y) && this.scene.turno(this, 1500)) { this.pon('apunta'); this.setFrame(1); this.avisa(); this.arenga(); }
     if (this.est === 'apunta' && this.dt > 640) { this.pon('quieto'); this.setFrame(2); this.suelta(this.x + this.dir * 20, this.y - 24, (x, y) => { if (this.terraza || dy > 30) { const a = Math.atan2(c.y - 15 - y, c.x - x); this.scene.dispara(x, y, Math.cos(a) * 138, Math.sin(a) * 138); } else this.scene.dispara(x, y, this.dir * 150); }); }
     if (this.est === 'quieto' && this.dt > 520) this.setFrame(0);
     if (dx < 18) this.toca(); }

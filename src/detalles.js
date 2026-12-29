@@ -17,8 +17,7 @@ function apuntaVerso(n) { const d = Guardado.d; d.cantar2 ||= []; if (!d.cantar2
 
 /* ---- Objetos de cada zona: [dibujo, casilla, planta, profundidad]. Los que llevan llama iluminan ---- */
 const ADORNOS = {
-  iglesia: [['velas', 10.6], ['velas', 42]],
-  cripta: [['calaveras', 18.8, 18], ['estatua', 29.8, 18], ['ataud', 27.4, 18], ['calaveras', 46.4, 21], ['velas', 74.9, 20], ['estatua', 81.4, 20], ['calaveras', 90.2, 20], ['columnarota', 95, 20], ['velas', 103, 24], ['estatua', 114, 24], ['ataud', 147.8, 21], ['calaveras', 134.4, 21], ['velas', 136.3, 21], ['nicho', 150.3, 21, 1.02]],
+  cripta: [['calaveras', 18.8, 18], ['estatua', 29.8, 18], ['ataud', 27.4, 18], ['calaveras', 46.4, 21], ['velas', 74.9, 20], ['estatua', 81.4, 20], ['calaveras', 90.2, 20], ['columnarota', 95, 20], ['velas', 103, 24], ['estatua', 114, 24], ['ataud', 147.8, 21], ['nicho', 150.3, 21, 1.02]],
   moreria: [['granado', 17.6], ['fuentemora', 27.2, undefined, 1.02], ['alfombras', 33], ['jazmin', 53.9, undefined, 1.02], ['granado', 62.8], ['alfombras', 65.6], ['especias', 70.2], ['fuentemora', 77.3, undefined, 1.02], ['telar', 82.6], ['granado', 90.6], ['jazmin', 103.7, undefined, 1.02], ['alfombras', 107.2], ['granado', 114.6], ['especias', 129.6], ['jazmin', 137.2, undefined, 1.02]],
   muralla: [['armero', 9.5], ['barrilflechas', 17], ['balas', 33.6], ['armero', 41], ['barrilflechas', 56.5], ['balas', 62.6], ['balas', 95], ['barrilflechas', 101.6], ['armero', 117], ['balas', 124.5], ['barrilflechas', 139], ['armero', 146], ['balas', 163], ['armero', 170.5], ['barrilflechas', 187], ['balas', 194], ['armero', 210], ['barrilflechas', 217]],
   torre: [['armero', 6.5, 106], ['barrilflechas', 14, 106], ['balas', 4.5, 88], ['armero', 12, 88], ['barrilflechas', 20, 64], ['armero', 7, 64], ['balas', 7.4, 40], ['armero', 16, 40], ['barrilflechas', 6, 14], ['balas', 13, 14]]
