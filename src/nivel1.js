@@ -16,7 +16,7 @@ class Nivel1 extends Phaser.Scene {
   constructor() { super('nivel1'); }
   init(d) { this.cp = d.cp || 0; this.primera = !!d.primera; }
   create() {
-    crearArte(this); arteEfectos(this); arteJefes(this); Bocadillos.limpia(); UI.sinTira(); Object.assign(this, { t: 0, fin: false, arena: false, escena: false, mando: 0, esperas: [], pistas: new Set(), vecinos: [], fijos: [], toneles: [], oleadas: null, alcaide: null, sombras: null, plaza1: false, plaza2: false, cerrada: false, proximaBanda: 0, colaBandas: [], proximoVecino: 0, sueltos: [], turnoDe: null, turnoHasta: 0, gritando: false, tregua: false, corta: false, vuelve: null, escribe: null, rayoSol: null, muro: null, barrera: null, lancero: null, bodeguero: null, proximaFrase: 0, plazaX: PLAZA1, helado: 0, munecos: [], estela: null, estelaG: null }); UI.jefe(null);
+    crearArte(this); arteEfectos(this); arteJefes(this); arteTropa(this); Bocadillos.limpia(); UI.sinTira(); Object.assign(this, { t: 0, fin: false, arena: false, escena: false, mando: 0, esperas: [], pistas: new Set(), vecinos: [], fijos: [], toneles: [], oleadas: null, alcaide: null, sombras: null, plaza1: false, plaza2: false, cerrada: false, proximaBanda: 0, colaBandas: [], proximoVecino: 0, sueltos: [], turnoDe: null, turnoHasta: 0, gritando: false, tregua: false, corta: false, vuelve: null, escribe: null, rayoSol: null, muro: null, barrera: null, lancero: null, bodeguero: null, proximaFrase: 0, plazaX: PLAZA1, helado: 0, munecos: [], estela: null, estelaG: null }); UI.jefe(null);
     this.add.image(0, 0, 'cielo').setOrigin(0).setScrollFactor(0).setDepth(-10);
     [[-7, 0], [7, 0], [0, -7], [0, 7]].forEach(([x, y]) => this.add.image(x, y, 'cielo').setOrigin(0).setScrollFactor(0).setDepth(-11)); // margen para cuando tiembla la cámara
     this.monte = this.add.image(0, 0, 'castillo').setOrigin(0).setScrollFactor(0).setDepth(-9);
@@ -43,13 +43,15 @@ class Nivel1 extends Phaser.Scene {
     p(Caballero, 83.5, { frase: FRASES.puerta[0], grupo: 1 });
     alto(4, 0, .5, 2); [[3, .55], [6, .5], [8, .6], [19, .5], [12, .45]].forEach(([k, u]) => alto(k, 2, u, 0, true)); // y en los tejados, por si se sube
     // Después de San Pedro los tejados están vigilados: espadas que cierran el paso y ballestas de una casa a otra
-    [[11, .55, Caballero], [23, .6], [24, .5, Caballero], [25, .55], [26, .5, Caballero], [27, .5], [28, .6, Caballero]].forEach(([k, u, K]) => alto(k, 2, u, 0, true, K));
-    p(Caballero, 124, { grupo: 3 }); p(Caballero, 128, { grupo: 3 }); p(Caballero, 143, { grupo: 4 }); alto(18, 0, .5, 4);
+    [[11, .55, Mozo], [23, .6, Arquero], [24, .5, Tuerto], [25, .55, Arquero2], [26, .5, Caballero], [27, .5, Pavesero], [28, .6, Yelmo]].forEach(([k, u, K]) => alto(k, 2, u, 0, true, K));
+    p(Lanza, 122, { grupo: 2.5 }); p(Mozo, 130, { grupo: 3 }); p(Caballero, 134, { grupo: 3 }); p(Tuerto, 143, { grupo: 4 }); alto(18, 0, .5, 4);
     // Entre las dos plazas: de uno en uno y con calma
-    p(Caballero, 213, { grupo: 5 }); alto(24, 0, .5, 6); p(Caballero, 234, { grupo: 7 });
+    p(Bruto, 213, { grupo: 5 }); alto(24, 0, .5, 6); p(Yelmo, 234, { grupo: 7 });
     p(Caballero, 345.5, { grupo: 9, frase: '¡La Puerta del Baño está cerrada!' });
     p(Macero, 283, { grupo: 8, frase: '¡Por aquí no pasa ni el viento!' });
     if (this.cp < 4) this.bodeguero = p(Bodeguero, 318.5);
+    // Entrada del puente: tres soldados, de uno en uno
+    [[392, 10], [395.5, 11], [399, 12]].forEach(([x, grupo]) => p(Caballero, x, { grupo, frase: FRASES.puente[grupo % 2] }));
     this.lancero = p(Lancero, 410);
     if (this.lancero) { const bx = 416 * TAM, by = altura(bx); this.muro = this.physics.add.staticImage(bx, by - 100, 'px').setVisible(false); this.muro.setDisplaySize(6, 220).refreshBody(); this.physics.add.collider(this.cid, this.muro); this.physics.add.collider(this.cid, this.lancero);
       this.add.image(bx + 9, by + 2, 'postebarrera').setOrigin(.5, 1).setDepth(5.5); this.barrera = this.add.image(bx + 9, by - 25, 'barrera').setOrigin(.94, .5).setDepth(5.6); } // barrera del pontazgo: se levanta al vencerlo
@@ -184,7 +186,7 @@ class Nivel1 extends Phaser.Scene {
       const a = 62 * TAM, b = 72.5 * TAM; this.add.image(a - 20, altura(a - 10) - 6, tab('tablasA', 40, 1)).setOrigin(0).setDepth(3.7); this.add.image(b + 20, altura(b + 10) - 6, tab('tablasB', 40, -1)).setOrigin(1, 0).setDepth(3.7); }
   }
   // Un grupo no despierta mientras quede cerca alguien del anterior
-  dormido(e) { return !!e.grupo && this.fijos.some(o => o.grupo && o.grupo < e.grupo && o.active && o.est !== 'muerto' && Math.abs(o.x - this.cid.x) < 180); }
+  dormido(e) { if (!e.grupo || e.despierto) return false; const c = this.cid; if (Math.abs(e.x - c.x) < 78 && Math.abs(e.y - c.y) < 60) { e.despierto = true; return false; } /* con el Cid delante, nadie duerme */ return this.fijos.some(o => o.grupo && o.grupo < e.grupo && o.active && o.est !== 'muerto' && Math.abs(o.x - c.x) < 180 && !(o.terraza && !e.terraza && o.x < c.x - 30)); /* los balcones que ya quedan atrás no cuentan */ }
   // Turnos de ataque: solo golpea uno cada vez
   turno(q, ms) { if (this.turnoDe && this.turnoDe !== q && this.turnoDe.active && this.t < this.turnoHasta) return false; this.turnoDe = q; this.turnoHasta = this.t + ms; return true; }
   // ¿Está tranquilo este sitio? Los vecinos solo hablan o corren si no hay enemigos cerca
@@ -204,7 +206,7 @@ class Nivel1 extends Phaser.Scene {
     if (!this.escena && Ent.tomar('codice') && !this.fin) return this.leer(ok => UI.codice(ok));
     apoya(c); if (!this.fin || this.escena) this.mueve(c); this.agua.forEach(a => a.tilePositionX = this.t * .012); this.aguaFondo.forEach(a => a.tilePositionX = 40 + this.t * .02); this.rio.forEach((r, i) => { r.tilePositionX = this.t * [.02, .05, .075][i]; r.y = RIO + [0, 12, 28][i] + Math.sin(this.t / 320 + i) * 1.5; }); this.fijos = this.fijos.filter(e => e.active);
     this.vecinos = this.vecinos.filter(v => v.active); this.vecinos.forEach(v => v.paso(this, d)); this.toneles = this.toneles.filter(t => t.est !== 'roto'); this.toneles.slice().forEach(t => t.paso(d)); if (this.oleadas) this.oleadas.paso(); this.pedradas(); this.recoge(); this.fijos.forEach(e => { if (e.reac) return e.reacciona(); if (e.est !== 'muerto' && !this.fin) { if (e.anda) apoya(e); if (this.tregua || this.dormido(e) || this.cid.trago != null) { if (e.setVelocityX && e.body) e.setVelocityX(0); e.t0 = this.t; } else { if (e.quejido) { e.setTexture(e.base, 0); } e.paso(); if (e.quejido) { const R = REACCION[e.base]; if (this.t < e.quejido && e.est !== 'muerto') e.setTexture(R.tex, R.golpes[0]); else e.quejido = 0; } } } });
-    this.flechas.getChildren().slice().forEach(f => { const s = this.capa.getTileAtWorldXY(f.x, f.y); if ((s && s.collides) || f.y > (altura(f.x, 0) ?? 9999) || this.t - f.t0 > 2600) return f.destroy(); if (Phaser.Geom.Intersects.RectangleToRectangle(f.getBounds(), c.getCuerpo())) { const r = this.herir(1, f.x - f.body.velocity.x, false, 'flecha'); if (r === 'bloqueo') this.fx.rebote(f.x, f.y, -Math.sign(f.body.velocity.x)); if (r) f.destroy(); } });
+    this.flechas.getChildren().slice().forEach(f => { if (f.arco) { f.setRotation(Math.atan2(f.body.velocity.y, f.body.velocity.x)); const h = altura(f.x, 0); if (h !== null && f.y > h - 3) { const q = this.add.image(f.x, h - 3, 'flecha').setRotation(f.rotation).setDepth(4.5).setOrigin(.8, .5); son('ballesta', f.x, .25); this.tweens.add({ targets: q, alpha: 0, delay: 2600, duration: 700, onComplete: () => q.destroy() }); return f.destroy(); } } const s = this.capa.getTileAtWorldXY(f.x, f.y); if ((s && s.collides) || f.y > (altura(f.x, 0) ?? 9999) || this.t - f.t0 > 2600) return f.destroy(); if (Phaser.Geom.Intersects.RectangleToRectangle(f.getBounds(), c.getCuerpo())) { const r = this.herir(1, f.x - f.body.velocity.x, false, 'flecha'); if (r === 'bloqueo') this.fx.rebote(f.x, f.y, -Math.sign(f.body.velocity.x)); if (r) f.destroy(); } });
     this.corazones.forEach((k, i) => k.setFrame(i < c.vida ? 0 : 1)); this.extras.forEach((k, i) => k.setVisible(i < c.extra)); this.faroles.forEach((h, i) => h.setAlpha(CALMA ? .7 : .62 + .14 * Math.sin(this.t / 260 + i * 1.9))); if (!CALMA) this.rayos.setAlpha(.8 + .2 * Math.sin(this.t / 1700)); if (!CALMA) this.teas.forEach(q => q.setFrame((this.t / 110 + q.f | 0) % 5)); this.alba.setAlpha(1 - Math.min(.6, cam.scrollX / 9000)); { this.amanecer.paso(); { this.alba.setAlpha(this.alba.alpha * this.amanecer.k); this.rayos.setAlpha(this.rayos.alpha * this.amanecer.k); } } Bocadillos.paso(this); c.setAlpha(this.primera && c.luz !== undefined ? c.luz : this.t < c.parpadeo && (this.t / 60 | 0) % 2 ? .35 : 1); this.fx.paso(c); this.sombra(); if (this.escribe) this.escribe(); this.sigueSol(); this.ondea(c); this.regresa(); this.zonas(c); this.munecos.forEach(m => m.paso(d)); this.amb.paso(d); this.saqueo.paso(); this.mueveCampanas(d);
   }
   // Sombra de contacto: asienta a cada personaje en el suelo que pisa
@@ -246,7 +248,7 @@ class Nivel1 extends Phaser.Scene {
     if (c.agacha && !rojo && Math.sign(ox - c.x || c.dir) === c.dir) { c.blq = this.t + 140; c.inv = this.t + 120; son('bloqueo'); vibra(25, .4); this.fx.escudo(c, tipo); return 'bloqueo'; }
     if (c.extra > 0) c.extra--; else c.vida -= n; c.inv = c.parpadeo = this.t + 1700; c.gol = this.t; c.at = -999; this.postura(false); son('dano'); c.setVelocity(ox < c.x ? 110 : -110, -140); this.camaraTiembla(); vibra(90, 1); this.para(70); this.amb.golpe = 1; if (c.vida <= 0) this.muere(); return 'dano'; }
   muere() { this.fin = true; son('caido'); UI.jefe(null); this.corazones.forEach(k => k.setFrame(1)); Bocadillos.limpia(); this.cid.setTint(0x6a4a7a); this.cameras.main.fadeOut(900); this.time.delayedCall(1100, () => { UI.aviso('Mientras alguien lo cante, el Cid se levanta', 2600); this.scene.restart({ cp: this.cp }); }); }
-  dispara(x, y, v, vy = 0) { const f = this.flechas.create(x, y, 'virote'); f.body.setAllowGravity(false); f.setVelocity(v, vy).setDepth(6); if (vy) f.setRotation(Math.atan2(vy, v)); else f.setFlipX(v < 0); f.t0 = this.t; son('ballesta', x); }
+  dispara(x, y, v, vy = 0, arco = 0) { const f = this.flechas.create(x, y, arco ? 'flecha' : 'virote'); f.body.setAllowGravity(!!arco); if (arco) { f.body.setGravityY(arco - 900); f.arco = true; } f.setVelocity(v, vy).setDepth(6); if (vy) f.setRotation(Math.atan2(vy, v)); else f.setFlipX(v < 0); f.t0 = this.t; son('ballesta', x); }
   coge(o) { const n = o.getData('n'); o.destroy(); Partida.frag.push(n); son('verso'); this.chispas(o.x, o.y, 0xf2c14e, 18); UI.verso(n, Partida.frag); if (Partida.frag.length === 1) Guardado.ver('p:cid'); }
   // Lugar nuevo: un indicador sale volando desde (x, y) del mundo hasta el libro de arriba. Una vez por partida
   alCodice(id) { if (Partida.guardados.includes(id)) return; Partida.guardados.push(id); UI.guardado(id); }

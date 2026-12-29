@@ -14,26 +14,29 @@ class Enemigo extends Phaser.Physics.Arcade.Sprite {
   getCuerpo() { const b = this.body; return new Phaser.Geom.Rectangle(b.x, b.y, b.width, b.height); }
 }
 class Ballestero extends Enemigo {
-  constructor(e, x, y) { super(e, x, y, 'ballestero', 3, 14, 34); this.body.setImmovable(true); }
+  constructor(e, x, y, tex = 'ballestero', vida = 3) { super(e, x, y, tex, vida, 14, 34); this.body.setImmovable(true); }
+  suelta(x, y, tiro) { tiro(x, y); } // el virote sale recto
   paso() { const c = this.scene.cid, dx = Math.abs(c.x - this.x), dy = Math.abs(c.y - this.y); this.mira(); if (this.tejado && c.y > this.y + 62) { this.pon('quieto'); this.setFrame(0); return; } // el del tejado solo mira a los tejados
     this.saluda(); if (this.caza && this.x !== (this.puesto ??= this.scene.plazaX + (this.dir > 0 ? 22 : 362))) { const m = this.puesto - this.x; if (Math.abs(m) > 3) { this.x += Math.sign(m) * 1.1; this.t0 = this.scene.t; return; } }
     if (this.est === 'quieto' && dx < (this.caza ? 400 : this.terraza ? 175 : 190) && (this.terraza || this.caza || dy < 44) && this.dt > (this.terraza ? 2400 : 1700) && this.scene.turno(this, 1500)) { this.pon('apunta'); this.setFrame(1); this.avisa(); this.arenga(); }
-    if (this.est === 'apunta' && this.dt > 640) { this.pon('quieto'); this.setFrame(0); const x = this.x + this.dir * 20, y = this.y - 24; if (this.terraza || dy > 30) { const a = Math.atan2(c.y - 15 - y, c.x - x); this.scene.dispara(x, y, Math.cos(a) * 138, Math.sin(a) * 138); } else this.scene.dispara(x, y, this.dir * 150); }
+    if (this.est === 'apunta' && this.dt > 640) { this.pon('quieto'); this.setFrame(this.base === 'ballestero' ? 0 : 2); this.suelta(this.x + this.dir * 20, this.y - 24, (x, y) => { if (this.terraza || dy > 30) { const a = Math.atan2(c.y - 15 - y, c.x - x); this.scene.dispara(x, y, Math.cos(a) * 138, Math.sin(a) * 138); } else this.scene.dispara(x, y, this.dir * 150); }); }
+    if (this.est === 'quieto' && this.base !== 'ballestero' && this.dt > 520) this.setFrame(0);
     if (dx < 18) this.toca(); }
 }
 // Caballero del rey, con las armas de Castilla y León: se acerca, alza la espada (destello blanco) y da un tajo que el escudo para
 class Caballero extends Enemigo {
-  constructor(e, x, y) { super(e, x, y, 'caballero', 4, 14, 34); this.body.setImmovable(true); }
+  constructor(e, x, y, tex = 'caballero', vida = 4) { super(e, x, y, tex, vida, 14, 34); this.body.setImmovable(true); this.T = { vel: 38, cerca: 36, largo: 38, alza: 560, tras: 380, para: .42 }; }
   paso() { const e = this.scene, c = e.cid, dx = Math.abs(c.x - this.x), cerca = Math.abs(c.y - this.y) < 40; this.saluda();
     // En la plaza saben subir escalones y encaramarse a los puestos
-    if (this.caza && this.est === 'quieto') { const b = this.body, suelo = b.blocked.down || b.touching.down; if (!suelo) { this.setVelocityX(this.dir * 62); this.setTexture('soldado', 3); return; } if (this.dt > 500 && ((b.blocked.left && this.dir < 0) || (b.blocked.right && this.dir > 0) || (c.y < this.y - 28 && dx < 64 && dx > 8))) { this.mira(); this.setVelocity(this.dir * 62, c.y < this.y - 44 ? -352 : -270); this.pegado = false; this.t0 = e.t; return; } }
+    if (this.caza && this.est === 'quieto') { const b = this.body, suelo = b.blocked.down || b.touching.down; if (!suelo) { this.setVelocityX(this.dir * 62); if (this.base === 'caballero') this.setTexture('soldado', 3); else this.setTexture(this.base, 1); return; } if (this.dt > 500 && ((b.blocked.left && this.dir < 0) || (b.blocked.right && this.dir > 0) || (c.y < this.y - 28 && dx < 64 && dx > 8))) { this.mira(); this.setVelocity(this.dir * 62, c.y < this.y - 44 ? -352 : -270); this.pegado = false; this.t0 = e.t; return; } }
     switch (this.est) {
       case 'quieto': { const va = this.caza || (dx < 150 && Math.abs(c.y - this.y) < 60); if (va && dx > 6) this.mira();
-        const anda = va && dx > 26 && e.hayPiso(this.x + this.dir * 10, this.y + 4); this.setVelocityX(anda ? this.dir * 38 : 0); if (anda) this.camina(38); else this.pose(4);
-        if (dx < 36 && cerca && this.dt > 700 && e.turno(this, 1500)) { this.pon('alza'); this.setVelocityX(0); this.pose(2); this.avisa(); this.arenga(); } break; }
-      case 'alza': if (this.dt > 560) { this.pon('tajo'); this.pose(3); this.dado = false; son('tajo', this.x); } break;
-      case 'tajo': if (!this.dado && this.dt < 140) { const r = new Phaser.Geom.Rectangle(this.dir > 0 ? this.x : this.x - 38, this.y - 32, 38, 18); if (Phaser.Geom.Intersects.RectangleToRectangle(r, c.getCuerpo())) { this.dado = true; if (e.herir(1, this.x, false) === 'bloqueo') { this.pon('retrocede'); this.pose(2); this.setVelocityX(-this.dir * 80); break; } } }
-        if (this.dt > 380) this.pon('quieto'); break;
+        const anda = va && dx > 26 && e.hayPiso(this.x + this.dir * 10, this.y + 4); const T = this.T; this.setVelocityX(anda ? this.dir * T.vel : 0); if (anda) this.camina(T.vel); else this.pose(4);
+        if (dx < T.cerca && cerca && this.dt > 700 && e.turno(this, 1500)) { this.pon('alza'); this.setVelocityX(0); this.pose(2); this.avisa(T.rojo); this.arenga(); } break; }
+      case 'alza': if (this.dt > this.T.alza) { this.pon('tajo'); this.pose(3); this.dado = false; son(this.T.rojo ? 'tajofuerte' : 'tajo', this.x); if (this.T.salta && e.hayPiso(this.x + this.dir * 30, this.y + 4) && !this.terraza) this.setVelocityX(this.dir * this.T.salta); } break;
+      case 'tajo': if (!this.dado && this.dt < 140) { const L = this.T.largo, r = new Phaser.Geom.Rectangle(this.dir > 0 ? this.x : this.x - L, this.y - 32, L, 18); if (Phaser.Geom.Intersects.RectangleToRectangle(r, c.getCuerpo())) { this.dado = true; if (e.herir(1, this.x, !!this.T.rojo) === 'bloqueo') { this.otra = false; this.pon('retrocede'); this.pose(2); this.setVelocityX(-this.dir * 80); break; } } }
+        if (this.T.salta && this.dt > 150) this.setVelocityX(0); if (this.T.doble && !this.otra && this.dt > 210) { this.otra = true; this.pon('alza'); this.t0 = e.t - this.T.alza + 190; this.pose(2); break; } // el segundo golpe llega enseguida
+        if (this.dt > this.T.tras) { this.otra = false; this.pon('quieto'); } break;
       case 'retrocede': if (this.dt > 160) this.setVelocityX(0); if (this.dt > 750) this.pon('quieto'); break; // bloqueado: queda abierto
     } }
   pose(n) { this.setTexture('caballero', n); }
@@ -70,11 +73,13 @@ class Lancero extends Enemigo {
   constructor(e, x, y) { super(e, x, y, 'lancero', 6, 18, 36); this.body.setImmovable(true); this.setFlipX(true); this.nombre = 'El Lancero del Puente'; }
   paso() { const e = this.scene, c = e.cid, dx = Math.abs(c.x - this.x);
     if (this.est !== 'aturdido' && this.est !== 'pincha') this.mira();
-    if (dx < 170 && Math.abs(c.y - this.y) < 40 && !this.visto) { this.visto = true; Bocadillos.di(e, this, '¡El puente está cerrado! ¡Paga el pontazgo!', 2600, 58); } if (!this.visto) return; UI.jefe(this.nombre, this.vida / this.max);
+    if (dx < 170 && Math.abs(c.y - this.y) < 40 && !this.visto) { this.visto = true; this.reta(); } if (!this.visto) return; this.barra();
     if (this.est === 'quieto') { this.setFrame(0); this.setVelocityX(dx > 46 ? this.dir * 30 : 0); if (dx < 62 && this.dt > 950) { this.pon('carga'); this.setVelocityX(0); this.setFrame(1); this.avisa(); } }
     if (this.est === 'carga' && this.dt > 580) { this.pon('pincha'); this.setFrame(2); this.dado = false; son('tajo', this.x); }
     if (this.est === 'pincha') { if (!this.dado && this.dt < 180) { const r = new Phaser.Geom.Rectangle(this.dir > 0 ? this.x : this.x - 58, this.y - 26, 58, 10); if (Phaser.Geom.Intersects.RectangleToRectangle(r, c.getCuerpo())) { this.dado = true; if (e.herir(1, this.x, false) === 'bloqueo') { this.pon('aturdido'); this.setFrame(3); UI.aviso('¡Bloqueado! Ataca ahora', 1200); } } } if (this.dt > 420) this.pon('quieto'); }
     if (this.est === 'aturdido' && this.dt > 1900) this.pon('quieto'); }
+  reta() { Bocadillos.di(this.scene, this, '¡El puente está cerrado! ¡Paga el pontazgo!', 2600, 58); }
+  barra() { UI.jefe(this.nombre, this.vida / this.max); }
   golpeado(n, fuerte) { if (this.est === 'aturdido') return super.golpeado(n > 1 ? 2 : n, fuerte); son('bloqueo', this.x); this.scene.chispas(this.x + this.dir * 12, this.y - 22, 0xffffff, 5); if (!this.pista) { this.pista = true; UI.aviso('Su guardia es firme. Agáchate, bloquea la lanza y responde', 3600); } return false; }
   morir() { const e = this.scene; UI.jefe(null); Bocadillos.di(e, { x: this.x, y: this.y, active: true }, 'Pasa… Pero en el agua hay algo peor que yo.', 3000, 54); super.morir(); e.abrePaso(); e.time.delayedCall(2600, () => e.hecho('lancero')); }
 }

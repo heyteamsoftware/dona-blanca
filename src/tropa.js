@@ -1,0 +1,51 @@
+// La tropa: cinco soldados de espada, un lancero de calle, dos ballesteros y dos arqueros. Cada uno con su dibujo y su manera de pelear.
+// Cuadros de los de espada: 0 en guardia, 1-3 andar, 4 alza, 5 golpe, 6 para, 7 tocado, 8 sin armas, 9 por los aires, 10 tendido, 11 se levanta
+// Cuadros de los tiradores: 0 quieto, 1 apunta, 2 ha disparado, 3 sin armas, 4 tendido, 5 se levanta
+// vel: paso. cerca: a qué distancia ataca. largo: alcance del golpe. alza: aviso antes de pegar. tras: lo que tarda en reponerse. para: probabilidad de parar un golpe
+const TROPA = {
+  bruto: { vida: 6, vel: 30, cerca: 46, largo: 54, alza: 780, tras: 820, para: .16, rojo: true, alto: 60, paso: 6.5 }, // mandoble: no se bloquea, hay que apartarse
+  mozo: { vida: 3, vel: 64, cerca: 58, largo: 46, alza: 400, tras: 460, para: .22, salta: 210, paso: 7 }, // rápido: se tira a fondo
+  yelmo: { vida: 6, vel: 25, cerca: 36, largo: 40, alza: 640, tras: 520, para: .72, alto: 56, paso: 5 }, // casi siempre se cubre: pide el ataque cargado
+  tuerto: { vida: 4, vel: 44, cerca: 38, largo: 40, alza: 500, tras: 420, para: .36, doble: true, paso: 6 } // dos golpes seguidos
+};
+class Tropa extends Caballero {
+  constructor(e, x, y, tex) { const T = TROPA[tex]; super(e, x, y, tex, T.vida); this.T = T; if (T.alto) this.alto = T.alto; }
+  pose(n) { this.setTexture(this.base, { 2: 4, 3: 5, 4: 0 }[n] ?? n); }
+  camina(v) { const e = this.scene; this.rec = (this.rec || 0) + v * e.d / 1000; const f = (this.rec / this.T.paso | 0) % 4; if (f !== this.fp) { this.fp = f; if (f % 2 === 0) e.fx.pisa(this, .3, 1); } this.setTexture(this.base, [1, 2, 3, 2][f]); }
+}
+class Bruto extends Tropa { constructor(e, x, y) { super(e, x, y, 'bruto'); } }
+class Mozo extends Tropa { constructor(e, x, y) { super(e, x, y, 'mozo'); } }
+class Yelmo extends Tropa { constructor(e, x, y) { super(e, x, y, 'yelmo'); } }
+class Tuerto extends Tropa { constructor(e, x, y) { super(e, x, y, 'tuerto'); } }
+const ESPADAS = [Caballero, Mozo, Tuerto, Caballero, Bruto, Yelmo]; // de aquí saca el azar a los que salen por las puertas
+
+// Lancero de calle: como el del puente, pero uno más de la tropa. Hay que bloquearle la lanza, o romperle la guardia con el ataque cargado
+class Lanza extends Lancero {
+  constructor(e, x, y) { super(e, x, y); this.vida = this.max = 4; }
+  barra() { } reta() { Bocadillos.di(this.scene, this, '¡Atrás, o te ensarto!', 2000, 58); }
+  golpeado(n, fuerte) { if (fuerte && this.est !== 'aturdido' && this.est !== 'muerto') { this.pon('aturdido'); this.setFrame(3); this.scene.fx.choque(this.x + this.dir * 14, this.y - 26, true); } return super.golpeado(n, fuerte); }
+  morir(f) { Enemigo.prototype.morir.call(this, f); }
+}
+
+// Ballestero del pavés: el escudo a la espalda. Dispara recto, dos virotes seguidos
+class Pavesero extends Ballestero {
+  constructor(e, x, y) { super(e, x, y, 'pavesero', 4); }
+  suelta(x, y, tiro) { tiro(x, y); this.scene.time.delayedCall(300, () => { if (this.active && this.est !== 'muerto' && !this.reac) tiro(x, y); }); }
+}
+// Arqueros: la flecha sube y cae en arco sobre donde está el Cid. rafaga: cuántas suelta
+class Arquero extends Ballestero {
+  constructor(e, x, y, tex = 'arquero', rafaga = 1) { super(e, x, y, tex, 3); this.rafaga = rafaga; this.arco = true; }
+  suelta() { const e = this.scene, uno = i => { if (!this.active || this.est === 'muerto' || this.reac) return; const c = e.cid, x = this.x + this.dir * 8, y = this.y - 34, dx = c.x + c.body.velocity.x * .35 + (i ? this.dir * -26 * i : 0) - x, dy = c.y - 14 - y, T = Math.max(.85, Math.min(1.45, Math.abs(dx) / 150)), G = 560; e.dispara(x, y, dx / T, (dy - G * T * T / 2) / T, G); }; for (let i = 0; i < this.rafaga; i++) i ? e.time.delayedCall(i * 260, () => uno(i)) : uno(0); }
+}
+class Arquero2 extends Arquero { constructor(e, x, y) { super(e, x, y, 'arquero2', 2); } }
+
+Object.assign(REACCION, Object.fromEntries(Object.keys(TROPA).map(k => [k, { tex: k, golpes: [7, 7], aire: 9, suelo: 10, sentado: 11, levanta: 11 }])), Object.fromEntries(['pavesero', 'arquero', 'arquero2'].map(k => [k, { tex: k, golpes: [3, 3], aire: 3, suelo: 4, sentado: 5, levanta: 5 }])));
+
+function arteTropa(e) {
+  hoja(e, 'flecha', 22, 7, [p => { p(3, 3, 15, 1, '#a0643a'); p(17, 2, 2, 3, '#c9ced6'); p(19, 3, 2, 1, '#f2f6fa'); p(1, 1, 4, 1, '#d8432e'); p(1, 5, 4, 1, '#d8432e'); p(2, 2, 3, 3, '#ece0cc'); }]);
+  hoja(e, 'mandoblesuelto', 44, 9, [p => { p(13, 3, 28, 2, '#dfe6ee'); p(13, 5, 26, 1, '#8d97a8'); p(41, 4, 2, 1, '#f2f6fa'); p(10, 0, 3, 9, '#d9a441'); p(3, 3, 7, 3, '#6b3d22'); p(1, 2, 3, 5, '#d9a441'); }]);
+  hoja(e, 'alfanjesuelto', 24, 9, [p => { p(8, 3, 6, 2, '#dfe6ee'); p(13, 3, 6, 3, '#dfe6ee'); p(18, 4, 4, 3, '#c9ced6'); p(8, 5, 6, 1, '#8d97a8'); p(6, 1, 2, 6, '#d9a441'); p(1, 3, 5, 2, '#6b3d22'); }]);
+  hoja(e, 'rodelasuelta', 13, 13, [p => { p(3, 1, 7, 11, '#8d97a8'); p(1, 3, 11, 7, '#8d97a8'); p(3, 2, 6, 3, '#c9ced6'); p(5, 5, 3, 3, '#5d6679'); }]);
+  hoja(e, 'dagasuelta', 16, 6, [p => { p(6, 2, 8, 1, '#f2f6fa'); p(6, 3, 7, 1, '#8d97a8'); p(5, 1, 1, 4, '#d9a441'); p(1, 2, 4, 2, '#3b2218'); }]);
+  hoja(e, 'arcosuelto', 40, 8, [p => { for (let x = 1; x < 39; x++) { const u = (x - 20) / 19, y = Math.round(5 - 4 * (1 - u * u)); p(x, y, 1, 2, x > 16 && x < 24 ? '#6b3d22' : '#a0643a'); } p(1, 6, 38, 1, '#d9ccb0'); }]);
+}
