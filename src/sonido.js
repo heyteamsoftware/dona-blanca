@@ -77,9 +77,10 @@ const SONIDOS = {
   laud: (S, o, t) => S.laud(o, t, 220, .12, .5),
   cancion: (S, o, t) => [[0, 293.7], [.22, 349.2], [.44, 440], [.66, 392], [.88, 349.2], [1.1, 329.6], [1.32, 293.7], [1.32, 146.8]].forEach(([d, f]) => S.laud(o, t + d, f, .12, 1)) // frase breve, de aire antiguo, para el cierre
 };
+const escenaViva = () => juego.scene.getScene(Partida.escena || 'nivel1'); // la fase que se está jugando
 function son(tipo, x, v = 1) {
   try { if (Sonido.modo === 2) return; if (!Sonido.ctx) Sonido.arranca(); const S = Sonido, c = S.ctx; if (c.state === 'suspended') c.resume(); const t = c.currentTime + .005; if (t - (S.ultimo[tipo] ?? -9) < .035) return; if ((tipo === 'grito' || tipo === 'arenga') && S.vozViva && S.vozViva.muerte && t < S.vozViva.fin - .35) return;
-    let pan = 0; if (x !== undefined) { const e = juego.scene.getScene('nivel1'), d = (x - e.cameras.main.scrollX - 192) / 192; if (Math.abs(d) > 1.7) return; pan = Math.max(-.7, Math.min(.7, d * .6)); v *= 1 - Math.max(0, Math.abs(d) - .35) * .6; }
+    let pan = 0; if (x !== undefined) { const e = escenaViva(), d = (x - e.cameras.main.scrollX - 192) / 192; if (Math.abs(d) > 1.7) return; pan = Math.max(-.7, Math.min(.7, d * .6)); v *= 1 - Math.max(0, Math.abs(d) - .35) * .6; }
     S.ultimo[tipo] = t; const o = c.createGain(), p = c.createStereoPanner(); o.gain.value = v; p.pan.value = pan; o.connect(p); p.connect(S.sale); p.connect(S.eco); setTimeout(() => { o.disconnect(); p.disconnect(); }, 3200);
     // Una sola voz a la vez: el grito nuevo apaga el anterior, y nada tapa al de muerte
     if (tipo === 'grito' || tipo === 'gritomuerte' || tipo === 'arenga') { const a = S.vozViva; if (a && t < a.fin) { a.o.gain.cancelScheduledValues(t); a.o.gain.setValueAtTime(a.v, t); a.o.gain.linearRampToValueAtTime(0, t + .05); } S.vozViva = { o, v, fin: t + (tipo === 'grito' ? .4 : tipo === 'arenga' ? .85 : 1.2), muerte: tipo === 'gritomuerte' }; p.disconnect(S.eco); }

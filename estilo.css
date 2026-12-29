@@ -279,3 +279,23 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .opciones button:focus-visible,.mando .opciones .elegido{outline:.35cqw solid #fff3c0;outline-offset:-.1cqw}
 .opciones .autores{display:grid;grid-template-columns:1fr 1fr;gap:.6cqw 1.8cqw;align-content:start}.opciones .autores p{margin:.4cqw .4cqw;font-size:1.6cqw}
 .tactil .opciones .verso{font-size:1.85cqw;padding:.65cqw .6cqw}.tactil .opciones .verso span{font-size:1.75cqw}.tactil .opciones .autor,.tactil .opciones h4{font-size:1.6cqw}
+
+/* Fases 2 a 5: pie de las cinemáticas, nombre del lugar, carga y aviso de beta */
+.pieCine { position: absolute; left: 8%; right: 8%; bottom: 5%; z-index: 9; padding: .5em 1em; background: rgba(12, 6, 10, .82); border-top: 1px solid #c9a24a; border-bottom: 1px solid #c9a24a; color: #f6e8c8; font-size: 2.05cqw; line-height: 1.3; text-align: center; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.pieCine.ver { opacity: 1; }
+.rotuloFase { position: absolute; left: 0; right: 0; top: 24%; z-index: 7; text-align: center; color: #f6e8c8; text-shadow: 0 2px 0 #1a0a0e, 0 0 12px #1a0a0e; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.rotuloFase.ver { opacity: 1; }
+.rotuloFase b { display: block; font-size: 4.68cqw; font-weight: normal; }
+.rotuloFase span { font-size: 2.15cqw; color: #e0c080; }
+#cargafase { position: absolute; inset: 0; z-index: 30; display: grid; place-content: center; justify-items: center; gap: 1em; background: #0b0509; color: #f6e8c8; font-size: 2cqw; }
+#cargafase i { width: 2.4em; height: 2.4em; border: 3px solid #5b2417; border-top-color: #e0b04a; border-radius: 50%; animation: giraFase 1s linear infinite; }
+@keyframes giraFase { to { transform: rotate(1turn); } }
+.rumbo.beta small { display: block; max-width: 34em; margin: .4em auto 1em; line-height: 1.4; }
+.rumbo .dos { display: flex; gap: 1em; justify-content: center; }
+.niveles b em { font-style: normal; font-size: .72em; padding: 0 .4em; background: #8a3d26; color: #fff6de; border-radius: .3em; }
+.niveles .puntos { flex-wrap: wrap; }
+.niveles .rej { grid-template-columns: repeat(5, 1fr); }
+.niveles .rej b { font-size: 1.75cqw; }
+.niveles .puntos { gap: .8cqw; }
+.niveles .puntos .b { font-size: 1.55cqw; padding: .5cqw 1.1cqw; }
+.rumbo.beta small { text-align: center; }

@@ -5,7 +5,7 @@ const REACCION = {
   macero: { tex: 'macerogolpes', golpes: [0], aire: 1, suelo: 2, voz: .74 }, lancero: { tex: 'lancerogolpes', golpes: [0], aire: 1, suelo: 2, voz: .84 },
   alcaide: { tex: 'alcaidecaido', suelo: 0, al: true, voz: .92 }, bodeguero: { tex: 'bodeguerocaido', suelo: 0, al: true, voz: .78 }
 };
-const vibra = (ms, f = .5) => { try { if (TACTIL && navigator.vibrate) navigator.vibrate(ms); if (Mando.usa) { const m = navigator.getGamepads()[Mando.usa.index]; if (m && m.vibrationActuator) m.vibrationActuator.playEffect('dual-rumble', { duration: ms * 1.6, strongMagnitude: f, weakMagnitude: Math.min(1, f + .2) }).catch(() => { }); } } catch { } };
+const vibra = (ms, f = .5) => { try { if (escenaViva()?.ajeno) return; /* pelean otros entre ellos */ if (TACTIL && navigator.vibrate) navigator.vibrate(ms); if (Mando.usa) { const m = navigator.getGamepads()[Mando.usa.index]; if (m && m.vibrationActuator) m.vibrationActuator.playEffect('dual-rumble', { duration: ms * 1.6, strongMagnitude: f, weakMagnitude: Math.min(1, f + .2) }).catch(() => { }); } } catch { } };
 Object.assign(Enemigo.prototype, {
   get_r() { return REACCION[this.base]; },
   gira() { this.setFlipX(this.dir < 0); },

@@ -9,7 +9,7 @@ Object.assign(UI, {
   // ¿Hay alguien hablando arriba, donde va la tira? Entonces la tira espera a que acabe
   arribaHablan() { const m = $('#marco').getBoundingClientRect(), y = m.top + m.height * .13; return [...document.querySelectorAll('#bocadillos .bocadillo')].some(b => { const r = b.getBoundingClientRect(); return r.height && r.top < y && r.right > m.left + m.width * .2 && r.left < m.left + m.width * .82; }); },
   sigueTira() { const q = this.colaTira[0], t = $('#tira'); if (!q) { this.verTira = null; return; } if (this.arribaHablan()) { this.verTira = setTimeout(() => this.sigueTira(), 200); return; }
-    this.colaTira.shift(); const e = juego.scene.getScene('nivel1'), extra = e && e.cid && e.cid.extra; if (q.ruido) son(q.ruido); q.ruido = null;
+    this.colaTira.shift(); const e = escenaViva(), extra = e && e.cid && e.cid.extra; if (q.ruido) son(q.ruido); q.ruido = null;
     t.innerHTML = `<div class="${q.clase}">${q.html}</div>`; t.classList.toggle('lado', !!extra); const d = t.firstChild; let k = 1; while (d.scrollWidth > t.clientWidth + 1 && k > .6) { k -= .04; d.style.fontSize = `calc(var(--letra) * ${k})`; } // si la letra del móvil es más ancha, encoge hasta caber
     t.offsetWidth; t.classList.add('ver'); let visto = 0; const mira = () => { visto += 100; const tapa = this.arribaHablan(); if (visto < q.ms && !tapa) { this.verTira = setTimeout(mira, 100); return; }
       if (tapa && visto < q.ms * .6) this.colaTira.unshift(q); t.classList.remove('ver'); this.verTira = setTimeout(() => this.sigueTira(), 320); }; this.verTira = setTimeout(mira, 100); }, // si le hablan encima antes de poder leerla, vuelve a salir después

@@ -101,10 +101,10 @@ const NIVELES = [
     prologo: { voz: 'voz_prologo', frases: [0, 3.35, 6.95, 11.05, 15.95, 21.55], fin: 27.2, texto: ['Molina, año de 1286. Doña Blanca, señora de la villa, ha desaparecido. Desde anoche, soldados con las armas del rey guardan las calles. Un viejo cantar despierta a un caballero: Rodrigo Díaz, el Cid.',
         'El sacerdote de Molina sabe cómo entrar al castillo, y lo tienen retenido en San Francisco. Pero para llegar hay que cruzar el puente del río Gallo, y hay una criatura que lo custodia…'],
       ruta: [[694, 262], [660, 256], [606, 250], [540, 258], [470, 262], [392, 264], [310, 262], [240, 258], [176, 240], [96, 233], [14, 246]], salida: 'Estás aquí', peligro: [90, 233, 'Puente Viejo'], meta: 'San Francisco' } },
-  { titulo: 'La Morería', sub: 'Empieza en San Francisco', dibujo: 'convento' },
-  { titulo: 'El Cinto y las campanas', sub: 'La muralla de la villa' },
-  { titulo: 'El Prao de los Judíos', sub: 'Al pie del castillo' },
-  { titulo: 'La Puerta de la Traición', sub: 'La entrada secreta' },
-  { titulo: 'La Torre de Doña Blanca', sub: 'La prisión' },
-  { titulo: 'La Torre de Aragón', sub: 'El final del Cantar' }
+  { titulo: 'La Morería', sub: 'San Francisco, las criptas y la Morería', dibujo: 'convento', listo: true, beta: true, entrada: 'convento' },
+  { titulo: 'La muralla', sub: 'Castilla contra Aragón', dibujo: 'muralla', listo: true, beta: true, entrada: 'muralla' },
+  { titulo: 'La Torre de Aragón', sub: 'La subida', dibujo: 'torre', listo: true, beta: true, entrada: 'torre' },
+  { titulo: 'El rescate', sub: 'Tras el rey Sancho', dibujo: 'rescate', listo: true, beta: true, entrada: 'persecucion' }
 ];
+// Puntos de entrada para probar cada parte sin jugar lo anterior: [rótulo, nivel, punto de control, escena]
+const ATAJOS = [['Principio', 0, 0], ['Basilisco', 0, 5], ['Iglesia', 1, 0, 'iglesia'], ['Criptas', 1, 0, 'cripta'], ['Morería', 1, 0, 'moreria'], ['Batalla', 2, 1, 'muralla'], ['Rey Sancho', 3, 0, 'alcoba'], ['Duelo final', 4, 0, 'duelo']];

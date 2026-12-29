@@ -10,13 +10,15 @@ const TERRENO = [
 ];
 const UNIDOS = [[0, 0], [0, 1], [1, 1], [1, 1]]; // extremos que no son orilla, porque siguen en el puente o en el borde del mundo
 const CALLE = [74, 364]; // tramo empedrado, en casillas
-const enCalle = px => px > CALLE[0] * 16 && px < CALLE[1] * 16;
+let MUNDO = null; // mapa de la fase en curso (fases.js). Sin él, manda el terreno del nivel 1
+const enCalle = px => MUNDO ? !!MUNDO.calle : px > CALLE[0] * 16 && px < CALLE[1] * 16;
 // Lomo del Puente Viejo: sube hasta el centro y baja; el último tercio es llano para el duelo con el basilisco
 const LOMO = [[390, 15.9], [397, 15.2], [404, 14.5], [410, 14.2], [416, 14.5], [423, 14.9], [428, 15], [454, 15]];
 const RIO = 288; // altura del río crecido bajo el puente
-const enPuente = px => px >= LOMO[0][0] * 16 - 5 && px <= LOMO[7][0] * 16;
+const enPuente = px => !MUNDO && px >= LOMO[0][0] * 16 - 5 && px <= LOMO[7][0] * 16;
 // Altura del suelo en píxeles, o null si ahí no hay terreno
 function altura(px, margen = 5) {
+  if (MUNDO) return MUNDO.altura(px, margen);
   for (let n = 0; n <= TERRENO.length; n++) { const s = TERRENO[n] || LOMO, a = s[0][0] * 16, b = s[s.length - 1][0] * 16; if (px < a - margen || px > b + margen) continue;
     const x = Math.max(a, Math.min(b, px)) / 16; let i = 0; while (i < s.length - 2 && x > s[i + 1][0]) i++;
     const [x0, y0] = s[i], [x1, y1] = s[i + 1], k = (x - x0) / (x1 - x0), u = (1 - Math.cos(Math.PI * k)) / 2, y = (y0 + (y1 - y0) * u) * 16;
@@ -27,6 +29,7 @@ function altura(px, margen = 5) {
 }
 // Posa un personaje sobre la curva. pegado = iba andando, así que baja las cuestas sin saltitos
 function apoya(o) {
+  if (MUNDO) { MUNDO.ref = o.y; if (o.baja && o.scene && o.scene.t < o.baja) { o.enCurva = o.pegado = false; return; } MUNDO.fino = o.body.velocity.y >= 0 && !o.pegado ? 9 : 22; }
   const h = altura(o.x), v = o.body.velocity.y; o.enCurva = false;
   if (h !== null && v >= 0) { const d = o.y - h - 1; if (d <= 22 && d >= (o.pegado ? -9 : 0)) { o.y = h + 1; o.setVelocityY(0); o.body.blocked.down = true; o.enCurva = true; } }
   o.pegado = o.enCurva;
