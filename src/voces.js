@@ -1,33 +1,40 @@
-// Voces de los enemigos. Se cruzan dos barajas: GRITOS (qué dice al morir) y GARGANTAS (quién lo dice).
-// Queja: sílabas [consonante, vocal inicial, vocal final, tono al empezar, en la cima y al acabar (1 = tono propio), segundos, final]
-// Consonante: g golpe de garganta, h aire, f soplido, m boca cerrada, k seca, r rasposa. Final: f se queda sin aire, x carraspeo, n boca que se cierra, '' limpio
-const GRITOS = [ // los veinte gritos de muerte. Los soldados no se quejan al recibir golpes: ahí solo suena el metal contra el cuerpo
-  ['h', 'a', 'o', 1.4, 2, .42, .95, 'x'], [['g', 'a', 'a', 1.3, 1.6, 1.2, .2, ''], ['r', 'o', 'u', .8, .85, .4, .7, 'x']], ['', 'a', 'a', 1.6, 2.1, .6, 1.1, 'f'], [['', 'u', 'u', 1, 1.1, .8, .2, 'f'], ['h', 'a', 'u', .9, .95, .38, .8, 'f']], ['', 'o', 'u', 1.2, 1.7, .4, 1, 'n'], [['k', 'a', 'a', 1.5, 1.7, 1.3, .12, ''], ['m', 'a', 'e', 1.1, 1.4, .45, .85, 'x']], ['', 'i', 'a', 1.7, 2.2, .7, .9, 'x'], [['g', 'e', 'a', 1.2, 1.5, .9, .35, ''], ['h', 'u', 'u', .7, .72, .4, .55, 'f']], ['r', 'a', 'u', 1, 1.35, .35, 1.15, 'x'], [['', 'a', 'i', 1.4, 1.8, 1.3, .32, ''], ['', 'o', 'u', .8, .9, .4, .6, 'n']],
-  ['', 'e', 'a', 1.5, 1.9, .5, 1.05, 'f'], ['k', 'a', 'u', 1.8, 2.3, .5, .7, 'x'], [['h', 'o', 'o', 1.1, 1.3, 1, .22, ''], ['', 'a', 'o', 1.3, 1.6, .4, .9, 'f']], ['m', 'a', 'a', .8, 1.5, .45, 1.2, 'n'], [['g', 'a', 'a', 1.6, 1.8, 1.4, .1, ''], ['g', 'a', 'a', 1.4, 1.6, 1.2, .1, ''], ['r', 'a', 'o', 1.1, 1.2, .36, .9, 'x']], ['', 'i', 'i', 1.9, 2.4, 1, .75, 'f'], [['f', 'u', 'u', .9, .95, .8, .25, 'f'], ['r', 'o', 'a', .7, .8, .35, .75, 'x']], ['h', 'e', 'u', 1.3, 1.75, .4, 1.1, 'n'], [['', 'o', 'a', 1.2, 1.9, 1.3, .4, ''], ['h', 'a', 'a', .9, 1, .4, .65, 'f']], ['r', 'e', 'o', 1.2, 1.4, .33, 1.3, 'x']
+// Muertes de los enemigos, al estilo de las recreativas: graves, cortas y a escalones, como el pixel art. Nada de voces realistas (a petición del autor).
+// Se cruzan dos barajas: GRITOS (qué dibujo hace el tono) y GARGANTAS (a qué altura suena según quién muere).
+// Cada una: [dibujo, altura al empezar y al acabar (1 = tono propio), fotogramas de 1/60 s, grano de 0 a 1]
+// Dibujos: cae (resbala), brinca (sube y cae), sierra (tres caídas seguidas), trino (alterna dos notas), escalera (peldaños)
+const GRITOS = [
+  ['cae', 3, .5, 20, .3], ['trino', 2.4, .6, 24, .1], ['sierra', 2.6, .6, 27, .2], ['brinca', 1.6, .45, 22, .25], ['escalera', 3, .5, 24, .1],
+  ['cae', 2, .4, 15, .6], ['sierra', 3.2, .8, 21, .1], ['trino', 3, .5, 18, .3], ['brinca', 2.2, .5, 27, .1], ['escalera', 2.2, .4, 18, .4],
+  ['cae', 3.6, .7, 26, .1], ['trino', 1.8, .4, 28, .4], ['sierra', 2, .4, 24, .5], ['brinca', 2.6, .6, 18, .4], ['escalera', 3.4, .7, 30, .15],
+  ['cae', 2.5, .35, 30, .2], ['trino', 3.4, .8, 21, .15], ['sierra', 2.8, .5, 18, .35], ['brinca', 1.4, .35, 26, .5], ['escalera', 2.6, .5, 21, .25]
 ];
-// tono en hercios; boca: tamaño de la garganta (menor = más grande y grave); raspa, aire y tembleque de 0 a 1; yelmo: suena dentro de hierro
+// tono en hercios; onda: anchura del pulso (.5 hueca, .125 nasal); largo: cuánto dura; yelmo: suena más apagado
 const GARGANTAS = {
-  tropa: [{ tono: 132, boca: .95, raspa: .25, aire: .2, tiembla: 0 }, { tono: 178, boca: 1.1, raspa: .1, aire: .25, tiembla: .1 }, { tono: 108, boca: .88, raspa: .55, aire: .2, tiembla: 0 }, { tono: 156, boca: 1, raspa: .7, aire: .35, tiembla: 0 }, { tono: 208, boca: 1.17, raspa: .05, aire: .15, tiembla: .25 }, { tono: 122, boca: 1.05, raspa: .15, aire: .6, tiembla: 0 }, { tono: 145, boca: .92, raspa: .4, aire: .1, tiembla: .5 }, { tono: 190, boca: 1.02, raspa: .5, aire: .3, tiembla: 0 }, { tono: 98, boca: .93, raspa: .3, aire: .35, tiembla: .15 }, { tono: 168, boca: 1.14, raspa: .35, aire: .5, tiembla: .1 }, { tono: 138, boca: 1.08, raspa: .85, aire: .2, tiembla: 0 }, { tono: 224, boca: 1.08, raspa: .3, aire: .3, tiembla: .4 }],
-  macero: [{ tono: 74, boca: .76, raspa: .75, aire: .3, tiembla: 0, yelmo: true }], lancero: [{ tono: 104, boca: .86, raspa: .45, aire: .2, tiembla: 0, yelmo: true }],
-  alcaide: [{ tono: 150, boca: .98, raspa: .6, aire: .45, tiembla: .75 }], bodeguero: [{ tono: 88, boca: .8, raspa: .4, aire: .45, tiembla: .1 }]
+  tropa: [[132, .5], [165, .25], [110, .25], [147, .125], [185, .5], [123, .125], [139, .25], [175, .125], [104, .5], [156, .5]].map(([tono, onda]) => ({ tono, onda, largo: 1 })),
+  macero: [{ tono: 70, onda: .25, largo: 1.4, yelmo: true }], lancero: [{ tono: 92, onda: .25, largo: 1.2, yelmo: true }],
+  alcaide: [{ tono: 150, onda: .125, largo: 1.9 }], bodeguero: [{ tono: 78, onda: .5, largo: 1.9 }]
 };
-const VOCAL = { a: [760, 1220, 2550, 3500], e: [510, 1850, 2550, 3500], i: [300, 2250, 2980, 3650], o: [520, 880, 2450, 3300], u: [330, 760, 2300, 3250] };
-function quejido(S, o, t, sil, G, v) { const c = S.ctx, sale = c.createGain(), w = S.roto(sale, 2.2); sale.gain.value = v; if (G.yelmo) { const y = c.createBiquadFilter(), z = c.createBiquadFilter(); y.type = 'peaking'; y.frequency.value = 480; y.gain.value = 9; y.Q.value = 3; z.type = 'lowpass'; z.frequency.value = 1900; sale.connect(y).connect(z).connect(o); } else sale.connect(o);
-  const az = r => 1 + (Math.random() - .5) * r, base = G.tono * az(.14), prisa = az(.26); let q = t;
-  (Array.isArray(sil[0]) ? sil : [sil]).forEach(([con, v0, v1, f0, f1, f2, d, fin]) => { d *= prisa; const k = az(.1), s = c.createOscillator(), s2 = c.createOscillator(), n = c.createBufferSource(), ng = c.createGain(), env = c.createGain(), cima = d * (.18 + Math.random() * .2), pon = (p, m) => { p.setValueAtTime(base * f0 * k * m, q); p.linearRampToValueAtTime(base * f1 * k * m, q + cima); p.exponentialRampToValueAtTime(base * f2 * k * m, q + d); };
-    s.type = 'sawtooth'; s2.type = 'square'; pon(s.frequency, 1); pon(s2.frequency, .5); const s2g = c.createGain(); s2g.gain.value = G.raspa * .55; n.buffer = S.ruido; n.loop = true; ng.gain.value = .06 + G.aire * .3; n.connect(ng); s2.connect(s2g);
-    const l = c.createOscillator(), lg = c.createGain(); l.type = 'triangle'; l.frequency.value = con === 'r' ? 27 : 44 + Math.random() * 40; lg.gain.value = base * (.02 + G.raspa * .13 + (con === 'r' ? .1 : 0)); l.connect(lg).connect(s.frequency); const tr = c.createOscillator(), tg = c.createGain(); tr.frequency.value = 8.5; tg.gain.value = base * .07 * G.tiembla; tr.connect(tg).connect(s.frequency); // la raspadura y el temblor de la voz
-    VOCAL[v0].forEach((f, i) => { const b = c.createBiquadFilter(), g = c.createGain(), g1 = VOCAL[v1][i]; b.type = 'bandpass'; b.Q.value = [4.5, 7, 9, 9][i]; const abre = con === 'm' ? .55 : 1; b.frequency.setValueAtTime(f * G.boca * (i ? 1 : abre), q); if (con === 'm') b.frequency.linearRampToValueAtTime(f * G.boca, q + d * .35); b.frequency.linearRampToValueAtTime(g1 * G.boca * (fin === 'n' && !i ? .6 : 1), q + d * .85); g.gain.value = [1, .7, .34, .16][i] * 2.6 * (con === 'm' && i ? .5 : 1); s.connect(b); s2g.connect(b); ng.connect(b); b.connect(g).connect(env); });
-    env.connect(w); const sube = con === 'g' || con === 'k' ? .007 : con === 'h' || con === 'f' ? .05 : con === 'm' ? .04 : .02; env.gain.setValueAtTime(.0001, q); env.gain.linearRampToValueAtTime(1, q + sube); env.gain.setValueAtTime(1, q + d * .5); env.gain.exponentialRampToValueAtTime(fin === 'x' ? .12 : .001, q + d); env.gain.linearRampToValueAtTime(0, q + d + .04); [s, s2, n, l, tr].forEach(x => { x.start(q); x.stop(q + d + .06); });
-    if (con === 'g') S.soplo(sale, q, { v: .3, f: 1300, q: 1.2, d: .018 }); if (con === 'k') S.soplo(sale, q, { v: .34, f: 2100, q: 1, a: .001, d: .014 }); if (con === 'h') S.soplo(sale, q, { v: .16, f: 1200 * G.boca, q: .7, a: .02, d: .05 }); if (con === 'f') S.soplo(sale, q, { v: .16, f: 3600, q: .5, a: .015, d: .05 });
-    if (fin === 'f') S.soplo(sale, q + d * .7, { v: .2 + G.aire * .12, f: 2500, f2: 900, q: .5, a: .03, d: .1 }); if (fin === 'x') for (let i = 0; i < 4; i++) S.soplo(sale, q + d * .8 + i * .028, { v: .17, f: 520 * G.boca + Math.random() * 260, q: 1.6, a: .004, d: .02 });
-    q += d + .02 + Math.random() * .025; }); return q - t; }
+const DIBUJOS = {
+  cae: k => k, brinca: k => k < .25 ? .35 - k * 1.4 : (k - .25) / .75, sierra: k => (k * 3 % 1) * .6 + k * .4,
+  trino: (k, i) => k * .75 + (i >> 1) % 2 * .25, escalera: k => Math.floor(k * 6) / 5
+};
+function muerteRetro(S, o, t, [dibujo, f0, f1, n, grano], G, v) { const c = S.ctx, F = 1 / 60, sale = c.createGain(), b = c.createBiquadFilter(); n = Math.round(n * G.largo); const fin = t + n * F;
+  b.type = 'lowpass'; b.frequency.value = G.yelmo ? 1300 : 2400; b.Q.value = .5; sale.gain.value = v; sale.connect(b).connect(o);
+  if (!S.pulsos) { S.pulsos = {}; [.5, .25, .125].forEach(a => { const N = 24, re = new Float32Array(N), im = new Float32Array(N); for (let i = 1; i < N; i++) re[i] = 2 * Math.sin(Math.PI * i * a) / (Math.PI * i); S.pulsos[a] = c.createPeriodicWave(re, im); });
+    const N = c.sampleRate, z = S.grano = c.createBuffer(1, N, N), d = z.getChannelData(0), paso = Math.round(N / 5500); let q = 1, x = 0; for (let i = 0; i < N; i++) { if (i % paso === 0) { q = (q * 16807) % 2147483647; x = q & 64 ? .7 : -.7; } d[i] = x; } } // ruido de consola: escalones gruesos
+  const s = c.createOscillator(), h = c.createOscillator(), r = c.createBufferSource(), e = c.createGain(), hg = c.createGain(), rg = c.createGain(), az = .94 + Math.random() * .12;
+  s.setPeriodicWave(S.pulsos[G.onda]); h.type = 'triangle'; hg.gain.value = .8; r.buffer = S.grano; r.loop = true;
+  for (let i = 0; i < n; i++) { const k = i / (n - 1), f = G.tono * az * f0 * (f1 / f0) ** DIBUJOS[dibujo](k, i), q = t + i * F, vol = Math.round((k < .35 ? 1 : 1 - (k - .35) / .65) * 12) / 12; // el tono y el volumen cambian a saltos, una vez por fotograma
+    s.frequency.setValueAtTime(f, q); h.frequency.setValueAtTime(f / 2, q); r.playbackRate.setValueAtTime(1.3 - k * .9, q); e.gain.setTargetAtTime(vol, q, .0015); rg.gain.setTargetAtTime((i < 3 ? .7 : grano) * vol, q, .0015); }
+  s.connect(e); h.connect(hg).connect(e); r.connect(rg).connect(sale); e.connect(sale); e.gain.setTargetAtTime(0, fin, .003); rg.gain.setTargetAtTime(0, fin, .003); e.gain.value = rg.gain.value = 0;
+  [s, h, r].forEach(x => { x.start(t); x.stop(fin + .03); });
+  S.tono(o, fin - .02, { v: v * .9, f: 120, f2: 42, d: .09, tipo: 'triangle' }); } // y el cuerpo da en el suelo
 const Voces = { bolsa: {}, recientes: [],
   // Baraja: no vuelve una carta hasta que salen todas las de su montón
   saca(nombre, n) { let b = this.bolsa[nombre]; if (!b || !b.length) { b = this.bolsa[nombre] = [...Array(n).keys()].sort(() => Math.random() - .5); if (n > 1 && b[n - 1] === this[nombre + '_']) b.reverse(); } return this[nombre + '_'] = b.pop(); },
   garganta(e) { if (e.garganta) return e.garganta; const l = GARGANTAS[e.base] || GARGANTAS.tropa; return e.garganta = l[l.length > 1 ? this.saca('garganta', l.length) : 0]; } }; // dos soldados seguidos nunca tienen la misma voz
 Enemigo.prototype.grita = function (muerte) { if (!muerte) return; Sonido.queja_ = [GRITOS[Voces.saca('muerte', GRITOS.length)], Voces.garganta(this)]; son('gritomuerte', this.x); };
-SONIDOS.gritomuerte = (S, o, t) => quejido(S, o, t, ...S.queja_, .12);
+SONIDOS.gritomuerte = (S, o, t) => muerteRetro(S, o, t, ...S.queja_, .075);
 // Metal contra cuerpo: golpe sordo en la carne, crujido de cota y campanazo corto del hierro. Seis variantes que no se repiten seguidas
 const HIERROS = [[610, .13, 1], [840, .1, .85], [470, .18, 1.1], [1040, .08, .8], [720, .15, 1.15], [540, .11, .95]];
 SONIDOS.golpe = (S, o, t) => { const [f, d, k] = HIERROS[Voces.saca('hierro', HIERROS.length)], a = .94 + Math.random() * .12; S.tono(o, t, { v: .36, f: 165 * k * a, f2: 48, d: .13 }); S.soplo(o, t, { v: .22, f: 820 * k * a, f2: 300, q: .7, d: .08 }); S.soplo(o, t, { v: .13, f: 4200 * a, q: .8, a: .001, d: .012 }); S.hierro(o, t + .002, .085, f * a, d); S.malla(o, t + .012, .05); };
