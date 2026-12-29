@@ -31,12 +31,12 @@ class ReySancho extends Enemigo {
       case 'barrido': if (!this.dado && this.dt < 150) { const r = this.golpea(96, 40, false); if (r === 'bloqueo') { this.pon('aturdido'); this.cuadro(8); break; } } if (this.dt > 520 * f) this.fin(650 * f); break;
       case 'carga': this.setVelocityX(this.dir * 205); this.setAngle(this.dir * 9).setScale(1, .9);
         // Se le pasa por encima: el golpe va bajo, y si el Cid le cae en los hombros, rebota
-        if (this.base === 'sancho' && dx < 26 && c.y < this.y - 30 && c.body.velocity.y > -60 && !this.pisado) { this.pisado = true; c.setVelocityY(-235); son('choque', this.x); e.fx.polvo(c.x, c.y, 6); } this.cuadro([1, 2, 3, 2][(e.t / 75 | 0) % 4]); if (Math.random() < .5) e.fx.polvo(this.x - this.dir * 16, this.y, 2); if (!this.dado && this.golpea(30, 28, true)) { } if (!e.dentroArena(this.x + this.dir * 26) || this.dt > 1500) { this.setVelocityX(0); e.camaraTiembla(); son('maza', this.x); this.pon('rendido'); this.cuadro(7); } break;
+        if (this.base !== 'bruto' && dx < 26 && c.y < this.y - 30 && c.body.velocity.y > -60 && !this.pisado) { this.pisado = true; c.setVelocityY(-235); son('choque', this.x); e.fx.polvo(c.x, c.y, 6); } this.cuadro([1, 2, 3, 2][(e.t / 75 | 0) % 4]); if (Math.random() < .5) e.fx.polvo(this.x - this.dir * 16, this.y, 2); if (!this.dado && this.golpea(30, 28, true)) { } if (!e.dentroArena(this.x + this.dir * 26) || this.dt > 1500) { this.setVelocityX(0); e.camaraTiembla(); son('maza', this.x); this.pon('rendido'); this.cuadro(7); } break;
       case 'salto': { const suelo = this.body.blocked.down || this.enCurva; this.cuadro(4); if (this.dt > 250 && suelo) { this.setVelocityX(0); this.pon('mandoble'); this.dado = false; this.cuadro(5); son('maza', this.x); e.camaraTiembla(); e.fx.polvo(this.x, this.y, 16); this.onda(1); this.onda(-1); } break; }
       case 'aturdido': this.setVelocityX(0); this.cuadro(8); if (this.dt > 900) this.fin(500); break;
       case 'rendido': this.setVelocityX(0); this.cuadro(7); if (this.dt > 1500 * f) this.fin(500); break;
     } }
-  pon(n) { super.pon(n); if (n !== 'carga') { this.pisado = false; if (this.base === 'sancho') this.setAngle(0).setScale(1); } }
+  pon(n) { super.pon(n); if (n !== 'carga') { this.pisado = false; if (this.base !== 'bruto') this.setAngle(0).setScale(1); } }
   fin(ms) { this.pon('quieto'); this.sig = this.scene.t + ms; }
   golpea(L, alto, rojo) { const e = this.scene, r = new Phaser.Geom.Rectangle(this.dir > 0 ? this.x : this.x - L, this.y - alto, L, alto - 4); if (!Phaser.Geom.Intersects.RectangleToRectangle(r, e.cid.getCuerpo())) return null; this.dado = true; return e.herir(1, this.x, rojo); }
   golpeado(n, fuerte) { const e = this.scene, c = e.cid; if (this.rematable) { this.rematable = false; e.forcejeo(this); return false; } if (this.est === 'muerto' || this.apoyado) return false; const abierto = this.est === 'rendido' || this.est === 'aturdido' || this.est === 'mandoble';
