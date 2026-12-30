@@ -1,6 +1,6 @@
 // Los tres modos. Normal: la aventura. Difícil: cuatro corazones de principio a fin y toda la tropa escogida. Speedrun: contrarreloj, sin viñetas.
 // Difícil y speedrun se desbloquean, para siempre, al pasarse el normal una vez.
-const Modo = { k: 'normal', partes: [], parado: false, // parado: el rey ya ha caído y el reloj no corre
+const Modo = { k: 'normal', partes: [], parado: false, get sinExtra() { return this.k !== 'normal'; }, // sinExtra: en difícil y speedrun se va siempre con cuatro corazones. parado: el rey ya ha caído y el reloj no corre
   get dificil() { return this.k === 'dificil'; }, get speedrun() { return this.k === 'speedrun'; },
   pon(k) { this.k = k; this.partes = []; this.parado = false; const q = $('#crono'); if (q) q.hidden = k !== 'speedrun'; const p = $('#parcial'); if (p) p.classList.remove('ver'); },
   // Cuentan los niveles pasados enteros en normal desde que existen los modos, aunque sea en varios días; las marcas de antes no abren nada
