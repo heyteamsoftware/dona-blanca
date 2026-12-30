@@ -88,26 +88,23 @@ class Lancero extends Enemigo {
     if (this.est === 'carga' && this.dt > 580) { this.pon('pincha'); this.setFrame(2); this.dado = false; son('tajo', this.x); }
     if (this.est === 'pincha') { if (!this.dado && this.dt < 180) { const r = new Phaser.Geom.Rectangle(this.dir > 0 ? this.x : this.x - 58, this.y - 26, 58, 10); if (Phaser.Geom.Intersects.RectangleToRectangle(r, c.getCuerpo())) { this.dado = true; if (e.herir(1, this.x, false) === 'bloqueo') { this.pon('aturdido'); this.setFrame(3); UI.aviso('¡Bloqueado! Ataca ahora', 1200); } } } if (this.dt > 420) this.pon('quieto'); }
     if (this.est === 'aturdido' && this.dt > 1900) this.pon('quieto'); }
-  /* No se le puede saltar: a quien lo intenta desde el suelo le pone la lanza en alto, lo sigue con la punta y lo devuelve por donde venía. Solo se le pasa por encima desde un tejado (o cualquier sitio más alto que él) */
+  // No se le puede saltar: a quien lo intenta desde el suelo le pone la lanza en alto, lo sigue con la punta y lo devuelve por donde venía. Solo se le pasa por encima desde un tejado (o cualquier sitio más alto que él)
   saltan(c, dx) { const alto = this.y - c.y, va = Math.sign(this.x - c.x) * c.body.velocity.x > 20; if ((this.apoyo ?? this.y) < this.y - 40 || alto < 8 || alto > 100 || this.est === 'muerto') return false;
     if (this.est === 'aturdido' ? !(dx < 15 && alto > 26) : !(dx < 34 || dx < 74 && va)) return false; /* aturdido, solo si de verdad le está pasando por encima */
-    this.lado = Math.sign(c.x - c.body.velocity.x * .05 - this.x) || -this.dir; this.dir = this.lado; this.setFlipX(this.dir < 0); this.pon('alto'); this.dado = false; this.setVelocityX(0); son('rojo', this.x); this.destello(ROJO, 70); arteLanza(this.scene); this.setTexture('lanceroalza', 0);
-    this.lanza = this.scene.add.image(0, 0, 'lanzasola').setDepth(this.depth + .02); this.giro = this.dir > 0 ? -.2 : .2 - Math.PI; this.ensarta(c, false); return true; }
-  ensarta(c, enSuelo) { const e = this.scene, px = this.x + this.dir * 12, py = this.y - 25, meta = Math.atan2(Math.min(c.y - 12, py - 8) - py, c.x - px), k = Math.min(1, this.dt / 90), dist = Math.hypot(c.x - px, c.y - 12 - py);
-    this.giro += (meta - this.giro) * (this.dado ? .1 : .25 + .75 * k); const largo = this.dado ? 52 : 44 + 22 * Math.min(1, Math.max(0, this.dt - 50) / 60); /* de la mano a la punta */ this.lanza.setOrigin(1 - largo / 80, .5).setPosition(px, py).setRotation(this.giro);
-    if (!this.dado && !enSuelo && (this.dt > 60 && dist < 78 && Math.abs(c.x - this.x) < 44 || Math.abs(c.x - this.x) < 16)) { this.dado = true; this.t0 = e.t - 120; const r = e.herir(1, c.x - this.lado, true); if (r !== 'bloqueo') { if (!e.fin) { c.setVelocity(this.lado * 165, -110); c.gol = e.t; } son('tajofuerte', this.x); if (r === 'dano') e.fx.impacto(c.x, c.y - 14, this.lado, true); else { son('bloqueo', this.x); e.chispas(c.x, c.y - 10, 0xffffff, 6); } } }
-    if (this.dt > (this.dado ? 480 : 300) && (enSuelo || this.dt > 900)) { this.pon('quieto'); this.t0 = e.t - 450; } }
-  pon(est) { if (est !== 'alto' && this.lanza) { this.lanza.destroy(); this.lanza = null; this.setTexture('lancero', 0); } super.pon(est); }
-  destroy(q) { if (this.lanza) this.lanza.destroy(); super.destroy(q); }
+    this.lado = Math.sign(c.x - c.body.velocity.x * .05 - this.x) || -this.dir; this.dir = this.lado; this.setFlipX(this.dir < 0); this.pon('alto'); this.dado = false; this.setVelocityX(0); son('rojo', this.x); this.destello(ROJO, 70); this.postura = this.angulo(c); this.sube(this.postura); return true; }
+  // Tres inclinaciones (lancerosube.png): 0-2 encogido, 3-5 clavando. PUNTAS: dónde queda la punta al clavar, desde los pies
+  angulo(c) { const a = Math.atan2(this.y - 20 - (c.y - 8), Math.abs(c.x - this.x)); return a < .62 ? 0 : a < 1.02 ? 1 : 2; }
+  sube(n) { if (this.scene.textures.exists('lancerosube')) { this.setTexture('lancerosube', n); this.body.setOffset(47, 43); } }
+  // Se encoge siguiéndolo con la vista, da un paso para ponerle la punta debajo y clava. Después se queda un momento con la lanza en alto y la recoge
+  ensarta(c, enSuelo) { const e = this.scene, dx = c.x - this.x, PUNTAS = [[41, 49], [30, 63], [17, 72]]; if (!this.dado) { this.postura = this.angulo(c); if (Math.abs(dx) > 5 && Math.sign(dx) !== this.dir) { this.dir = Math.sign(dx); this.setFlipX(this.dir < 0); } }
+    const [px, py] = PUNTAS[this.postura], falta = dx - this.dir * px, clava = this.dado ? this.dt < 420 : this.dt > 70; this.sube(this.postura + (clava ? 3 : 0)); this.setVelocityX(!this.dado && !enSuelo && Math.abs(dx) < 62 ? Phaser.Math.Clamp(falta * 14, -190, 190) : 0);
+    const toca = Math.abs(falta) < 17 && c.y > this.y - py - 12; if (!this.dado && !enSuelo && (this.dt > 90 && toca || Math.abs(dx) < 16 && (this.dt > 60 || c.body.velocity.y > 0))) { this.dado = true; this.sube(this.postura + 3); this.t0 = e.t; this.setVelocityX(0);
+      const X = this.x + this.dir * px, Y = Math.max(this.y - py, c.y - 26), r = e.herir(1, c.x - this.lado, true); if (r !== 'bloqueo') { if (!e.fin) { c.setVelocity(this.lado * 165, -110); c.gol = e.t; } son('tajofuerte', this.x); if (r === 'dano') e.fx.impacto(X, Y, this.lado, true); else { son('bloqueo', this.x); e.chispas(X, Y, 0xffffff, 6); } } }
+    if (this.dado ? this.dt > 520 : this.dt > 320 && (enSuelo || this.dt > 900)) { this.pon('quieto'); this.t0 = e.t - 450; } }
+  pon(est) { if (est !== 'alto' && this.texture && this.texture.key === 'lancerosube') { this.setTexture('lancero', 0); this.body.setOffset(55, 19); } super.pon(est); }
   reta() { Bocadillos.di(this.scene, this, '¡El puente está cerrado! ¡Paga el pontazgo!', 2600, 58); }
   barra() { UI.jefe(this.nombre, this.vida / this.max); }
   golpeado(n, fuerte) { if (this.est === 'aturdido') return super.golpeado(n > 1 ? 2 : n, fuerte); son('bloqueo', this.x); this.scene.chispas(this.x + this.dir * 12, this.y - 22, 0xffffff, 5); if (!this.pista) { this.pista = true; UI.aviso('Su guardia es firme. Agáchate, bloquea la lanza y responde', 3600); } return false; }
   morir() { const e = this.scene; UI.jefe(null); Bocadillos.di(e, { x: this.x, y: this.y, active: true }, 'Pasa… Pero en el agua hay algo peor que yo.', 3000, 54); super.morir(); e.abrePaso(); e.time.delayedCall(2600, () => e.hecho('lancero')); }
 }
-// El lancero con las dos manos juntas y la lanza aparte, para poder apuntar con ella hacia arriba. Sale de su propio dibujo: se le quita el asta y el antebrazo cruza por delante
-function arteLanza(e) { if (e.textures.exists('lanceroalza')) return; const f = e.textures.getFrame('lancero', 1);
-  { const t = e.textures.createCanvas('lanceroalza', f.width, f.height), g = t.context, p = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); }; g.drawImage(f.source.image, f.cutX, f.cutY, f.width, f.height, 0, 0, f.width, f.height); g.clearRect(0, 36, 52, 8); g.clearRect(80, 0, 48, 44);
-/* antebrazo: baja del codo a la mano y se estrecha; al final, el guantelete */ for (let k = 0; k < 16; k++) { const x = 55 + k, y = 31 + (k * .13 | 0), h = k < 9 ? 5 : 4; p(x, y - 1, 1, 1, '#1a0c10'); p(x, y, 1, h, '#7c829a'); p(x, y, 1, 1, '#b9c0d2'); p(x, y + h - 1, 1, 1, '#50536a'); p(x, y + h, 1, 1, '#1a0c10'); if (k === 8) p(x, y, 1, h, '#50536a'); }
-    p(70, 31, 7, 7, '#1a0c10'); p(71, 32, 6, 5, '#8a4526'); p(71, 32, 5, 2, '#b5673a'); p(73, 34, 1, 3, '#5e2c1c'); p(75, 34, 1, 3, '#5e2c1c'); t.refresh(); }
-  hoja(e, 'lanzasola', 80, 9, [p => { p(2, 3, 62, 3, '#8a4526'); p(2, 3, 62, 1, '#b5673a'); p(2, 5, 62, 1, '#5e2c1c'); p(63, 3, 3, 3, '#7d8396'); p(66, 2, 6, 5, '#c3cad8'); p(66, 2, 6, 2, '#f2f6fa'); p(72, 3, 4, 3, '#dfe6ee'); p(76, 4, 2, 1, '#f2f6fa'); p(66, 6, 5, 1, '#7d8396'); }]); }
 // El jefe, el Basilisco, está en basilisco.js
