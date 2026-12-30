@@ -71,7 +71,7 @@ class Basilisco extends Enemigo {
       case 'baja': if (!this.chapo && this.dt > 180) { this.chapo = true; e.fx.oleada(this.bx); this.columna(this.bx, 24); } if (this.dt > 360) { this.chapo = false; this.pon('hundido'); } break;
     } }
   cae() { this.y = this.suelo + 26; this.body.enable = true; this.body.setSize(52, 50).setOffset(this.dir > 0 ? 54 : 22, 45); /* la cabeza caída */ }
-  golpeado(n, fuerte) { if (this.est !== 'aturdido') return false; const r = super.golpeado(n > 1 ? 2 : n, fuerte), d = this.scene.cid.dir; this.vx += d * 90 * (n > 1 ? 2 : 1); this.va += (Math.random() - .5) * 10; this.pluma.emitParticleAt(this.jx + this.dir * 20, this.jy - 10, n > 1 ? 14 : 6); return r; }
+  golpeado(n, fuerte) { if (this.est !== 'aturdido') return false; const r = super.golpeado(n > 1 ? 2 : n, fuerte), d = this.scene.cid.dir; this.vx += d * 90 * (n > 1 ? 2 : 1); this.va += (this.azar('golpe') - .5) * 10; this.pluma.emitParticleAt(this.jx + this.dir * 20, this.jy - 10, n > 1 ? 14 : 6); return r; }
   // Movimiento y dibujo. Cada estado marca adónde quieren ir la cabeza y las alas; muelles amortiguados hacen el resto, y por eso todo llega con peso
   anima(d) { const e = this.scene, t = e.t, s = this.suelo, dir = this.dir, dt = Math.min(d, 34) / 1000, sen = Math.sin; let X = this.bx + dir * 2 + sen(t / 430) * 5, Y = s - 60 + sen(t / 310) * 3.5, A = sen(t / 520) * .07, w = 13, cab = 0, arco = 0, ab = .9, anillo = 1, bx = this.bx, pulso = -1, RP = RAMPA.luz, al = sen(t / 330) * .55, frente = false; const q = this.dt;
     switch (this.est) {

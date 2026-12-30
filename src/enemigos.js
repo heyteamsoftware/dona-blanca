@@ -1,8 +1,16 @@
 // Regla del juego: destello BLANCO = se bloquea agachado con el escudo; destello ROJO = hay que esquivar.
 const BLANCO = 0xffffff, ROJO = 0xff3a2a;
+// La suerte de los enemigos. En normal y difícil es azar de verdad. En speedrun, cada decisión sale siempre de la misma lista, para que todas las carreras sean iguales:
+// cada cosa que se decide tiene su propia lista, y así da igual el orden en que ocurran o lo rápida que vaya la máquina. Lo que solo es adorno (polvo, chispas, voces) sigue con Math.random
+const Azar = { veces: {}, semilla: 1286, placas: {},
+  empieza(k) { this.veces = {}; this.placas = {}; this.donde = k; },
+  fijo(txt) { let h = 2166136261 ^ this.semilla; for (let i = 0; i < txt.length; i++) h = Math.imul(h ^ txt.charCodeAt(i), 16777619); h = Math.imul(h ^ h >>> 15, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^ h >>> 16) >>> 0) / 4294967296; },
+  de(que) { if (!Modo.speedrun) return Math.random(); const n = this.veces[que] = (this.veces[que] || 0) + 1; return this.fijo(this.donde + '|' + que + '|' + n); },
+  placa(q, x) { const k = q + Math.round(x / 4), n = this.placas[k] = (this.placas[k] || 0) + 1; return k + '.' + n + '.'; } };
 class Enemigo extends Phaser.Physics.Arcade.Sprite {
   constructor(e, x, y, tex, vida, w, h, ox = (e.textures.getFrame(tex, 0).width - w) / 2, oy = e.textures.getFrame(tex, 0).height - 1 - h) { // el cuerpo va centrado y a ras de suelo, sea cual sea el tamaño del dibujo
-    super(e, x, y, tex, 0); e.add.existing(this); e.physics.add.existing(this); this.setOrigin(.5, 1); this.body.setSize(w, h).setOffset(ox, oy); this.vida = this.max = vida; this.base = tex; this.est = 'quieto'; this.t0 = e.t; this.dir = -1; this.setDepth(5); }
+    super(e, x, y, tex, 0); e.add.existing(this); e.physics.add.existing(this); this.setOrigin(.5, 1); this.body.setSize(w, h).setOffset(ox, oy); this.vida = this.max = vida; this.base = tex; this.est = 'quieto'; this.t0 = e.t; this.dir = -1; this.setDepth(5); this.placa = Azar.placa(tex, x); }
+  azar(que) { return Azar.de(this.placa + que); }
   pon(est) { this.est = est; this.t0 = this.scene.t; }
   get dt() { return this.scene.t - this.t0; }
   mira() { this.dir = this.scene.cid.x < this.x ? -1 : 1; this.setFlipX(this.dir < 0); }

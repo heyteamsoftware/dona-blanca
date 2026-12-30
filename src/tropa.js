@@ -22,6 +22,9 @@ const ESPADAS = [Caballero, Mozo, Sargento, Caballero, Bruto, Yelmo]; // de aqu�
 // Lancero de calle: como el del puente, pero uno más de la tropa. Hay que bloquearle la lanza, o romperle la guardia con el ataque cargado
 class Lanza extends Lancero {
   constructor(e, x, y) { super(e, x, y); this.vida = this.max = 4; }
+  // Corta el paso: mientras viva no se le atraviesa, ni aunque esté aturdido o por los suelos. Hay que vencerlo o ir por los tejados
+  preUpdate(t, d) { super.preUpdate(t, d); const e = this.scene, c = e && e.cid; if (!c || !c.body || !c.body.enable || !this.visible || this.oculto || this.est === 'muerto' || this.vida <= 0 || e.escena || e.fin || e.aura && !e.aura.ajena || c.y < this.y - 34 || c.y > this.y + 30) return;
+    const dx = c.x - this.x, l = Math.sign(dx) || this.dir, A = 16; if (Math.abs(dx) >= A) return; c.x = this.x + l * A; if (c.body.velocity.x * l < 0) c.setVelocityX(0); }
   barra() { } reta() { Bocadillos.di(this.scene, this, '¡Atrás, o te ensarto!', 2000, 58); }
   golpeado(n, fuerte) { if (fuerte && this.est !== 'aturdido' && this.est !== 'muerto') { this.pon('aturdido'); this.setFrame(3); this.scene.fx.choque(this.x + this.dir * 14, this.y - 26, true); } return super.golpeado(n, fuerte); }
   morir(f) { Enemigo.prototype.morir.call(this, f); }

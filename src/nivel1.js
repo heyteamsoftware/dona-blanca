@@ -15,7 +15,7 @@ const PLAZA1 = 2568, PLAZA2 = 248 * TAM, ARENA = 430 * TAM;
 class Nivel1 extends Phaser.Scene {
   constructor(clave = 'nivel1') { super(clave); }
   init(d) { this.cameras.main.setViewport(LADO, 0, 384, 216); this.cp = d.cp || 0; this.primera = !!d.primera; }
-  reinicia() { crearArte(this); arteEfectos(this); arteJefes(this); arteTropa(this); Bocadillos.limpia(); UI.sinTira(); Object.assign(this, { t: 0, fin: false, arena: false, escena: false, mando: 0, esperas: [], pistas: new Set(), vecinos: [], fijos: [], toneles: [], oleadas: null, alcaide: null, sombras: null, plaza1: false, plaza2: false, cerrada: false, proximaBanda: 0, colaBandas: [], proximoVecino: 0, sueltos: [], turnoDe: null, turnoHasta: 0, gritando: false, tregua: false, corta: false, vuelve: null, escribe: null, rayoSol: null, muro: null, barrera: null, lancero: null, bodeguero: null, proximaFrase: 0, plazaX: PLAZA1, helado: 0, munecos: [], estela: null, estelaG: null }); UI.jefe(null); }
+  reinicia() { Azar.empieza(this.sys.settings.key); crearArte(this); arteEfectos(this); arteJefes(this); arteTropa(this); Bocadillos.limpia(); UI.sinTira(); Object.assign(this, { t: 0, fin: false, arena: false, escena: false, mando: 0, esperas: [], pistas: new Set(), vecinos: [], fijos: [], toneles: [], oleadas: null, alcaide: null, sombras: null, plaza1: false, plaza2: false, cerrada: false, proximaBanda: 0, colaBandas: [], proximoVecino: 0, sueltos: [], turnoDe: null, turnoHasta: 0, gritando: false, tregua: false, corta: false, vuelve: null, escribe: null, rayoSol: null, muro: null, barrera: null, lancero: null, bodeguero: null, proximaFrase: 0, plazaX: PLAZA1, helado: 0, munecos: [], estela: null, estelaG: null }); UI.jefe(null); }
   // Cielo, castillo, villa y arboleda: los mismos fondos para el nivel 1 y para las fases al aire libre
   montaFondos() {
     [0, -384, 384].forEach(x => this.add.image(x, 0, 'cielo').setOrigin(0).setScrollFactor(0).setDepth(-10).setFlipX(!!x)); // a los lados, en espejo
@@ -103,7 +103,7 @@ class Nivel1 extends Phaser.Scene {
     Partida.fichas.push('mujer'); this.escena = false; m.modo = 'huye'; m.frase = null; m.vel = 96; Bocadillos.di(this, m, '¡Que Dios os guarde, caballero!', 2000, 47);
   }
   // Primer soldado, a solas y con poca vida: enseña a golpear antes de que haya que saltar. Entra desde fuera de la pantalla cuando la mujer ya se ha ido
-  async centinela() { if (Partida.hechos.includes('centinela')) return; await this.hasta(() => this.cid.x > 39 * TAM && !this.escena && !this.gritando); const x = Math.min(57 * TAM, Math.max(52 * TAM, this.cameras.main.worldView.right + 16)), o = this.pon(Caballero, x, null, { frase: FRASES.centinela[0] }); o.vida = o.max = 3; o.mira();
+  async centinela() { if (Partida.hechos.includes('centinela')) return; await this.hasta(() => this.cid.x > 39 * TAM && !this.escena && !this.gritando); const x = Modo.speedrun ? 56 * TAM : Math.min(57 * TAM, Math.max(52 * TAM, this.cameras.main.worldView.right + 16)), o = this.pon(Caballero, x, null, { frase: FRASES.centinela[0] }); o.vida = o.max = 3; o.mira();
     await this.hasta(() => o.est === 'muerto' || !o.active); Partida.hechos.push('centinela'); }
   // Tiempo de juego: las escenas esperan con el reloj del nivel, no con el del ordenador
   espera(ms, saltable) { const h = this.t + ms; return new Promise(ok => this.esperas.push({ si: () => this.t >= h || (saltable && this.t > h - ms + 500 && (Ent.tomar('ataque', 90) || Ent.tomar('salto', 90))), ok })); }

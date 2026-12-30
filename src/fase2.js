@@ -2,7 +2,7 @@
 /* ---- Muerto de la cripta: pierde la cabeza, un brazo o las piernas según por dónde le dé el golpe ---- */
 // Cuadros: 0 quieto, 1-3 anda, 4 alza, 5 se abalanza, 6 sin brazo, 7 sin cabeza, 8-9 se arrastra, 10 se tambalea, 11 sale de la tierra
 class Zombi extends Enemigo {
-  constructor(e, x, y, tex = 'zombi') { super(e, x, y, tex, 3, 14, 34); this.body.setImmovable(true); this.falta = null; this.vel = 20 + Math.random() * 14; this.alto = 48; this.saludo = true; }
+  constructor(e, x, y, tex = 'zombi') { super(e, x, y, tex, 3, 14, 34); this.body.setImmovable(true); this.falta = null; this.vel = 20 + this.azar('vel') * 14; this.alto = 48; this.saludo = true; }
   entierra() { this.est = 'bajo'; this.setVisible(false); this.body.enable = false; return this; }
   mira() { this.dir = this.scene.cid.x < this.x ? -1 : 1; this.setFlipX(this.dir < 0); }
   gime(v = .7) { const e = this.scene; if (e.t < (e.proximoGemido || 0)) return; e.proximoGemido = e.t + 900 + Math.random() * 1400; son('gemido', this.x, v); }
@@ -20,7 +20,7 @@ class Zombi extends Enemigo {
   // Por dónde le entra el golpe: arriba, la cabeza; abajo, las piernas; al medio, un brazo
   golpeado(n, fuerte) { const e = this.scene, c = e.cid, d = c.dir; if (this.est === 'muerto' || this.est === 'bajo') return false; const G = GOLPES[c.golpe] || {}, alto = this.y - (this.falta === 'piernas' ? 10 : 26); this.setCrop(); this.body.enable = true; this.destello(BLANCO, 70); e.fx.impacto(this.x - d * 6, alto, d, true); e.para(fuerte ? 100 : 55); vibra(24, .5); son('huesos', this.x);
     this.vida -= fuerte ? 3 : 1; this.setAngle(0); if (this.vida <= 0) { this.rompe(d, fuerte); return true; }
-    const zona = G.baja || c.y > this.y + 10 ? 'piernas' : G.punta ? (G.punta[0] < -25 ? 'cabeza' : 'brazo') : G.arco ? (G.arco[0] < -140 ? 'cabeza' : G.arco[0] > 0 ? 'piernas' : 'brazo') : Math.random() < .5 ? 'brazo' : 'piernas';
+    const zona = G.baja || c.y > this.y + 10 ? 'piernas' : G.punta ? (G.punta[0] < -25 ? 'cabeza' : 'brazo') : G.arco ? (G.arco[0] < -140 ? 'cabeza' : G.arco[0] > 0 ? 'piernas' : 'brazo') : this.azar('corte') < .5 ? 'brazo' : 'piernas';
     if (!this.falta || (this.falta === 'brazo' && zona !== 'brazo')) { this.falta = zona; this.suelta(zona, d); if (zona === 'piernas') { this.setFrame(8); this.body.setSize(30, 16).setOffset(29, 43); } }
     if (!this.falta) this.setFrame(10); this.empuja = d * 60; this.pon('tocado'); return true; }
   suelta(zona, d) { const e = this.scene, v = () => d * (70 + Math.random() * 110), u = () => -(120 + Math.random() * 130), T = { dura: 9000, ruido: 'huesos' }; const o = { cabeza: [['zcabeza', 40]], brazo: [['zbrazo', 28]], piernas: [['zpierna', 12], ['zpierna', 12]], torso: [['ztorso', 24]] }[zona]; o.forEach(([k, y]) => e.trozo(k, this.x, this.y - y, v(), u(), { ...T, r: k === 'zcabeza' ? 5 : 3, tinte: this.base === 'zombifraile' && k !== 'zcabeza' ? 0x7f92c0 : undefined })); e.polvareda(this.x, this.y - o[0][1], d); }
@@ -28,9 +28,9 @@ class Zombi extends Enemigo {
 }
 // Fraile de la cripta: tira huesos y calaveras desde lejos, en arco. Se paran con el escudo. Sin brazo ya no puede tirar y viene andando como los demás
 class ZombiFraile extends Zombi {
-  constructor(e, x, y) { super(e, x, y, conHoja(e, 'zombifraile', 'zombi')); this.sigTiro = e.t + 700 + Math.random() * 900; }
+  constructor(e, x, y) { super(e, x, y, conHoja(e, 'zombifraile', 'zombi')); this.sigTiro = e.t + 700 + this.azar('tiro') * 900; }
   paso() { const e = this.scene, c = e.cid, dx = Math.abs(c.x - this.x), dy = c.y - this.y;
-    if (this.est === 'apunta') { this.setVelocityX(0); this.setFrame(4); if (this.dt > 560) { this.setFrame(5); this.pon('tirado'); this.sigTiro = e.t + 2100 + Math.random() * 900; const cala = this.n = !this.n, x = this.x + this.dir * 14, y = this.y - 40, T = Math.max(.62, Math.min(1.15, .42 + dx / 260)), s = e.piedras.create(x, y, cala ? 'zcabeza' : 'hueso'); s.setDepth(6.7).setCircle(4, 2, 1); if (!cala) s.setScale(1.25); s.body.setGravityY(-300); s.setVelocity((c.x + c.body.velocity.x * .2 - x) / T, (c.y - 18 - y) / T - 600 * T / 2).setAngularVelocity(this.dir * 520); s.t0 = e.t; s.de = this; s.pasa = dy > 20 ? Math.max(this.y, c.y - 26) : -9999; son('honda', this.x); } return; }
+    if (this.est === 'apunta') { this.setVelocityX(0); this.setFrame(4); if (this.dt > 560) { this.setFrame(5); this.pon('tirado'); this.sigTiro = e.t + 2100 + this.azar('tiro') * 900; const cala = this.n = !this.n, x = this.x + this.dir * 14, y = this.y - 40, T = Math.max(.62, Math.min(1.15, .42 + dx / 260)), s = e.piedras.create(x, y, cala ? 'zcabeza' : 'hueso'); s.setDepth(6.7).setCircle(4, 2, 1); if (!cala) s.setScale(1.25); s.body.setGravityY(-300); s.setVelocity((c.x + c.body.velocity.x * .2 - x) / T, (c.y - 18 - y) / T - 600 * T / 2).setAngularVelocity(this.dir * 520); s.t0 = e.t; s.de = this; s.pasa = dy > 20 ? Math.max(this.y, c.y - 26) : -9999; son('honda', this.x); } return; }
     if (this.est === 'tirado') { this.setVelocityX(0); if (this.dt > 380) this.pon('quieto'); return; }
     if (this.est === 'quieto' && !this.falta && dx > 62 && dx < 215 && Math.abs(dy) < 130) { this.mira(); this.setVelocityX(0); this.setFrame(0); if (e.t > this.sigTiro && e.turno(this, 420)) { this.pon('apunta'); this.avisa(); this.gime(.8); } return; }
     super.paso(); }
@@ -142,7 +142,7 @@ class Moreria extends Fase {
     { const y = altura(40); this.add.image(2.5 * TAM, y + 1, this.lienzo('trampilla', 46, 40, g => { const p = lapiz(g); /* hoja levantada, de tablones con herrajes */ for (let i = 0; i < 4; i++) { p(6 + i * 9, 2 + i, 8, 30, i % 2 ? '#6b4026' : '#7a4c2c'); p(6 + i * 9, 2 + i, 1, 30, '#9a6a40'); } [8, 24].forEach(q => { p(5, q, 37, 3, '#3a363e'); p(5, q, 37, 1, '#6d6874'); }); contorno(g, 46, 40); /* marco de piedra en el suelo */ p(1, 34, 44, 5, '#6d5d52'); p(1, 34, 44, 1, '#a08c78'); p(5, 36, 36, 3, '#0c0708'); })).setOrigin(.5, 1).setDepth(1.2); } }
   balcon(i, b, K, extra = {}) { const c = this.casasM[i], [a, z, h] = BALCONES_MOR[c.k][b], u = (a + z) / 2, x = c.x + (c.esp ? c.w - u : u); if (x > this.cid.x) this.pon(K, x, c.y - 14 - h, { terraza: true, zona: 'terraza', ...extra }).setDepth(.8); }
   // De las casas salen soldados, como en la villa
-  puertasMoreria() { const q = this.saqueo = Object.create(Saqueo.prototype); Object.assign(q, { e: this, fuegos: [], humo: { emitParticleAt() { } }, pavesas: { emitParticleAt() { } }, sigHumo: 0, salen: [], sig: 4000 + Math.random() * 3000, puertas: this.casasM.map((c, n) => { const [a, b, alto] = PUERTAS_MOR[c.k], w = b - a; return { k: c.k, x0: a, w, alto, espejo: c.esp, x: c.x + (c.esp ? c.w - b : a) + w / 2, y: c.y, n }; }) }); }
+  puertasMoreria() { const q = this.saqueo = Object.create(Saqueo.prototype); Object.assign(q, { e: this, fuegos: [], humo: { emitParticleAt() { } }, pavesas: { emitParticleAt() { } }, sigHumo: 0, salen: [], sig: 4000 + Azar.de('puerta') * 3000, puertas: this.casasM.map((c, n) => { const [a, b, alto] = PUERTAS_MOR[c.k], w = b - a; return { k: c.k, x0: a, w, alto, espejo: c.esp, x: c.x + (c.esp ? c.w - b : a) + w / 2, y: c.y, n }; }) }); }
   propio() { if (!this.cerrada) this.saqueo.paso(); }
   azotea(i, u, K) { const c = this.casasM[i], x = c.x + c.w * (c.esp ? 1 - u : u); if (x > this.cid.x) this.pon(K, x, c.y - TEJADOS_MOR[c.k], { terraza: true, tejado: true, zona: 'tejado' }); }
   puebla() { const p = (K, x, o) => x > this.cid.x / TAM + 4 && this.pone(K, x, o); p(Caballero, 22, { grupo: 1, frase: '¡Eh! ¿De dónde sale ese?' }); this.balcon(1, 0, Ballestero, { grupo: 2 }); p(Mozo, 38, { grupo: 3 }); p(Caballero, 42, { grupo: 3 }); this.balcon(2, 1, Arquero, { grupo: 4 }); /* pocos tiradores, siempre en balcones a la vista */ p(Lanza, 54, { grupo: 4 });

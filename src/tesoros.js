@@ -13,7 +13,7 @@ const TRAMOS = [
   [[277, 'calle', 46], [284, 'calle', 4], [288, 'calle', 46], [325, 'calle', 46], [379, 'calle', 4], [341, 'calle', 46], [352, 'calle', 46], [371, 'calle', 46]], // San Miguel y la cuesta
   [[395, 'calle', 46], [403, 'calle', 4], [421, 'calle', 46], [426, 'calle', 4]] // Puente Viejo
 ];
-const sortea = () => TRAMOS.map(t => Math.floor(Math.random() * t.length));
+const sortea = () => TRAMOS.map(t => Math.floor(Azar.de('cantar') * t.length));
 const sitio = (e, l) => { if (l[0] !== 'casa') return null; const c = EDIFICIOS[l[1]], p = c[4][l[2]], casa = e.casas[l[1]]; return [c[3] + p[1] + (p[2] - p[1]) * l[3], casa.y - 4 - p[3]]; };
 function montaTesoros(e) {
   Partida.sitios ||= sortea(); TRAMOS.forEach((t, n) => { if (Partida.frag.includes(n)) return; const l = t[Partida.sitios[n]], s = l[1] === 'calle' ? [l[0] * TAM, altura(l[0] * TAM) - l[2]] : sitio(e, l) || l, v = e.objetos.create(s[0], s[1] - 14, 'verso').setData('q', 'verso').setData('n', n).setDepth(6.6); e.tweens.add({ targets: v, y: v.y - 4, yoyo: true, repeat: -1, duration: 700 }); const h = e.add.image(s[0], s[1] - 14, 'halo').setBlendMode(Phaser.BlendModes.ADD).setScale(.5).setAlpha(.7).setDepth(6.55); v.on('destroy', () => h.destroy()); });
