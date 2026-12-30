@@ -1,6 +1,6 @@
 // Motor común de las fases 2 a 5. Aprovecha las reglas del nivel 1 (Cid, golpes, enemigos, muñecos) sobre mapas hechos con datos.
 // Un mapa es una lista de suelos. Macizo: terreno. Fino: plataforma que se atraviesa desde abajo y se baja con escudo y salto.
-const GRAFICOS_FASES = {}, VERSION_DIBUJOS = '?v=myakbz7h'; // demo.sh pone aquí la versión, para que el navegador no use dibujos viejos
+const GRAFICOS_FASES = {}, VERSION_DIBUJOS = '?v=myaqpvp1'; // demo.sh pone aquí la versión, para que el navegador no use dibujos viejos
 // Hojas con varios cuadros; lo demás son imágenes sueltas
 const CUADROS_FASES = { cidmas: 12, zombi: 12, zombifraile: 12, aragones: 12, aryelmo: 12, gemelo: 16, gemelogolpes: 3, arpaves: 6, ararquero: 6, ararquero2: 6, lanzapiedra: 6, lanzaolla: 6, sancho: 12, blanca: 8, babieca: 12, jinetes: 12, carro: 4, babiecasola: 8, rapto: 8, remate: 4, reyfin: 4, cidduelo: 4, blancacanta: 4, reyduelo: 8, vigias: 4, monjesillas: 4, priora: 8, tarasca: 4, reycarro: 3, carrosolo: 4, sanchosin: 12, reyduelosin: 8, reyfinsin: 4 };
 const Fases = { claves: [], orden: [],
@@ -187,7 +187,7 @@ class Fase extends Nivel1 {
   // Da vida a una lámina: su textura se repinta mientras se ve
   anima(im, k) { if (!LAMINAS[k] || CALMA) return; const src = this.textures.get(k).getSourceImage(), L = new Lamina(k, src), kv = 'viva_' + k; if (this.textures.exists(kv)) this.textures.remove(kv); const tx = this.textures.addCanvas(kv, L.c), t0 = this.t; im.setTexture(kv); let sig = 0; this.esperas.push({ si: () => { if (!im.active) return true; if (this.t >= sig) { sig = this.t + 30; L.pinta((this.t - t0) / 1000); tx.refresh(); } return false; }, ok: () => { this.time.delayedCall(60, () => this.textures.exists(kv) && this.textures.remove(kv)); } }); }
   // Cartel con el nombre del lugar
-  rotulo(t, sub = '') { const el = document.createElement('div'); el.className = 'rotuloFase'; el.innerHTML = `<b>${t}</b>${sub ? `<span>${sub}</span>` : ''}`; $('#marco').append(el); setTimeout(() => el.classList.add('ver'), 60); setTimeout(() => { el.classList.remove('ver'); setTimeout(() => el.remove(), 700); }, 3400); }
+  rotulo(t, sub = '') { document.querySelectorAll('.rotuloFase').forEach(q => q.remove()); /* nunca dos a la vez */ const el = document.createElement('div'); el.className = 'rotuloFase'; el.innerHTML = `<b>${t}</b>${sub ? `<span>${sub}</span>` : ''}`; $('#marco').append(el); setTimeout(() => el.classList.add('ver'), 60); setTimeout(() => { el.classList.remove('ver'); setTimeout(() => el.remove(), 700); }, 3400); }
   // Arena de minijefe: cierra la pantalla sobre él y la abre al vencerlo
   async combate(o, nombre, x0, yc) { this.cierra(x0, yc); await this.hasta(() => o.est === 'muerto' || !o.active); UI.jefe(null); await this.espera(1300); this.abre(); }
   victoriaFase(n) { Guardado.d.nivel = Math.max(n, Guardado.d.nivel); Guardado.guardar(); }

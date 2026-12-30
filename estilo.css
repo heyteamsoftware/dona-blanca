@@ -394,13 +394,14 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 #crono[hidden]{display:none}.leyendo #crono,.envinetas #crono{opacity:0}
 .tactil #crono{right:auto;left:2cqw;top:5.4cqw}
 .superado .dif{display:block;font-size:1.5cqw}.superado .dif.bien{color:#2f6b2a}.superado .dif.mal{color:#a3231f}
+.rivales .mini canvas{height:100%}#lienzo .mapaviejo{z-index:1;pointer-events:none}
 .modos .mini{height:17cqw}.modos .mini img{height:100%;object-fit:cover}
 
 /* Top del speedrun y nombre con letras de recreativa */
 .topes h2,.nombre h2{margin-bottom:.6cqw}.topes .hueco{flex:1;display:flex;align-items:center;justify-content:center;font-size:2cqw}
 .marcas{width:100%;border-collapse:collapse;line-height:1.1;font-size:1.8cqw;font-variant-numeric:tabular-nums}
 .marcas th{font-weight:400;font-size:1.5cqw;color:#c9a58f;text-align:left;padding:.1cqw .8cqw}.marcas td{padding:.31cqw .8cqw;border-top:.1cqw solid rgba(217,164,65,.22);text-align:left}
-.marcas td:first-child{color:#f2c14e;width:4cqw;text-align:right}.marcas .p,.marcas th:nth-child(3){text-align:right;color:#c9a58f;font-size:1.6cqw}.marcas td:last-child,.marcas th:last-child{text-align:right}.marcas td:last-child{color:#ffe9a8}
+.marcas td:first-child{color:#f2c14e;width:4cqw;text-align:right}.marcas .p,.marcas th:nth-child(3),.marcas th:nth-child(4){text-align:right;color:#c9a58f;font-size:1.6cqw}.marcas td:last-child,.marcas th:last-child{text-align:right}.marcas td:last-child{color:#ffe9a8}
 .tabla{position:relative;width:100%}.marcas tr[data-i]{cursor:pointer}.marcas tr[data-i]:hover td,.marcas .abierta td{background:rgba(242,193,78,.12)}.marcas .abre{font:inherit;color:inherit;background:none;border:0;padding:0 .3cqw;cursor:pointer}.marcas .abre i{display:inline-block;margin-left:.9cqw;border:.5cqw solid transparent;border-top-color:#f2c14e;border-bottom:0;vertical-align:middle}.marcas .abierta .abre i{transform:rotate(180deg)}.marcas .abre:focus-visible,.mando .marcas .abre:focus{outline:.25cqw solid #f2c14e}
 .fases{position:absolute;left:0;right:0;z-index:2;display:flex;justify-content:space-between;gap:1cqw;padding:.8cqw 2cqw;background:#3b1a22;border:.2cqw solid #d9a441;box-shadow:0 .5cqw 1cqw rgba(0,0,0,.6);line-height:1.2;text-align:center}.fases[hidden]{display:none}.fases p{margin:0 auto;font-size:1.6cqw;color:#d9bfa6}.fases span{display:block}.fases b{font-size:2cqw;color:#ffe9a8;font-variant-numeric:tabular-nums}
 .marcas .mio td{background:rgba(242,193,78,.2);color:#fff3d0}.marcas .libre td{color:#6d4a4a}
@@ -438,3 +439,14 @@ button.sec{display:flex;align-items:center;gap:1cqw;width:100%;font:inherit;colo
 .mando .codlargo nav::after{content:"A: abrir · B: volver";align-self:center;font-size:1.7cqw;color:#f3e3c3;margin-left:1cqw}.mando .lectura nav::after{content:"Arriba y abajo: leer · B: volver"}
 @media (prefers-reduced-motion:reduce){.rollo .mas{animation:none}}
 #parcial{position:absolute;right:1.6cqw;top:4.6cqw;z-index:3;text-align:right;font-size:1.7cqw;line-height:1.35;color:#f3e3c3;background:rgba(26,10,18,.72);border-right:.35cqw solid #f2c14e;padding:.5cqw 1cqw;pointer-events:none;opacity:0;transition:opacity .25s}#parcial.ver{opacity:1}.leyendo #parcial{opacity:0}#parcial b{display:block;color:#f2c14e}#parcial .dif{display:block;font-variant-numeric:tabular-nums}#parcial .bien{color:#9fe08a}#parcial .mal{color:#ff9a86}.tactil #parcial{right:auto;left:2cqw;top:8.8cqw;text-align:left;border-right:0;border-left:.35cqw solid #f2c14e}
+/* Récord del speedrun */
+.record{position:absolute;inset:0 -15.7%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 46%,#5a2418 0,#24101a 48%,#0b0509 100%);color:#f3e3c3}
+.record canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}.record h2,.record p{position:relative;margin:0}
+.record .rayos{position:absolute;left:50%;top:46%;width:150cqw;height:150cqw;margin:-75cqw 0 0 -75cqw;background:repeating-conic-gradient(rgba(255,214,120,.17) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%);animation:rayos 40s linear infinite}.record:not(.todo) .rayos{opacity:.5}
+.record h2{font-size:8.6cqw;line-height:1.1;white-space:nowrap}.record h2 span{display:inline-block;color:#ffd45a;text-shadow:0 .35cqw 0 #7a2a14,0 .6cqw 0 #2a0e10,0 0 2.4cqw rgba(255,190,70,.6);animation:letra .5s cubic-bezier(.2,1.6,.4,1) both,ola 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*45ms),calc(.9s + var(--i)*70ms)}.record:not(.todo) h2{font-size:7cqw}
+.record .tiempo{font-size:9.5cqw;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;color:#fff6d0;text-shadow:0 .4cqw 0 #2a0e10}.record.hecho .tiempo{animation:golpe .5s cubic-bezier(.2,1.7,.4,1)}
+.record .menos{font-size:3.6cqw;font-weight:700;color:#9fe08a;text-shadow:0 .2cqw 0 #12060c;opacity:0}.record.hecho .menos{opacity:1;animation:letra .45s cubic-bezier(.2,1.6,.4,1)}
+.record .quien{margin-top:1.4cqw;font-size:2.2cqw;color:#d9bfa6}.record .quien b{font-variant-numeric:tabular-nums}
+.marcas .oro td{background:none}.marcas .oro{background:linear-gradient(100deg,rgba(242,193,78,.28) 40%,rgba(255,246,208,.75) 50%,rgba(242,193,78,.28) 60%) 0 0/300% 100%;animation:reflejo 2.2s linear infinite}
+@keyframes rayos{to{transform:rotate(360deg)}}@keyframes letra{from{transform:translateY(-6cqw) scale(2.2);opacity:0}}@keyframes ola{50%{transform:translateY(-.7cqw)}}@keyframes golpe{0%{transform:scale(1.7);color:#fff}}@keyframes reflejo{from{background-position:100% 0}to{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.record .rayos,.record h2 span,.record.hecho .tiempo,.record.hecho .menos,.marcas .oro{animation:none}}
