@@ -2,8 +2,8 @@
 // El reloj se para en las escenas, así que en ellas ni se graba ni se mueve el fantasma. La mejor carrera propia se guarda en el aparato; la del top, en el servidor.
 const Fantasma = { PASO: 33, TROZO: 1700, TROZOS: 48, SITIO: 'donaBlancaFantasma', cinta: null, rival: null, hecha: null,
   get d() { if (!this._d) { try { this._d = JSON.parse(localStorage.getItem(this.SITIO)) || {}; } catch { this._d = {}; } this._d.cola ||= []; } return this._d; },
-  // Solo valen los de la misma versión del juego: si cambia un mapa, el de antes ya no cuadra
-  get mio() { const m = this.d.mio; return m && m.v === VERSION_JUEGO ? m : null; },
+  // Solo valen los de la misma versión del speedrun: si cambia un mapa, el de antes ya no cuadra
+  get mio() { const m = this.d.mio; return m && m.v === VERSION_SPEEDRUN ? m : null; },
   guarda() { try { localStorage.setItem(this.SITIO, JSON.stringify(this.d)); } catch { } },
   empieza() { this.cinta = { esc: [], tex: [], L: [] }; this.hecha = null; },
   /* ---- Grabar: qué mapa, dónde está el Cid (en medios píxeles) y qué dibujo lleva ---- */
@@ -23,10 +23,10 @@ const Fantasma = { PASO: 33, TROZO: 1700, TROZOS: 48, SITIO: 'donaBlancaFantasma
     if (!s) s = e.fantasma = e.add.sprite(0, 0, 'cid', 0).setOrigin(.5, 1).setDepth(5.98).setTint(0x8fd0ff); const k = R.S[i] === R.S[j] && Math.abs(R.X[j] - R.X[i]) < 40 && Math.abs(R.Y[j] - R.Y[i]) < 50 ? u - i : 0, tex = R.tex[R.T[i]], hay = e.textures.exists(tex), f = hay && e.textures.get(tex).has(String(R.F[i])) ? R.F[i] : 0;
     s.setTexture(hay ? tex : 'cid', f).setFlipX(!!(R.M[i] & 1)).setPosition(R.X[i] + (R.X[j] - R.X[i]) * k, R.Y[i] + (R.Y[j] - R.Y[i]) * k).setVisible(true).setAlpha(CALMA ? .5 : .5 + .07 * Math.sin(e.t / 240)); },
   /* ---- Al acabar: si es la mejor grabada en este aparato, se queda ---- */
-  acaba(partes) { const G = this.cinta, ms = partes.reduce((a, t) => a + t, 0); this.cinta = null; this.hecha = this.cierra(G).then(datos => { if (datos && !(this.mio && this.mio.ms <= ms)) { this.d.mio = { ms, v: VERSION_JUEGO, partes: [...partes], datos }; this.guarda(); } return datos; }).catch(() => null); },
+  acaba(partes) { const G = this.cinta, ms = partes.reduce((a, t) => a + t, 0); this.cinta = null; this.hecha = this.cierra(G).then(datos => { if (datos && !(this.mio && this.mio.ms <= ms)) { this.d.mio = { ms, v: VERSION_SPEEDRUN, partes: [...partes], datos }; this.guarda(); } return datos; }).catch(() => null); },
   /* ---- Servidor ---- */
   // Lo que se añade a la marca que va al top: una llave al azar, para que nadie más pueda ponerle fantasma, y cuántos trozos tendrá
-  async sello() { const datos = await this.hecha; if (!datos) return { version: VERSION_JUEGO }; const llave = [...crypto.getRandomValues(new Uint8Array(12))].map(v => v.toString(16).padStart(2, '0')).join(''); this.d.cola = [...this.d.cola.slice(-2), { llave, datos, i: 0 }]; this.guarda(); return { version: VERSION_JUEGO, llave, trozos: Math.ceil(datos.length / this.TROZO) }; },
+  async sello() { const datos = await this.hecha; if (!datos) return { version: VERSION_SPEEDRUN }; const llave = [...crypto.getRandomValues(new Uint8Array(12))].map(v => v.toString(16).padStart(2, '0')).join(''); this.d.cola = [...this.d.cola.slice(-2), { llave, datos, i: 0 }]; this.guarda(); return { version: VERSION_SPEEDRUN, llave, trozos: Math.ceil(datos.length / this.TROZO) }; },
   // La marca ya está apuntada: con su número se puede ir subiendo el recorrido. Solo se guardan los tres mejores de cada versión
   apuntada(m, r) { const q = m.llave && this.d.cola.find(q => q.llave === m.llave); if (!q) return; if (r && r.id && r.fantasma) q.id = r.id; else if (r) this.d.cola = this.d.cola.filter(o => o !== q); this.guarda(); this.sube(); },
   // De trozo en trozo: la app no deja mandar más de 2 KB de una vez. Si se corta, sigue otro día por donde iba
@@ -34,7 +34,7 @@ const Fantasma = { PASO: 33, TROZO: 1700, TROZOS: 48, SITIO: 'donaBlancaFantasma
   async baja(id) { let s = ''; for (; ;) { const r = await Top.manda({ fantasma: id, desde: s.length }); if (!r || typeof r.d !== 'string') return null; s += r.d; if (s.length >= r.de) return s; if (!r.d) return null; } },
   /* ---- La pregunta de antes de correr ---- */
   // Contra quién se puede: la mejor del servidor en esta versión (la busca top.php) y la mejor propia, también de esta versión. Si son la misma, sale una vez
-  rivales(q) { const L = [], m = this.mio; if (q && q.v !== VERSION_JUEGO) q = null; if (q) L.push({ t: 'El mejor de esta versión', s: Top.limpio(q.nombre), ms: q.ms, partes: q.partes, trae: () => m && Math.abs(m.ms - q.ms) < 5 ? m.datos : this.baja(q.id) }); if (m && !(q && Math.abs(m.ms - q.ms) < 5)) L.push({ t: 'Tu mejor carrera', s: 'En este aparato', ms: m.ms, partes: m.partes, trae: () => m.datos }); return L; },
+  rivales(q) { const L = [], m = this.mio; if (q && q.v !== VERSION_SPEEDRUN) q = null; if (q) L.push({ t: 'El mejor de esta versión', s: Top.limpio(q.nombre), ms: q.ms, partes: q.partes, trae: () => m && Math.abs(m.ms - q.ms) < 5 ? m.datos : this.baja(q.id) }); if (m && !(q && Math.abs(m.ms - q.ms) < 5)) L.push({ t: 'Tu mejor carrera', s: 'En este aparato', ms: m.ms, partes: m.partes, trae: () => m.datos }); return L; },
   pregunta(mejor, volver, empieza) { this.rival = null; const L = this.rivales(mejor); if (!L.length || typeof DecompressionStream === 'undefined') return empieza(); L.sort((a, b) => a.ms - b.ms); let ya = false;
     UI.mostrar(`<section class="codice niveles modos rivales"><h2>¿Quieres ver el fantasma del mejor tiempo?</h2><div class="rej">${L.map((q, i) => `<button class="n" data-f="${i}"><span class="mini"><canvas width="96" height="72"></canvas></span><b>${q.t}</b><small>${q.s}<br>${cronometro(q.ms)}</small></button>`).join('')}<button class="n" data-f="no"><span class="mini"></span><b>Sin fantasma</b><small>Corre a tu aire, sin verlo</small></button></div><div class="pie"><span class="nota">Correrá a tu lado, a la vez que tú. No te estorba ni te ayuda.</span><button class="b volver">Volver</button></div></section>`, null, volver);
     document.querySelectorAll('.rivales canvas').forEach(k => { const I = IMAGENES.cid, g = k.getContext('2d'); g.imageSmoothingEnabled = false; const z = 1.4, w = 80 * z, h = 56 * z; g.drawImage(I, 0, 0, 80, 56, (96 - w) / 2, 70 - h, w, h); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(110,190,255,.5)'; g.fillRect(0, 0, 96, 72); });

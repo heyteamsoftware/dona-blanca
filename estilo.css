@@ -398,7 +398,7 @@ button.e:hover:not(:disabled){background:rgba(201,151,58,.22)}
 .modos .mini{height:17cqw}.modos .mini img{height:100%;object-fit:cover}
 
 /* Top del speedrun y nombre con letras de recreativa */
-.topes h2,.nombre h2{margin-bottom:.6cqw}.topes .hueco{flex:1;display:flex;align-items:center;justify-content:center;font-size:2cqw}
+.topes h2,.nombre h2{margin-bottom:.6cqw}.topes h2 small{font-size:1.7cqw;font-weight:400;color:#c9a58f;margin-left:.8cqw}.topes .hueco{flex:1;display:flex;align-items:center;justify-content:center;font-size:2cqw}
 .marcas{width:100%;border-collapse:collapse;line-height:1.1;font-size:1.8cqw;font-variant-numeric:tabular-nums}
 .marcas th{font-weight:400;font-size:1.5cqw;color:#c9a58f;text-align:left;padding:.1cqw .8cqw}.marcas td{padding:.31cqw .8cqw;border-top:.1cqw solid rgba(217,164,65,.22);text-align:left}
 .marcas td:first-child{color:#f2c14e;width:4cqw;text-align:right}.marcas .p,.marcas th:nth-child(3),.marcas th:nth-child(4){text-align:right;color:#c9a58f;font-size:1.6cqw}.marcas td:last-child,.marcas th:last-child{text-align:right}.marcas td:last-child{color:#ffe9a8}

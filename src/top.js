@@ -2,9 +2,9 @@
 // La app no tiene salida a internet: pide las marcas por «_/top» y es ella quien habla con el servidor (Juego.java). En la web se habla directamente.
 const Top = { URL: 'https://myappsserver.duckdns.org/molina/top.php', LARGO: 12, LETRAS: [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789'],
   // Devuelve la respuesta, o null si no hay conexión. Una marca rechazada trae { error }
-  async pide(marca) { const q = await this.manda(marca || { rival: VERSION_JUEGO }); if (q && q.ultima) this.ultima = q.ultima; return q && (q.top || q.error && !['servidor', 'espera'].includes(q.error)) ? q : null; },
-  // ¿Hay una versión publicada más nueva que esta? Sin conexión no se puede saber, y se deja jugar
-  get vieja() { const n = v => v.split('.').reduce((a, q) => a * 1e4 + +q, 0); return versionNueva || !!this.ultima && n(this.ultima) > n(VERSION_JUEGO); },
+  async pide(marca) { const q = await this.manda(marca || { rival: VERSION_SPEEDRUN }); if (q && q.ultima) this.ultima = q.ultima; return q && (q.top || q.error && !['servidor', 'espera'].includes(q.error)) ? q : null; },
+  // ¿Hay una versión del speedrun más nueva que esta? Lo que cambie solo en los otros modos no impide correr. Sin conexión no se puede saber, y se deja jugar
+  get vieja() { const n = v => v.split('.').reduce((a, q) => a * 1e4 + +q, 0); return !!this.ultima && n(this.ultima) > n(VERSION_SPEEDRUN); },
   async manda(marca) { const corta = new AbortController(), t = setTimeout(() => corta.abort(), 12000), d = marca && JSON.stringify(marca);
     try { const r = APP ? await fetch('_/top?' + (d ? 'd=' + encodeURIComponent(d) + '&' : '') + 't=' + Date.now(), { signal: corta.signal }) : await fetch(this.URL, { signal: corta.signal, ...(d ? { method: 'POST', body: d } : {}) }); return JSON.parse(await r.text()); } catch { return null; } finally { clearTimeout(t); } },
   // Marcas que no pudieron salir: se envían la próxima vez
@@ -21,7 +21,7 @@ const Top = { URL: 'https://myappsserver.duckdns.org/molina/top.php', LARGO: 12,
   // La pantalla del top. empieza: si viene, es la de antes de correr. pone: respuesta ya recibida al enviar
   ver(volver, empieza, pone) { const C = Guardado.d.carrera, mia = C ? `Tu mejor carrera: <b>${cronometro(C.partes.reduce((a, t) => a + t, 0))}</b>` : 'Las escenas no cuentan.';
     const nota = pone === undefined ? mia : pone === null ? 'Sin conexión: tu marca se enviará sola la próxima vez.' : pone.puesto ? `<b>${this.limpio(pone.nombre)}</b>, estás en el puesto <b>${pone.puesto}</b>` : mia;
-    UI.mostrar(`<section class="codice niveles topes"><h2>Top speedrun</h2><div class="hueco">Buscando las marcas…</div><div class="pie"><span>${nota}</span><span class="dos">${empieza ? '<button class="b sec volver">Volver</button><button class="b corre">Empezar speedrun</button>' : '<button class="b volver">Seguir</button>'}</span></div></section>`, null, volver);
+    UI.mostrar(`<section class="codice niveles topes"><h2>Top speedrun <small>Versión ${VERSION_SPEEDRUN}</small></h2><div class="hueco">Buscando las marcas…</div><div class="pie"><span>${nota}</span><span class="dos">${empieza ? '<button class="b sec volver">Volver</button><button class="b corre">Empezar speedrun</button>' : '<button class="b volver">Seguir</button>'}</span></div></section>`, null, volver);
     let yendo = false; const trae = pone && pone.top ? Promise.resolve(pone) : this.pendientes().then(() => this.pide()).then(r => { if (r && r.top) this.ultimo = r.top; return r; }); if (empieza) trae.then(() => $('.topes') && this.vieja && this.bloquea());
     $('.topes .volver').onclick = ev => { ev.stopPropagation(); volver(); }; if (empieza) $('.topes .corre').onclick = ev => { ev.stopPropagation(); if (yendo) return; yendo = true; const b = ev.currentTarget; b.textContent = 'Un momento…'; Promise.race([trae, new Promise(r => setTimeout(r, 4000))]).then(r => b.isConnected && (this.vieja ? this.bloquea() : empieza(r && r.rival))); /* hay que saber si hay fantasma, y si el juego está al día */ }; $(empieza ? '.topes .corre' : '.topes .volver').focus();
     const H = $('.topes .hueco'), pinta = r => { if (!H.isConnected) return; if (r && r.top) { H.innerHTML = this.tabla(r.top, q => r.id ? q.id === r.id : q.nombre === Guardado.d.apodo, !!r.id); this.abre(H, r.top); } else H.textContent = 'No se ha podido leer el top. Comprueba la conexión.'; };
