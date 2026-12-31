@@ -1,16 +1,30 @@
 // La tropa: cinco soldados de espada, un lancero de calle, dos ballesteros y dos arqueros. Cada uno con su dibujo y su manera de pelear.
 // Cuadros de los de espada: 0 en guardia, 1-3 andar, 4 alza, 5 golpe, 6 para, 7 tocado, 8 sin armas, 9 por los aires, 10 tendido, 11 se levanta
 // Cuadros de los tiradores: 0 quieto, 1 apunta, 2 ha disparado, 3 sin armas, 4 tendido, 5 se levanta
-// vel: paso. cerca: a qué distancia ataca. largo: alcance del golpe. alza: aviso antes de pegar. tras: lo que tarda en reponerse. para: probabilidad de parar un golpe
+// arriba: hasta dónde llega el tajo hacia arriba (solo en speedrun). vel: paso. cerca: a qué distancia ataca. largo: alcance del golpe. alza: aviso antes de pegar. tras: lo que tarda en reponerse. para: probabilidad de parar un golpe
 const TROPA = {
-  bruto: { vida: 6, vel: 30, cerca: 46, largo: 54, alza: 780, tras: 820, para: .16, rojo: true, alto: 60, paso: 6.5 }, // mandoble: no se bloquea, hay que apartarse
+  bruto: { vida: 6, vel: 30, cerca: 46, largo: 54, alza: 780, tras: 820, para: .16, rojo: true, alto: 60, paso: 6.5, arriba: 78 }, // mandoble: no se bloquea, hay que apartarse
   mozo: { vida: 3, vel: 64, cerca: 58, largo: 46, alza: 400, tras: 460, para: .22, salta: 210, paso: 7 }, // rápido: se tira a fondo
   yelmo: { vida: 6, vel: 25, cerca: 36, largo: 40, alza: 640, tras: 520, para: .72, alto: 56, paso: 5 }, // casi siempre se cubre: pide el ataque cargado
-  sargento: { vida: 4, vel: 44, cerca: 38, largo: 40, alza: 500, tras: 420, para: .36, doble: true, paso: 6 } // dos golpes seguidos
+  sargento: { vida: 4, vel: 44, cerca: 38, largo: 40, alza: 500, tras: 420, para: .36, doble: true, paso: 6, arriba: 70 } // dos golpes seguidos
 };
 class Tropa extends Caballero {
   constructor(e, x, y, tex) { const T = TROPA[tex]; super(e, x, y, tex, T.vida); this.T = T; if (T.alto) this.alto = T.alto; }
   pose(n) { this.setTexture(this.base, { 2: 4, 3: 5, 4: 0 }[n] ?? n); }
+  // Speedrun: el Bruto y el Sargento le pegan hacia arriba al que intenta saltarlos (brutosube.png, sargentosube.png: 0 se encoge, 1 golpea). Se encogen con destello rojo y sueltan el tajo por encima de la cabeza.
+  // Se les puede pegar antes, o hacerles fallar y pasar mientras se reponen. Desde un tejado, o cualquier sitio más alto que ellos, se les pasa por encima
+  paso() { if (!Modo.speedrun || !this.T.arriba || !this.scene.textures.exists(this.base + 'sube')) return super.paso();
+    const e = this.scene, c = e.cid, dx = c.x - this.x, alto = this.y - c.y, suelo = c.enCurva || c.body.blocked.down || c.body.touching.down; if (suelo) this.apoyo = c.y;
+    if (this.est === 'encoge') { this.setVelocityX(0); if (this.dt > 170) { this.pon('sube'); this.dado = false; this.setTexture(this.base + 'sube', 1); son('tajofuerte', this.x); } return; }
+    if (this.est === 'sube') { this.setVelocityX(0); const r = new Phaser.Geom.Rectangle(this.x - 21, this.y - this.T.arriba, 42, this.T.arriba - 26);
+      if (!this.dado && this.dt < 230 && !suelo && Phaser.Geom.Intersects.RectangleToRectangle(r, c.getCuerpo())) { this.dado = true; const q = e.herir(1, c.x - this.lado, true); if (q === 'dano') { c.setVelocity(this.lado * 150, -110); e.fx.impacto(c.x, c.y - 10, this.lado, true); } }
+      if (this.dt > 620) { this.pon('quieto'); this.pose(4); this.sigSube = e.t + 900; } return; }
+    const viene = -Math.sign(dx) * c.body.velocity.x > 20;
+    if ((this.est === 'quieto' || this.est === 'alza') && !suelo && viene && Math.abs(dx) < 48 && alto > 6 && alto < 90 && (this.apoyo ?? this.y) > this.y - 40 && e.t > (this.sigSube || 0)) { this.mira(); this.lado = Math.sign(dx) || -this.dir; this.otra = false; this.pon('encoge'); this.setVelocityX(0); this.setTexture(this.base + 'sube', 0); son('rojo', this.x); this.destello(ROJO, 90); return; }
+    super.paso(); }
+  // La lámina del golpe hacia arriba es más alta: el cuerpo se queda siempre a ras de suelo, venga de donde venga el cambio de dibujo
+  setTexture(k, n) { super.setTexture(k, n); if (this.body && this.T && this.T.arriba) { this.body.setOffset((this.width - 14) / 2, this.height - 35);
+      const sube = k === this.base + 'sube'; /* con la espada en alto va por delante de las barandillas de los balcones */ if (sube && this.fondo0 === undefined) { this.fondo0 = this.depth; this.setDepth(6.9); } else if (!sube && this.fondo0 !== undefined) { this.setDepth(this.fondo0); this.fondo0 = undefined; } } return this; }
   camina(v) { const e = this.scene; this.rec = (this.rec || 0) + v * e.d / 1000; const f = (this.rec / this.T.paso | 0) % 4; if (f !== this.fp) { this.fp = f; if (f % 2 === 0) e.fx.pisa(this, .3, 1); } this.setTexture(this.base, [1, 2, 3, 2][f]); }
 }
 class Bruto extends Tropa { constructor(e, x, y) { super(e, x, y, 'bruto'); } }
@@ -38,7 +52,7 @@ class Pavesero extends Ballestero {
 // Arqueros: la flecha sube y cae en arco sobre donde está el Cid. rafaga: cuántas suelta
 class Arquero extends Ballestero {
   constructor(e, x, y, tex = 'arquero', rafaga = 1) { super(e, x, y, tex, 3); this.rafaga = rafaga; this.arco = true; }
-  suelta() { const e = this.scene, uno = i => { if (!this.active || this.est === 'muerto' || this.reac) return; const c = e.cid, x = this.x + this.dir * 8, y = this.y - 34, dx = c.x + c.body.velocity.x * .35 + (i ? this.dir * -26 * i : 0) - x, dy = c.y - 14 - y, T = Math.max(.85, Math.min(1.45, Math.abs(dx) / 150)), G = 560; e.dispara(x, y, dx / T, (dy - G * T * T / 2) / T, G); }; for (let i = 0; i < this.rafaga; i++) i ? e.time.delayedCall(i * 260, () => uno(i)) : uno(0); }
+  suelta() { const e = this.scene, uno = i => { if (!this.active || this.est === 'muerto' || this.reac) return; const c = e.cid, x = this.x + this.dir * 8, y = this.y - 34, lleva = Modo.speedrun && this.tejado ? Math.max(.85, Math.min(1.2, Math.abs(c.x - x) / 150)) : .35 /* en speedrun, desde los tejados, apuntan a donde va a estar */, dx = c.x + c.body.velocity.x * lleva + (i ? this.dir * -26 * i : 0) - x, dy = c.y - 14 - y, T = Math.max(.85, Math.min(1.45, Math.abs(dx) / 150)), G = 560; e.dispara(x, y, dx / T, (dy - G * T * T / 2) / T, G); }; for (let i = 0; i < this.rafaga; i++) i ? e.time.delayedCall(i * 260, () => uno(i)) : uno(0); }
 }
 class Arquero2 extends Arquero { constructor(e, x, y) { super(e, x, y, 'arquero2', 2); } }
 

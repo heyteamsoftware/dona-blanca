@@ -22,12 +22,14 @@ class Enemigo extends Phaser.Physics.Arcade.Sprite {
   getCuerpo() { const b = this.body; return new Phaser.Geom.Rectangle(b.x, b.y, b.width, b.height); }
 }
 class Ballestero extends Enemigo {
+  // espera entre tiros, tiempo apuntando, velocidad del virote y distancia a la que ve. En speedrun los tejados no son un atajo gratis: ahí tiran antes, más seguido y adelantándose a la carrera
+  get R() { const v = this.terraza ? 138 : 150; if (Modo.speedrun && this.tejado) return { espera: 1150, apunta: 430, v: 215, ve: 235, adelanta: true, turno: 0 }; if (Modo.speedrun && this.terraza) return { espera: 1700, apunta: 540, v: 170, ve: 190, turno: 1100 }; return { espera: this.terraza ? 2400 : 1700, apunta: 640, v, ve: this.terraza ? 175 : 190, turno: 1500 }; }
   constructor(e, x, y, tex = 'virotero', vida = 3) { super(e, x, y, tex, vida, 14, 34); this.body.setImmovable(true); }
   suelta(x, y, tiro) { tiro(x, y); } // el virote sale recto
-  paso() { const c = this.scene.cid, dx = Math.abs(c.x - this.x), dy = Math.abs(c.y - this.y); this.mira(); if (this.tejado && c.y > this.y + 62) { this.pon('quieto'); this.setFrame(0); return; } // el del tejado solo mira a los tejados
+  paso() { const c = this.scene.cid, dx = Math.abs(c.x - this.x), dy = Math.abs(c.y - this.y), R = this.R; this.mira(); if (this.tejado && c.y > this.y + 62) { this.pon('quieto'); this.setFrame(0); return; } // el del tejado solo mira a los tejados
     this.saluda(); if (this.caza && this.x !== (this.puesto ??= this.scene.plazaX + (this.dir > 0 ? 22 : 362))) { const m = this.puesto - this.x; if (Math.abs(m) > 3) { this.x += Math.sign(m) * 1.1; this.t0 = this.scene.t; return; } }
-    if (this.est === 'quieto' && dx < (this.caza ? 400 : this.scene.alcance || (this.terraza ? 175 : 190)) && (this.terraza || this.caza || dy < 44) && this.dt > (this.terraza ? 2400 : 1700) && (!this.scene.alcance || this.y - 44 > this.scene.cameras.main.worldView.y && (!this.scene.soloALaVista || Math.abs(this.x - this.scene.cameras.main.worldView.centerX) < 176 + ladoVisto())) && this.scene.turno(this, 1500)) { this.pon('apunta'); this.setFrame(1); this.avisa(); this.arenga(); }
-    if (this.est === 'apunta' && this.dt > 640) { this.pon('quieto'); this.setFrame(2); this.suelta(this.x + this.dir * 20, this.y - 24, (x, y) => { if (this.terraza || dy > 30) { const a = Math.atan2(c.y - 15 - y, c.x - x); this.scene.dispara(x, y, Math.cos(a) * 138, Math.sin(a) * 138); } else this.scene.dispara(x, y, this.dir * 150); }); }
+    if (this.est === 'quieto' && dx < (this.caza ? 400 : this.scene.alcance || R.ve) && (this.terraza || this.caza || dy < 44) && this.dt > R.espera && (!this.scene.alcance || this.y - 44 > this.scene.cameras.main.worldView.y && (!this.scene.soloALaVista || Math.abs(this.x - this.scene.cameras.main.worldView.centerX) < 176 + ladoVisto())) && (!R.turno || this.scene.turno(this, R.turno))) { this.pon('apunta'); this.setFrame(1); this.avisa(); this.arenga(); }
+    if (this.est === 'apunta' && this.dt > R.apunta) { this.pon('quieto'); this.setFrame(2); this.suelta(this.x + this.dir * 20, this.y - 24, (x, y) => { if (this.terraza || dy > 30) { const T = R.adelanta ? Math.min(.8, Math.hypot(c.x - x, c.y - y) / R.v) : 0, a = Math.atan2(c.y - 15 - y, c.x + c.body.velocity.x * T - x); this.scene.dispara(x, y, Math.cos(a) * R.v, Math.sin(a) * R.v); } else this.scene.dispara(x, y, this.dir * R.v); }); }
     if (this.est === 'quieto' && this.dt > 520) this.setFrame(0);
     if (dx < 18) this.toca(); }
 }
