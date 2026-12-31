@@ -1,4 +1,4 @@
-# La Leyenda de Doña Blanca
+# La leyenda de Doña Blanca
 
 Un juego de plataformas en pixel art ambientado en la Molina medieval, con el Cid como protagonista.
 
