@@ -14,7 +14,10 @@
   // El sitio al que va cada mapa, sin pantallas ni negro por medio: uno entra pegado al otro (continuo.js)
   const sigue = async (e, k, d) => { const c = e.cid; e.saliendo = true; e.escena = true; await Fases.carga(Fases.escenas[k].paquetes); /* ya están: se cargan todos al empezar */ Bocadillos.limpia(); await Continuo.pasa(e, k, { extra: c.extra, ...d }); };
   envuelve(F, 'sale', async function (_, k, { nivel, ...d } = {}) { if (this.saliendo) return; if (nivel !== undefined) { this.muertes(); Modo.parcial(nivel); } return sigue(this, k, d); });
-  envuelve(N, 'victoria', async function () { this.amb.escampa(); Musica.para(.8); this.fin = true; Modo.parcial(0); Partida.nueva(); return sigue(this, 'convento', {}); });
+  envuelve(N, 'victoria', async function () { this.amb.escampa(); this.fin = true; Modo.parcial(0); Partida.nueva(); return sigue(this, 'convento', {}); });
+  // El basilisco se hunde por su cuenta mientras se abre el puente: escampa y se sigue corriendo. Ya entre los árboles, el camino es el de San Francisco
+  envuelve(Basilisco.prototype, 'morir', function (antes) { const e = this.scene, c = e.cid, cam = e.cameras.main; antes.call(this); if (e.escampado) return; e.escampado = true; e.amb.escampa(); Musica.para(2.5); e.tweens.add({ targets: e.noche, alpha: 0, duration: 1500 }); e.tweens.add({ targets: e, desvio: 26, duration: 1600, ease: 'Sine.easeInOut' }); e.abre(); e.physics.world.setBounds(ARENA, -200, e.anchoM * TAM - ARENA, 900);
+    e.esperas.push({ si: () => c.x >= Continuo.CAMPO + 198 && !e.vuelve && (cam.scrollX >= Continuo.CAMPO || c.x > Continuo.CAMPO + 300), ok: () => e.victoria() }); });
   // San Francisco: la iglesia ya no para a nadie, y la bajada a la cripta está abierta
   envuelve(F, 'una', function (antes, k, si, f) { if (['torre', 'habla'].includes(k) && ['convento', 'iglesia'].includes(this.sys.settings.key)) return; return antes.call(this, k, si, f); });
   // De la Morería se sale corriendo, y la puerta de lo alto de la torre cae a la primera
@@ -65,7 +68,8 @@
   // Parar su tajo con el escudo lo deja descubierto un momento, y ahí cada golpe quita más
   envuelve(D, 'herir', function (antes, n, ox, rojo) { const r = this.rey, escudo = this.cid.agacha && r.est === 'tajo' && this.modo === 'lucha', q = antes.call(this, n, ox, rojo); if (escudo && q === 'bloqueo' && !this.caido) { r.combo = 0; r.fin(620); r.vendido = r.sig; r.pose(6); r.destello(BLANCO, 160); } return q; });
   envuelve(D, 'remate', function (antes, r) { this.modo = 'remate'; this.suena(TD.golpe - 1.9); return antes.call(this, r); });
-  envuelve(D, 'vencido', async function () { this.escena = true; await this.espera(500); this.victoriaFase(5); Musica.toca('menu'); this.scene.pause(); const R = Record.mira(); if (R) await Record.celebra(R); UI.superado(4, () => Top.tras(creditos)); });
+  envuelve(D, 'vencido', async function () { this.escena = true; await this.espera(500); this.victoriaFase(5); Musica.toca('menu'); this.scene.pause(); const R = Record.mira(); if (R) await Record.celebra(R); /* sin el resumen del nivel 5: es una carrera, y lo que cuenta es el total */ const q = cuentasNivel(4), sigue = () => Top.tras(creditos); if (R || APP && Modo.acabada) return sigue(); /* el tiempo ya se ha visto, o sale al poner el nombre */
+    UI.mostrar(`<section class="superado corto"><div class="vista" style="background-image:url(img/codice/babieca.png${VERSION_DIBUJOS})"></div><div class="bando"><small style="font-size:2.8cqw">Speedrun terminado</small><h2 style="font-size:10cqw">${cronometro(Modo.total())}</h2><p class="total" style="font-size:2.6cqw">${(q.dif || '').replace(/<span class="dif">.*?<\/span>/, '')}</p><div class="pie"><button class="b lacre">Seguir</button></div></div></section>`, sigue); $('.superado .b').focus({ focusVisible: false }); });
 }
 // Tiempo de paso: sale un momento bajo el cronómetro, sin parar la partida
 Modo.parcial = function (i) { const r = cuentasNivel(i); let q = $('#parcial'); if (!q) { q = document.createElement('div'); q.id = 'parcial'; $('#marco').append(q); } q.innerHTML = `<b>${NIVELES[i].titulo}</b>${r.dif || ''}`; q.classList.add('ver'); clearTimeout(this.tParcial); this.tParcial = setTimeout(() => q.classList.remove('ver'), 5200); };
